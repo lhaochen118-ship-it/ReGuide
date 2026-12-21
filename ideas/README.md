@@ -14,3 +14,6 @@ Repo kinh nghiệm không chứa hướng nghiên cứu. Khi dựng dự án m�
 
 ## Lệnh mở đầu v2.0 (ưu tiên, 21/12/2026)
 > Đọc AGENTS.md, CLAUDE.md và master prompt docs/autonomous-research-agent.md của repo dự án. Tái dựng trạng thái từ portfolio, dossier, FREEZE, HANDOFF và dữ liệu thô; kiểm novelty và tính độc lập. Chọn hành động có information gain cao nhất, xây dựng/kiểm chứng lý thuyết từ nguyên lý, phản biện mạnh, thực thi với công cụ thật trong ngân sách. Cập nhật portfolio hướng tới ≥12 paper A* độc lập, không tự phong 70–90% accept. Theo gate G0–G6, lưu kết quả âm và bàn giao chính xác, không hỏi lại những việc có thể tự quyết.
+
+## Quy tắc tập trung v2.1 (21/12/2026)
+Chỉ 2–3 hướng ACTIVE (tối đa 3 toàn portfolio). Mỗi ý tưởng tiềm năng khác tạo ngay folder/hồ sơ riêng, link vào bảng và portfolio, gắn BACKLOG với thứ tự ưu tiên, lý do hoãn và bước mở lại. Không chạy thử hoặc đào sâu BACKLOG cho tới khi có slot. FREEZE chỉ cần trước lúc thực sự chạy thí nghiệm. Khi mở phiên mới, khôi phục nhóm ACTIVE trước, không tự launch tất cả ý tưởng.

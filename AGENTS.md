@@ -1,3 +1,5 @@
 # Research-Experience · AI agent entry point
 
 For any coding/research agent: read [CLAUDE.md](CLAUDE.md) and [Autonomous Mathematical AI Research Agent](docs/autonomous-research-agent.md) first, then project constraints, working rules, idea index and existing evidence. These are the canonical instructions; do not maintain a divergent copy. In a research project instantiate [portfolio](templates/PORTFOLIO_TEMPLATE.md) and [review](templates/REVIEW_TEMPLATE.md) templates as needed. In this experience repository, only maintain reusable guidance, with source/date and preserved historical rules. Work on the assigned branch; never force-push or create a PR without request. Use actual tools and evidence; never fabricate progress or acceptance probabilities.
+
+**Focus constraint (v2.1):** maintain 2–3 active directions, never more than 3 across coordinated sessions/subagents. Rank and record every other promising idea in a separate dossier and BACKLOG; run only tasks inside ACTIVE directions and promote deferred ideas only when a slot is available. See the master prompt §2.1.

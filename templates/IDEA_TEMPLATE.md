@@ -41,3 +41,11 @@ Tiêu chí định lượng cho PASS, PARTIAL, NOT YET và khi nào kết quả 
 ## Bàn giao
 
 > Câu lệnh dán được vào chat mới: repo của dự án, nhánh, thư mục này, thứ tự đọc, điều đã biết, việc chưa làm, cách kiểm chứng, hành động tiếp theo.
+
+## Trạng thái điều phối v2.1
+- ACTIVE / BACKLOG / PAUSED / BLOCKED / READY / RETIRED / MERGED (tách khỏi G0–G6):
+- Priority, lý do chọn/hoãn, chi phí, điều kiện mở lại và bước đầu tiên:
+- Owner, slot ACTIVE (nếu có), job còn dở:
+- Nếu BACKLOG: ghi đủ các mục dưới dạng ghi chú ban đầu, đánh dấu phần chưa biết UNKNOWN; không đào sâu hoặc chạy test trước khi được promote. Không cần FREEZE cho việc ghi nhận ý tưởng chưa chạy.
+
+> Bàn giao: mở hồ sơ này và portfolio, kiểm tra slot ACTIVE trước khi tiếp tục; thực hiện bước khôi phục đã ghi khi được chọn.

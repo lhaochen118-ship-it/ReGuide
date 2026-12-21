@@ -50,3 +50,9 @@ Số liệu ↔ dữ liệu thô (script) · file trong git ↔ được nhắc 
 - Hành động không bị chặn có information gain cao nhất, lệnh hoặc câu hỏi chứng minh, ngân sách và actual run ID nếu có.
 - Venue fit và readiness hiện tại / có điều kiện; ghi thiếu calibration nếu chưa có; không biến score thành probability.
 - Các kiểm toán chưa chạy được, giới hạn công cụ/quota, approval thật cần thiết; không hứa việc nền.
+
+## 15. Nhóm tập trung và backlog (v2.1)
+- Active IDs (tối đa 3 trên toàn portfolio), owner/session, milestone, job còn chạy/queued:
+- Ranked backlog: link từng dossier, ưu tiên, lý do hoãn, điều kiện mở lại:
+- Quyết định promote/pause/retire/merge và checkpoint; xác minh slot thật sự trống:
+- Lượt sau chỉ chạy task thuộc ACTIVE, không chạy đồng loạt toàn bộ backlog.

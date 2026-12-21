@@ -4,17 +4,19 @@ Kho **kinh nghiệm làm việc dùng chung** cho các dự án nghiên cứu Qu
 
 Khi làm việc **trong repo này**: chỉ thêm/sửa kinh nghiệm, luôn kèm nguồn (`[QM-G]`/`[QM-R]`/`[QM-C]`/`[QM-S]` + đường dẫn, hoặc tên dự án + ngày). Không xoá kinh nghiệm cũ; nếu sai thì ghi đính chính bên cạnh.
 
-## Chỉ thị thực thi ưu tiên · v2.0 (21/12/2026)
+## Chỉ thị thực thi ưu tiên · v2.1 (21/12/2026)
 **Đọc [Autonomous Mathematical AI Research Agent](docs/autonomous-research-agent.md) trước khi ra quyết định nghiên cứu.** Đây là master prompt mới: mục tiêu danh mục ≥12 paper A* độc lập, khám phá toán học từ nguyên lý, cổng kiểm chứng, phản biện đối nghịch và đánh giá NeurIPS khách quan. Mục tiêu 70–90% là khát vọng, không phải xác suất đã biết. Khi nội dung cũ nói ngang vài chỉ số là đủ thành paper, hiểu là đủ qua sàng lọc kỹ thuật; chỉ G6 mới là submission-ready. Với nghiên cứu lý thuyết, yêu cầu bằng chứng phù hợp dạng đóng góp, không ép benchmark không liên quan. Giữ nguyên quy trình tiết kiệm tài nguyên, trung thực, bảo mật và nhánh được giao. Xem [portfolio template](templates/PORTFOLIO_TEMPLATE.md), [review template](templates/REVIEW_TEMPLATE.md). Nguồn: yêu cầu nâng cấp prompt ngày 21/12/2026.
 
+**Giới hạn tập trung (yêu cầu mới 21/12/2026):** chỉ đào sâu đồng thời 2–3 hướng ưu tiên nhất, tối đa 3 trên toàn portfolio kể cả các phiên/subagent. Mọi ý tưởng tiềm năng còn lại tạo folder/hồ sơ riêng trong `ideas/`, ghi đầy đủ trực giác, cơ chế toán, mức ưu tiên, lý do hoãn và bước khôi phục, đưa vào BACKLOG. Chỉ promote khi có slot trống hoặc quyết định thay thế có căn cứ. Song song hóa công việc bên trong các hướng ACTIVE, không chạy hàng loạt hướng backlog. Ưu tiên quy định này hơn mọi câu cũ nói chạy tất cả hướng đồng loạt. Mục tiêu ≥12 paper là tích lũy qua nhiều đợt.
+
 ## Đọc trước khi làm (theo thứ tự)
-1. [docs/working-rules.md](docs/working-rules.md) — 40 quy tắc người dùng đã đặt; bắt buộc. #31–#40 là [chỉ thị nghiên cứu chung 21/12/2026](docs/research-directive.md) (nguyên văn + giải thích), ưu tiên khi lệch với quy tắc cũ.
+1. [docs/working-rules.md](docs/working-rules.md) — 51 quy tắc người dùng đã đặt và quy trình thực thi; bắt buộc. #31–#40 là [chỉ thị nghiên cứu chung 21/12/2026](docs/research-directive.md) (nguyên văn + giải thích), ưu tiên khi lệch với quy tắc cũ.
 2. [ideas/README.md](ideas/README.md) — sổ tay ý tưởng, rồi hồ sơ đang làm và mục Bàn giao của nó.
 3. Tuỳ việc: [research-playbook](docs/research-playbook.md) · [quản lý & điều phối](docs/management-and-coordination.md) · [kỹ thuật quantization & tối ưu](docs/optimization-and-quantization-engineering.md) · [Kaggle](docs/kaggle-compute-guide.md) · [phân bổ tài khoản/CPU/GPU/phiên](docs/resource-allocation.md) · [bài học](docs/lessons-learned.md).
 
 ## Cách làm việc (tóm tắt)
 - **Giao tiếp:** tiếng Việt, ngắn. Trong lúc chạy chỉ hiện một dòng `%` (`tools/kaggle/progress.sh`). Khi xong: "tích cực/tiêu cực trên N test case", N tính bằng máy. Không dán log dài. Không cảnh báo token trong chat.
-- **Tự chủ:** không dừng hỏi về hướng đi; hướng mới ghi vào `ideas/` + hàng đợi để chạy đồng loạt lượt sau. Chỉ hỏi khi vướng môi trường (không GPU, kẹt hàng đợi mọi tài khoản, license/luật thi, hết quota) hoặc cần thêm tài khoản Kaggle.
+- **Tự chủ:** không dừng hỏi về hướng đi; hướng mới ghi vào hồ sơ riêng trong `ideas/` + backlog xếp hạng; chỉ chạy việc thuộc tối đa 3 hướng ACTIVE đã chọn. Chỉ hỏi khi vướng môi trường (không GPU, kẹt hàng đợi mọi tài khoản, license/luật thi, hết quota) hoặc cần thêm tài khoản Kaggle.
 - **Không chạy lại** cái đã có số hợp lệ (kể cả bên trong một benchmark: chỉ chạy cửa sổ/lớp/cấu hình còn thiếu).
 - **Ý tưởng mới → thư mục `ideas/NN-ten/`** theo [templates/IDEA_TEMPLATE.md](templates/IDEA_TEMPLATE.md) ngay khi mở; **`FREEZE.md` với dự đoán có khoảng số trước khi chạy** ([mẫu](templates/FREEZE_TEMPLATE.md)).
 - **Mục tiêu và tiêu chí (chỉ thị 21/12):** ≥ 70 % accept ở hội nghị A\*, đánh giá thẳng thắn. Đủ thành paper khi một vài chỉ số mới ≥ số bài gốc đã khai báo. Số đã khai báo dùng lại, không reproduce; số thiếu thì reproduce theo mô tả. Toán và hiểu bản chất mô hình là nền tảng, ít phụ thuộc chạy kiểm chứng.

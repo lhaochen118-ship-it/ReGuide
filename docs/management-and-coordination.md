@@ -114,3 +114,6 @@ Người dùng hỏi câu này nhiều lần và **mỗi lần kiểm lại theo
 - File > 100 MB không lên được GitHub: tách thành `*.part00…` và ghi lệnh ghép + SHA‑256 (PR #1 của QuantizeMath). Tốt hơn: không để dữ liệu lớn trong repo nghiên cứu.
 - Trước push: `python tools/ideas_check.py`, các audit liên quan, `bash tools/audit/secret_scan.sh`, xem `git diff`.
 - Không sửa lịch sử tài liệu theo thời điểm (`ROTATION_PREDICTIONS.md`, FREEZE cũ): chỉ thêm mới.
+
+## Bổ sung v2.1 — giới hạn WIP 2–3 hướng (21/12/2026)
+Nguồn: yêu cầu mới của người dùng. Điều phối chung portfolio với tối đa 3 ý tưởng ACTIVE kể cả qua nhiều phiên/nhánh/subagent; chia công việc song song bên trong nhóm này. Mọi ý tưởng tiềm năng ngoài nhóm phải có hồ sơ riêng, index và priority BACKLOG, không tự chạy. Khi một slot trống thật sự, tự chọn hướng khả thi ưu tiên cao nhất; lưu handoff trước khi thay thế. Cập nhật active IDs, owner, job đang chạy, milestone, lý do ưu tiên và backlog trong mỗi handoff. Quy tắc này thay phần chạy tất cả hướng đồng loạt; các hàng đợi cũ chỉ chạy task OPEN của nhóm ACTIVE. Xem [master prompt](autonomous-research-agent.md) §2.1.

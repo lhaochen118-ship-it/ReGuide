@@ -1,6 +1,10 @@
 # Hàng đợi chạy đồng loạt + nhật ký quyết định · <hướng>
 
-Lượt chạy tiếp theo chạy **tất cả** mục OPEN cùng lúc, không dừng hỏi (quy tắc #5). Mục đã có kết quả hợp lệ không chạy lại (quy tắc #6, #22).
+Lượt chạy tiếp theo tự chạy các mục OPEN đủ điều kiện **chỉ thuộc tối đa 3 hướng ACTIVE đã chọn**, theo dependency và ngân sách; không launch BACKLOG, không dừng hỏi (quy tắc #49–51, ưu tiên hơn #5 cũ). Mục đã có kết quả hợp lệ không chạy lại (quy tắc #6, #22).
+
+- Candidate ID / scheduling status: ACTIVE / BACKLOG / PAUSED / BLOCKED:
+- Active IDs của portfolio (tối đa 3) / slot / owner / milestone:
+- Nếu BACKLOG: priority, lý do hoãn, điều kiện promote; không launch job.
 
 ## Bảng trạng thái (cập nhật mỗi batch; chi tiết bên dưới giữ làm lịch sử)
 | Mục | Trạng thái (DONE / PARTIAL / OPEN / CLOSED) | Kết quả hoặc lý do |

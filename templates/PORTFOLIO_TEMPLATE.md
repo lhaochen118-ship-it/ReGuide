@@ -8,10 +8,24 @@ Source: [Autonomous Mathematical AI Research Agent](../docs/autonomous-research-
 - Counts (calculate from rows; never guess): candidates / active / blocked / retired / G6-ready:
 - Next portfolio decision and dependency:
 
+## Focused wave (required; maximum 3 ACTIVE directions across all sessions)
+- Target: 2–3; actual count (1 or 0 allowed when justified):
+- Active set reconciled against running/queued jobs and ownership:
+| Active candidate ID | Rank + selection rationale | Owner/session | Current decisive milestone | Outstanding jobs | Exit / promotion condition |
+|---|---|---|---|---|---|
+| | | | | | |
+
+## Ranked backlog (every promising deferred idea has a separate linked dossier)
+| Priority | Candidate ID / dossier link | Scientific potential & feasibility | Why deferred | Prerequisites / first decisive proof or test | Resume action |
+|---|---|---|---|---|---|
+| | | | | | |
+
+Do not launch backlog tasks. Reassess at meaningful milestones or slot availability. Scheduling status (ACTIVE/BACKLOG/PAUSED/BLOCKED/READY/RETIRED/MERGED) is distinct from G0–G6. Update both registers without losing any idea. Keep maximum 3 ACTIVE across coordinated sessions; running or queued deep-research jobs occupy a slot.
+
 ## Opportunity register
-| ID | Idea dossier | Research question / unique central claim | Contribution type / target | Closest work + novelty status | Importance / novelty / mechanism / falsifiability / feasibility / transfer (0–4 or UNKNOWN) | Stage | Next decisive action / cost | Owner |
-|---|---|---|---|---|---|---|---|---|
-| | | | | | | | | |
+| ID | Idea dossier | Research question / unique central claim | Contribution type / target | Closest work + novelty status | Importance / novelty / mechanism / falsifiability / feasibility / transfer (0–4 or UNKNOWN) | Gate G0–G6 | Scheduling status | Next decisive action / cost | Owner |
+|---|---|---|---|---|---|---|---|---|---|
+| | | | | | | | | | |
 
 ## Independence / overlap ledger
 | Pair of candidate IDs | Shared evidence or theorem | Distinct central insight and audience | Overlap risk | Keep / merge / retire + rationale |

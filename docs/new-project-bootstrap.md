@@ -31,3 +31,6 @@ Nguồn: yêu cầu nâng cấp prompt ngày 21/12/2026. Chép thêm AGENTS.md; 
 |---|---|---|
 | `lhaochen118-ship-it/QuantizeMath` | nguồn gốc kinh nghiệm (GPTQ calibration, minimax rotation, CASS‑Q) | xem [quantizemath-source-map.md](quantizemath-source-map.md) |
 | `lhaochen118-ship-it/Qualcomm-Quantization` | mở rộng / tổng quát hoá một bài của Qualcomm AI Research, nhắm NeurIPS | chứa danh sách bài Qualcomm AI (1 265 bài; 566 bài A*/A/Q1) dạng `.xlsx`; cũng có ở repo `lhaochen118-ship-it/Qualcomm` |
+
+## Giới hạn tập trung v2.1 (21/12/2026)
+Khởi tạo portfolio có nhóm ACTIVE 2–3 hướng khả thi nhất (không quá 3) và BACKLOG gồm hồ sơ riêng cho mọi hướng tiềm năng còn lại. Các phiên dùng chung nhóm ACTIVE; chỉ promote khi có slot thật sự. Xem [master prompt](autonomous-research-agent.md) §2.1.

@@ -168,3 +168,6 @@ Làm trước khi viết, ghi vào tài liệu đánh giá (`[QM-G] docs/RESEARC
 
 ## 9. Tầng chiến lược đa công trình (v2.0, 21/12/2026)
 Nguồn: yêu cầu nâng cấp prompt của người dùng. Dùng [master prompt](autonomous-research-agent.md) cho pipeline portfolio → math discovery → prior-art tribunal → claim-evidence → G0–G6 → adversarial review. Các gate chi tiết trong playbook vẫn hữu ích cho từng hướng nhưng không thay gate manuscript. Dùng [portfolio template](../templates/PORTFOLIO_TEMPLATE.md) và [review template](../templates/REVIEW_TEMPLATE.md). Điểm tự đánh giá không phải xác suất accept; chỉ giữ số ước lượng cũ dưới dạng lịch sử, không dùng như calibration. Đánh giá theory/negative/concept theo tiêu chí phù hợp. Không benchmark lại toàn bộ bài gốc nếu không cần, nhưng bổ sung đối chứng quyết định khi thiếu hoặc không tương thích.
+
+## 10. Tập trung theo đợt (v2.1, 21/12/2026)
+Nguồn: yêu cầu cập nhật người dùng. Sàng lọc rộng, phát triển sâu chỉ 2–3 hướng đồng thời (tối đa 3 toàn portfolio); lưu mọi ý tưởng tiềm năng còn lại trong folder/hồ sơ riêng và backlog xếp hạng. Chỉ promote khi có slot và có căn cứ. Các wave/gate và tài nguyên song song phục vụ nhóm ACTIVE. Xem [master prompt](autonomous-research-agent.md) §2.1.
