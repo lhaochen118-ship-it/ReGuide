@@ -1,0 +1,70 @@
+# Quy tắc làm việc (kế thừa từ QuantizeMath, áp dụng cho mọi dự án dùng repo này)
+
+Bộ quy tắc này do người dùng đặt dần trong dự án QuantizeMath (12–18/12/2026) sau nhiều lần phàn nàn cụ thể. Mỗi quy tắc có lý do thật phía sau. Phiên Claude mới **phải đọc file này trước khi làm việc**.
+
+Ký hiệu nguồn dùng trong toàn bộ `docs/`:
+
+| Ký hiệu | Nhánh trong `lhaochen118-ship-it/QuantizeMath` | Nội dung |
+|---|---|---|
+| `[QM-G]` | `claude/gptq-calibration-minimax-free-probability` | Lý thuyết calibration GPTQ, pipeline Kaggle GPU (OLMoE, Qwen2.5‑7B) |
+| `[QM-R]` | `research/minimax-rotation-feedback` | Kế thừa `[QM-G]` + minimax rotation, sổ tay `ideas/`, kernel Triton trên T4 |
+| `[QM-C]` | `research/cassq-v1` | CASS-Q (chứng chỉ sai số cho cache trạng thái Mamba2), 1184 test, Kaggle CPU song song |
+| `[QM-S]` | `claude/sweet-curie-uy9l4o` | Tài liệu giới hạn của phép quay (quy ước nhãn trung thực) |
+
+Nguồn chính của file này: `[QM-R] docs/RULES.md` (bản 18/12/2026, quy tắc 1–27), `[QM-C] docs/RULES.md` (bản 17/12/2026, quy tắc 21–23 khác chữ), `[QM-R] AGENTS.md`.
+
+---
+
+## A. Giao tiếp với người dùng
+
+1. **Hạn chế in ra màn hình.** Không dán log dài, bảng thô, không thuật lại từng bước. (`RULES.md` #1)
+2. **Trong lúc chạy chỉ hiện một dòng thanh tiến độ %.** Kaggle không cho xem log khi kernel đang chạy nên % là ước lượng theo thời gian: `tools/kaggle/progress.sh START_EPOCH TONG_PHUT acc/kernel ...`. (#2)
+3. **Khi đã xong phần lớn: báo ngắn, nói rõ tích cực hay tiêu cực và trên bao nhiêu test case**, ví dụ "phương pháp X thắng 9/12 cấu hình". Tổng số phải được **tính bằng máy trước khi viết** (xem #17). (#3)
+4. Trả lời bằng tiếng Việt, ngắn gọn. (#4)
+
+## B. Tự chủ
+
+5. **Không dừng lại hỏi ý kiến về hướng đi.** Hướng mới nghĩ ra thì ghi vào hàng đợi trong repo (ở đây: `ideas/` và mục "Hàng đợi chạy đồng loạt" của handoff) để lần sau chạy tất cả cùng lúc. (#5)
+6. **Kết quả đã có trong repo/báo cáo thì không chạy lại.** Chỉ chạy cái chưa có. (#6, #21, #22)
+7. **Chỉ hỏi người dùng khi:** vướng môi trường (không có GPU, kẹt hàng đợi ở mọi tài khoản, cần chấp nhận luật cuộc thi/license HF, hết hạn mức GPU…) hoặc cần thêm tài khoản Kaggle để tăng tốc. (#7)
+8. **Không phát cảnh báo về token Kaggle/HF trong chat.** Việc quét secret trước commit vẫn làm, nhưng làm thầm lặng. (#8)
+
+## C. Kỹ thuật và bảo mật
+
+9. **Kernel nằm trong hàng đợi quá 10 phút: xoá và đẩy lại, hoặc đổi tài khoản.** Đã xảy ra 5–6 lần ở `[QM-G]`. Dùng `tools/kaggle/watch.sh`. Không xoá kernel đã chạy hoặc đã có output. (#9; `[QM-R] docs/Research_Execution_Specification.md` §7)
+10. **Trước mỗi commit: quét token và tên tài khoản.** `bash tools/audit/secret_scan.sh` (grep `KGAT_|hf_[A-Za-z0-9]{20,}`; chỉ được khớp các file chứa chính mẫu grep). Tên tài khoản Kaggle không bao giờ ghi vào repo; quét bằng danh sách tên chỉ có trong chat, kết quả phải rỗng. (#10)
+11. **Mọi kết quả, kể cả âm, đưa lên repo kèm dữ liệu gốc. Dự đoán viết TRƯỚC khi có kết quả. Số trong tài liệu đối chiếu tự động với file kết quả.** (#11)
+12. Làm việc trên nhánh được giao; **không tạo PR khi chưa được yêu cầu**. Không force-push. (#12)
+
+## D. Đánh giá kết quả (thêm 16/12/2026)
+
+13. **Thang 4 mức:** PASS · PARTIAL (lệch nhẹ, hoặc đạt ở một thiết lập hợp lý khác) · NOT YET (chưa kết luận / phụ thuộc thiết lập / thiếu thiết bị) · FAIL. **Chỉ đánh FAIL khi kết quả thực sự rất tiêu cực.** (#13)
+14. **Trước khi đánh FAIL phải:** (i) soát code thật kỹ (bug, chiều ma trận, đơn vị, định nghĩa chỉ số, dữ liệu, baseline); (ii) thử ít nhất một thiết lập thí nghiệm khác. Một ý tưởng có thể fail ở thiết lập này nhưng thành công ở thiết lập khác. (#14, #22)
+15. **Kết quả hơi âm → thử biến thể nhỏ có lý do** (đổi phạm vi áp dụng, chỉ số, baseline, tham số), ghi vào hàng đợi và chạy ngay lượt sau. Ví dụ thật: CASS-Q R3a INT8 checkpoint mỗi 16 token +0.28 % ppl → biến thể rank‑1 scale cho −0.011 % (`[QM-C] DECISION_LOG.md` D12). (#15, #23)
+16. **Khi ghi kết quả: đọc lại lịch sử thật (transcript/log), không dựa vào trí nhớ.** Ghi cả tích cực, tiêu cực, giả thuyết, suy luận, hướng tiếp theo. (#16)
+17. **Phân biệt FAIL kỹ thuật với FAIL khoa học.** Lỗi triển khai phải sửa trước khi đánh giá hướng nghiên cứu. Giữ nguyên kết quả và tiêu chí gốc; biến thể báo dưới nhãn riêng. Không lựa điểm tốt nhất hậu nghiệm rồi thay endpoint gốc. (#22, #23; `Research_Execution_Specification.md` "Giao thức quyết định")
+
+## E. Kiểm chứng và tái lập (thêm 16/12/2026, rút từ 26 lỗi ở audit D8–D9 của CASS-Q)
+
+18. **Mọi con số ghi vào tài liệu phải tính lại được bằng máy từ dữ liệu thô.** Thêm một dòng claim vào script kiểm (mẫu: `tools/audit/verify_claims_template.py`) và chạy trước commit. Tổng số checks/test case **tính xong rồi mới viết, không ước**. (#17)
+19. **Mỗi file kết quả giữ lệnh chính xác** đã sinh ra nó + phiên bản môi trường + nguồn dữ liệu và checksum + seed. Khi dùng cờ CLI để thu hẹp thí nghiệm (`--layers`, `--quants`…), **kiểm output có ghi lại cờ đó** — `[QM-C]` từng có `cmd_cert` âm thầm bỏ qua `--layers`. (#18)
+20. **Mỗi kết quả "mới" phải đối chiếu prior art trước khi gọi là đóng góp**, tìm cả bài cùng *hiện tượng*, không chỉ cùng phương pháp. Nhãn: mới / đã có (trích dẫn) / chưa kiểm. (#19)
+21. **Rà soát đầy đủ = trích tự động** từ transcript các tin nhắn của mình, đối chiếu số/thuật ngữ với repo, rà file kết quả còn nằm ngoài repo (scratchpad). Không rà bằng đọc lại cảm tính. (#20)
+
+## F. Tối ưu thời gian (thêm 17/12/2026)
+
+22. **Tra báo cáo và dữ liệu thô trước khi lập job.** Cấu hình đã có số hợp lệ thì dùng lại. Áp dụng cả *bên trong* một benchmark: chỉ chạy phần còn thiếu (cửa sổ, layer, cấu hình) rồi gộp. Khi buộc phải dựng lại đầu vào chung cho phương pháp mới, chỉ chấm phương pháp mới. Tách kiểm toán số liệu khỏi huấn luyện/đánh giá lại mô hình. (#21, #22)
+23. **Trước mỗi lượt chạy, rà code tìm lỗi và chỗ chưa tối ưu, dù nhỏ nhất:** tính toán thừa, nhận diện cấu hình sai (ví dụ nhận SR theo hậu tố tên), khe hở về tính chặt, lỗi fail-closed làm chết cả lệnh, ép kiểu bão hoà (FP8). Ghi mọi phát hiện vào decision log kèm cách sửa và ảnh hưởng tới kết quả cũ. (`[QM-C] RULES.md` #23)
+24. **Mỗi bước chọn cách nhanh nhất không giảm độ chính xác:** cache có fingerprint, dùng chung activation, chia việc độc lập giữa CPU/GPU/tài khoản, kiểm soát số luồng BLAS. Chỉ dùng Kaggle khi giảm thời gian thực sau khi tính cả xếp hàng và tải dữ liệu. Tuân thủ hạn mức nền tảng. **Không hạ precision của phép kiểm chuẩn để đổi lấy tốc độ.** (#24)
+
+## G. Lưu ý tưởng để đổi phiên (thêm 18/12/2026)
+
+25. **Mỗi ý tưởng có một thư mục riêng dưới `ideas/`**, kể cả biến thể độc lập, kết quả âm và ý tưởng chưa chạy. Tạo ngay khi mở ý tưởng theo `templates/IDEA_TEMPLATE.md`, nối vào `ideas/README.md` và hồ sơ cha. Viết tiếng Việt đủ trực giác, công thức, lập luận, đối chứng, mã, bằng chứng thuận và nghịch, điều kiện quyết định và đoạn **Bàn giao** để chat khác tiếp quản. (#25; `[QM-R] AGENTS.md`)
+26. **Trước khi chạy, lưu kế hoạch và dự đoán vào `FREEZE.md`** của ý tưởng (`templates/FREEZE_TEMPLATE.md`). Giữ các kế hoạch lịch sử tại đường dẫn gốc, không sửa để "làm lại lịch sử". Kiểm bằng `python tools/ideas_check.py` trước khi push. **Bàn giao trên GitHub, không nén ZIP.** (#26)
+27. **Chỉ viết paper và hướng dẫn tái lập MỘT lần ở cuối**, khi đã hoàn tất cả một hướng. Trong quá trình phát triển không soạn mới hay sửa dần hai loại tài liệu này. Vẫn giữ hồ sơ ý tưởng, chứng minh, dự đoán trước thí nghiệm, code, dữ liệu gốc, metadata và kiểm toán tự động. (#27) — Lý do: ở `[QM-R]` paper draft và REPRO bị cập nhật mỗi vòng (V5→V15), tốn công và dễ lệch số.
+
+## H. Trung thực khoa học (từ prompt gốc và `[QM-C] package_v2/AGENT_IMPLEMENTATION_PROMPT.md`)
+
+28. **Không bao giờ hứa "90 % accept".** Ước lượng xác suất phải là phán đoán có lý do, kèm điều kiện để tăng xác suất. Không biến số cổng đạt được thành xác suất accept. (`[QM-G] docs/RESEARCH.md` VIII.3; `Research_Execution_Specification.md` §7)
+29. **Không bịa trích dẫn.** Bài chỉ đọc abstract ghi rõ "chưa đọc toàn văn". (`[QM-G] HANDOFF.md` §11)
+30. Không dùng sai số thực nghiệm lớn nhất thay cho chứng chỉ tất định; không tuyên bố tăng tốc GPU nếu chưa xác nhận lệnh low-bit thật và baseline cùng điều kiện; không tuyên bố bằng nhau bit-wise từ một cận chuẩn. Giữ mọi phản ví dụ và lượt chạy hỏng. (`AGENT_IMPLEMENTATION_PROMPT.md`)

@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+*.npy
+*.pt
+*.safetensors
+act/
+kernels_out/
+.env

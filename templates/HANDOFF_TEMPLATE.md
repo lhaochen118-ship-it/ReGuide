@@ -1,0 +1,45 @@
+# HANDOFF · <hướng nghiên cứu> · cập nhật <ngày>
+
+Tài liệu này gom **mọi** thông tin hữu ích để một phiên khác đọc, đánh giá và làm tiếp. Viết bằng cách đọc lại transcript, log và file kết quả, **không** từ trí nhớ. Không lặp lại chứng minh: chỉ ghi ngữ cảnh, lý do và những gì chưa có ở nơi khác.
+
+## 0. Đọc nhanh (10 phút)
+Bảng TL;DR: thư viện + test · tính hợp lệ · kết quả dương mạnh nhất · kết quả âm mạnh nhất · tiêu chí đã chốt và điểm · batch Kaggle · xác suất accept trung thực.
+
+## 1. Yêu cầu của người dùng (theo thời gian) và ràng buộc
+Đánh số từng yêu cầu (trích ý chính). Ràng buộc bảo mật (token chỉ trong container, chmod 600, không ghi tên tài khoản). Nhánh làm việc, quy tắc PR.
+
+## 2. Bảng trạng thái một trang
+| Kết quả | Toán học | Kiểm tổng hợp | Kiểm trên mô hình thật | Ghi chú (mới / đã có) |
+
+## 3. Quá trình nghiên cứu, quyết định và lý do
+Chọn bài toán (các ứng viên), pivot do prior art, định vị bài.
+
+## 4. Giả thuyết đã kiểm
+| Giả thuyết | Kết luận (PASS/PARTIAL/NOT YET/FAIL) | Bằng chứng chính |
+Suy luận rút ra nhưng chưa kiểm tách riêng (ghi rõ).
+
+## 5. Kết quả (kể cả âm)
+Bảng số + đường dẫn dữ liệu gốc. Với mỗi batch: dự đoán viết trước → kết quả → chấm từng dự đoán.
+
+## 6. Lượt chạy còn dở và cách khôi phục
+| Kernel | Nội dung | Trạng thái | Nơi lưu kết quả (tên file đích) |
+Các bước nếu phiên kết thúc khi kernel đang chạy.
+
+## 7. Hạ tầng: kinh nghiệm và lỗi
+| Lỗi | Nguyên nhân | Sửa | Log gốc |
+
+## 8. Hướng tiếp theo (xếp theo lợi ích / chi phí)
+Mới nhất ở trên. "Hàng đợi chạy đồng loạt" cho lượt sau (không cần hỏi). Mục nào đã có kết quả thì đánh dấu.
+
+## 9. Câu hỏi mở cho người đánh giá
+
+## 10. Bản đồ file
+| Đường dẫn | Nội dung |
+
+## 11. Nhật ký prior art
+Nguyên văn mọi truy vấn web theo thứ tự; tài liệu đã đọc toàn văn / chỉ abstract; lượt đọc thất bại; mối liên hệ reviewer có thể chỉ ra.
+
+## 12. Môi trường, dữ liệu và những gì cố ý không đưa vào repo (kèm lý do)
+
+## 13. Kiểm toán tính đầy đủ (cơ học)
+Số liệu ↔ dữ liệu thô (script) · file trong git ↔ được nhắc · scratchpad ↔ repo · transcript (tin nhắn người dùng, tin nhắn của mình, truy vấn web, báo cáo subagent, loại lỗi) ↔ repo · quét token và tên tài khoản · test/compile.

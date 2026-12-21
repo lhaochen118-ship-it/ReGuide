@@ -1,0 +1,28 @@
+# Dựng một dự án nghiên cứu mới từ kho kinh nghiệm
+
+## Các bước
+1. Tạo/clone repo dự án, làm trên nhánh được giao (không tạo PR khi chưa được yêu cầu, không force-push).
+2. Chép `docs/`, `templates/`, `tools/`, `ideas/README.md`, `.gitignore` và `CLAUDE.md` sang; sửa phần đầu `CLAUDE.md` thành mục tiêu cụ thể của dự án (bài gốc, hội nghị đích, dữ liệu đặc thù, file không được sửa). Giữ nguyên phần "Cách làm việc", "Chạy và tính toán", "Trước mỗi commit".
+3. Ghi các file do tiến trình khác quản lý (ví dụ danh sách bài báo `.xlsx`) vào `CLAUDE.md` với quy định rõ: được commit hay không, được sửa hay không. Thiếu quy định này từng làm hook "untracked files" và quy tắc repo mâu thuẫn nhau nhiều lượt (`Qualcomm-Quantization`, 12/2026) ⇒ hỏi người dùng một lần rồi ghi lại.
+4. Chạy `python tools/ideas_check.py` và `bash tools/audit/secret_scan.sh` (phải "clean") trước commit đầu tiên.
+5. Khi có số liệu đầu tiên: chép `tools/audit/verify_claims_template.py` thành `experiments/verify_claims.py` và thêm claim cho mọi số trong tài liệu.
+6. Rà prior art theo [research-playbook.md](research-playbook.md) §2 (kèm công cụ tra cứu §2b) trước khi chọn hướng; mở `ideas/01-…/` theo mẫu.
+7. Nếu dự án học được kinh nghiệm mới: thêm vào repo này (kèm nguồn) để dự án sau dùng.
+
+## Chuyển kinh nghiệm giữa các repo (bài học từ chính việc dựng kho này)
+- Một lượt chép ban đầu bởi subagent (đọc mọi nhánh) vẫn sót; người dùng hỏi lại "còn sót không?" 3 lần, mỗi lần kiểm cơ học lại tìm thêm: lần 2 ≈ 15 mục (đo kernel CPU, lỗi solver/dung sai, hậu kiểm/holdout, báo cáo đợt); lần 3 tìm trong transcript phiên (công cụ tra cứu tài liệu) và trong comment code + log chạy (bắt OOM theo lượt, log `peak_gb`, cảnh báo vô hại).
+- Quy trình kiểm cơ học đã dùng (nên làm ngay từ lượt đầu):
+  1. Lấy mọi nhánh: `git fetch --depth=200 origin '+refs/heads/*:refs/remotes/origin/*'`; liệt kê mọi file văn bản; file nào chưa được nhắc trong docs đích thì phân loại (kinh nghiệm / mã nghiên cứu riêng).
+  2. **Độ phủ từng dòng**: với mỗi dòng nguồn, tỉ lệ token đặc trưng có trong docs đích; in các dòng < 40 % có từ khoá (kaggle, gpu, cpu, oom, thread, quota, rule, audit, seed, cache, lỗi, …) rồi đọc từng dòng.
+  3. Commit message của mọi nhánh (lọc theo từ khoá fix/oom/kaggle/rule/audit…).
+  4. Comment + docstring trong mọi `.py`/`.sh`.
+  5. Log chạy (`*_progress.log`, stdout kernel, `failed_runs/`): chuẩn hoá số → đếm theo loại lỗi/cảnh báo → kiểm từng loại đã được ghi.
+  6. Mọi số trong docs đích phải tìm thấy trong nguồn.
+  7. Transcript phiên hiện tại: kinh nghiệm của chính phiên (công cụ, lỗi mạng, quyết định) cũng phải ghi.
+  8. Kiểm chạy: compile mọi `.py`, `bash -n` mọi `.sh`, sinh thử kernel mẫu.
+
+## Các dự án đã dùng kho này
+| Repo | Mục tiêu | Ghi chú |
+|---|---|---|
+| `lhaochen118-ship-it/QuantizeMath` | nguồn gốc kinh nghiệm (GPTQ calibration, minimax rotation, CASS‑Q) | xem [quantizemath-source-map.md](quantizemath-source-map.md) |
+| `lhaochen118-ship-it/Qualcomm-Quantization` | mở rộng / tổng quát hoá một bài của Qualcomm AI Research, nhắm NeurIPS | chứa danh sách bài Qualcomm AI (1 265 bài; 566 bài A*/A/Q1) dạng `.xlsx`; cũng có ở repo `lhaochen118-ship-it/Qualcomm` |

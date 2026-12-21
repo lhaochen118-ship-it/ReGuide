@@ -1,0 +1,29 @@
+# Tên ý tưởng và vị trí trong bài
+
+Ghi ngày, người đọc dự kiến, nhánh hoặc commit cơ sở, bài gốc được mở rộng (nếu có), câu hỏi có thể bị bác bỏ và quyết định hiện tại. Mở thư mục này **trước khi** bắt đầu. Ý tưởng con có giả thuyết riêng → thư mục con riêng, nối vào `ideas/README.md` và hồ sơ cha.
+
+Theo quy tắc #27 (`docs/working-rules.md`), đây là ghi chú nghiên cứu. Chỉ viết paper và hướng dẫn tái lập một lần sau khi hoàn tất hướng.
+
+## Trực giác
+
+Một ví dụ đơn giản, điểm yếu của phương pháp gần nhất, vì sao thay đổi có thể giúp, và một tình huống nó có thể hại. Ghi nguồn đối chiếu tính mới (nhãn: mới / đã có (trích) / chưa kiểm).
+
+## Công thức
+
+Định nghĩa kích thước, biến ngẫu nhiên, miền, lượng từ, hàm mất mát, đơn vị. Tách: mệnh đề đã chứng minh · giả thuyết · bằng chứng thực nghiệm. Mỗi định lý: các bước chứng minh, trường hợp biên/suy biến, cách tìm phản ví dụ, chỗ cần phản biện.
+
+## Bằng chứng
+
+Dẫn tới mã, bảng thô, thiết lập, commit hoặc hash. Báo mẫu số ("x/y cấu hình"), độ biến thiên (seed), ngoại lệ và **kết quả âm**. Nếu chưa thử, ghi rõ. Không cộng endpoint phụ thuộc như các lần lặp độc lập.
+
+## Thực thi
+
+Pseudocode, module, interface input/output, seed, split, đối chứng (kể cả baseline mạnh và đối chứng cùng ngân sách byte), smoke test, vị trí metadata và script kiểm toán. Trước khi chạy, lưu dự đoán và tiêu chí vào `FREEZE.md` cùng thư mục. Sau khi mở test, giữ nguyên kế hoạch; mọi thay đổi tách ra biến thể có nhãn riêng.
+
+## Điều kiện quyết định
+
+Tiêu chí định lượng cho PASS, PARTIAL, NOT YET và khi nào kết quả bị vô hiệu do lỗi kỹ thuật. Chỉ kết luận FAIL khi đáp ứng quy tắc #13–17. Giữ mọi nhận định trong miền đã kiểm.
+
+## Bàn giao
+
+> Câu lệnh dán được vào chat mới: repo của dự án, nhánh, thư mục này, thứ tự đọc, điều đã biết, việc chưa làm, cách kiểm chứng, hành động tiếp theo.
