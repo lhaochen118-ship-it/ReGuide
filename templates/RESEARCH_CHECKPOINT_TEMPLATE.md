@@ -42,3 +42,5 @@ Copy into research/checkpoints/CP-<unique-id>.md; maintain research/checkpoints/
 - Loop state and pause/success reason; remaining context/budget if observable:
 - Last validated step, exact unfinished next action, current job IDs/status/config hash/output manifest, dependencies and pending sync:
 - On actual runtime resume: restore this cursor, reconcile actual remote/local artifacts, reuse validated results and continue without routine confirmation. No automatic reactivation assumed.
+
+- Before ending the session: verify goal satisfaction or actual pause constraint; identify independent/pivot alternatives considered and any feasible next action. If a meaningful action remains, execute it now rather than stop after the checkpoint (#67).

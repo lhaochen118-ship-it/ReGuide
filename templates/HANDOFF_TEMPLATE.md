@@ -81,3 +81,5 @@ Số liệu ↔ dữ liệu thô (script) · file trong git ↔ được nhắc 
 - Last completed validated step, exact next unfinished action/command/proof, source cursor, branch/commit, active/backlog IDs, pending sync.
 - Jobs đã submit: ID/tham chiếu không nhạy cảm, trạng thái xác minh, config hash, output/manifest, dependency, slot; không launch lại khi chưa đối chiếu.
 - Khi phiên thực thi tiếp nối, tự khôi phục và chạy bước khả thi tiếp theo không hỏi thường lệ; nếu không có runtime resume, lưu trạng thái và báo giới hạn, không tuyên bố chạy nền.
+
+- Kiểm trước khi kết thúc: mục tiêu đã đạt có căn cứ chưa? Còn việc hữu ích khả thi không? Nếu còn, tiếp tục ngay; nếu tạm dừng, ghi giới hạn thật, bằng chứng và các phương án độc lập/pivot đã xét. Không dùng báo cáo hoặc hoàn thành batch làm lý do dừng (#67).

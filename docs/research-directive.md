@@ -1,6 +1,6 @@
 # Chỉ thị nghiên cứu chung của người dùng
 
-Đây là bộ chỉ thị hiện hành duy nhất, áp dụng cho mọi repo nghiên cứu sử dụng Research-Experience. Đọc cùng [master prompt](autonomous-research-agent.md), [66 quy tắc](working-rules.md) và [bản đồ thực thi](execution-map.md). Các mã D1–D31 được giữ nguyên để tra cứu; nội dung đã thống nhất theo toàn bộ yêu cầu của người dùng ngày 21/12/2026. Lịch sử nguyên văn và các lần bổ sung được giữ trong [Git tại commit nguồn](https://github.com/lhaochen118-ship-it/Research-Experience/blob/de382e939510ee75ac827a2405f13e95d70d420a/docs/research-directive.md), không phải chỉ thị song song.
+Đây là bộ chỉ thị hiện hành duy nhất, áp dụng cho mọi repo nghiên cứu sử dụng Research-Experience. Đọc cùng [master prompt](autonomous-research-agent.md), [67 quy tắc](working-rules.md) và [bản đồ thực thi](execution-map.md). Các mã D1–D31 được giữ nguyên để tra cứu; nội dung đã thống nhất theo toàn bộ yêu cầu của người dùng ngày 21/12/2026. Lịch sử nguyên văn và các lần bổ sung được giữ trong [Git tại commit nguồn](https://github.com/lhaochen118-ship-it/Research-Experience/blob/de382e939510ee75ac827a2405f13e95d70d420a/docs/research-directive.md), không phải chỉ thị song song.
 
 ## A. Chỉ thị hiện hành
 
@@ -90,6 +90,8 @@
 | D40 | Agent tự lặp ý tưởng → toán/prior art → code/test → local hoặc Kaggle CPU/GPU khi cần → kết quả → phân tích/ý tưởng tiếp theo; không đợi prompt cho vòng tiếp. |
 | D41 | Chỉ kết thúc thành công khi mục tiêu chất lượng và dự báo có căn cứ theo yêu cầu: NeurIPS 70–90%, hoặc Q1 90% khi người dùng chỉ định; không tự cấp xác suất. Tạm dừng trung thực khi giới hạn thực tế, user stop hoặc không còn việc khả thi. |
 | D42 | Trước khi cạn token/context lưu checkpoint; khi runtime reset/khôi phục hoặc phiên thực thi tiếp nối, tự phục hồi công việc dang dở. Không hứa tự kích hoạt phiên mới nếu nền tảng không hỗ trợ. |
+
+| D43 | Không tự ý kết thúc phiên khi chưa đạt chất lượng mục tiêu và vẫn còn hành động nghiên cứu hữu ích khả thi; tự tiếp tục, xử lý việc độc lập hoặc pivot. Chỉ tạm dừng do giới hạn thực tế, user stop hoặc blocker đã xác minh chặn toàn bộ công việc; checkpoint và tự nối khi có phiên thực thi tiếp theo (#67). |
 
 ## C. Cách áp dụng
 ### C.1 Tài nguyên và thực thi
