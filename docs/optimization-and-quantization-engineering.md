@@ -57,6 +57,7 @@ Nguyên tắc: **fail closed** khi clipping, overflow, topology không hỗ tr�
 - **Một job mô hình nặng một lúc trên host 15 GB**; chạy song song từng gây OOM kill (`[QM-C] HANDOFF.md` §4.5; OOM ×6 trong phiên).
 - Dùng view `expand` stride‑0 thay cho `repeat_interleave` (B/C nhân theo head ~170 MB/lớp); peak giảm từ 9–14 GB xuống 4–7 GB.
 - Chỉ capture **những lớp được yêu cầu** (`capture_layers(keep=…)`) và chạy **backbone không có LM head**: logits fp64 trên 32K token ≈ 13 GB là thủ phạm OOM ở Kaggle (exit 137) (`DECISION_LOG.md` D9 #2). Đo peak bằng `free -m` lấy mẫu mỗi 10 s.
+- **Capture theo từng lớp (streamed)**: forward tới lớp l, lấy input lớp đó, giải phóng, rồi sang lớp sau, thay vì giữ input fp64 của mọi lớp. Ước tính giảm peak RAM ~24× (24 lớp); bản "lean capture" thực tế (view stride‑0 + scan fp64 tự viết) đưa 130m/2048 token từ ~9 GB xuống ~4.4 GB, là điều kiện để chạy 32K và mô hình 1.3b trên CPU (`[QM-C] research/cassq/NEXT_RUNS.md` B1–B2).
 - Chia job theo layer/quantizer để peak < 30 GB RAM của Kaggle; decode 8K tất cả lớp: mỗi quantizer một kernel (D12 #6).
 - GPU: `torch.cuda.empty_cache()` sau mỗi lớp; mô hình MoE chạy `single_gpu` trên 1×T4; nạp lại mô hình mỗi lượt để tránh trạng thái bẩn.
 

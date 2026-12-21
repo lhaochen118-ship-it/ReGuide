@@ -34,3 +34,4 @@ Rà cơ học từng dòng (độ phủ token) trên các tài liệu nguồn c�
 
 ## Kiểm toán khi dựng Research-Experience (21/12/2026)
 Độ phủ từng dòng của **toàn bộ 165 file `.md`** trên 4 nhánh nghiên cứu so với repo này: 764 dòng phủ thấp, 124 dòng có từ khoá kinh nghiệm; sau khi bỏ danh mục file/lệnh/kết quả, thêm: giao thức đo CPU một luồng (31 lần sau 3 lượt làm nóng, trung vị tỷ số p50), đo token/s CPU và phân biệt cùng kích thước / cùng ngân sách ([optimization §6b](optimization-and-quantization-engineering.md)); mục "không nhận là của tôi" và khai báo đặc tả chốt sau khi thấy số ([playbook §7](research-playbook.md)).
+- Rà lại độc lập (21/12/2026, sau khi dựng repo): chạy lại độ phủ trên cả 165 file `.md` (735 dòng phủ thấp; gần hết là danh mục file, lệnh, kết quả, trích dẫn). Thêm: ghi mức xác minh từng nguồn và lượt tải thất bại ([playbook §2](research-playbook.md)); capture theo từng lớp ([optimization §4](optimization-and-quantization-engineering.md)).
