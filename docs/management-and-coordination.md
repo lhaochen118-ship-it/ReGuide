@@ -60,6 +60,8 @@ Tài liệu handoff **không lặp lại chứng minh**; nó ghi ngữ cảnh, l
 
 ### 3.2 Theo tài nguyên
 - **4 tài khoản Kaggle chạy song song, mỗi kernel dài một tài khoản**; 12 kernel Wave 5 rải trên 4 tài khoản (`[QM-C] DECISION_LOG.md` D12 #6).
+- **Ví dụ đo được (CASS‑Q Wave 5):** 11 + 2 kernel Kaggle CPU/GPU rải trên 4 tài khoản theo **3 + 3 + 3 + 2** (Wave 5) và **1 + 1** (Wave 5b), mỗi kernel 2–4 tiến trình (`par`); hai việc A4 và E2 chạy local cùng lúc. Cả batch mất **92 phút** thời gian thực (từ lần push đầu tới kernel cuối xong), trong khi tổng thời gian từng lệnh trong các `progress.log` là **8.7 giờ** ⇒ tiết kiệm ~**5.7×** thời gian chờ. (Mỗi tiến trình ít luồng hơn, nên đây không phải tăng tốc thuần của một lệnh.) Cách đo: lấy giờ push đầu và giờ kernel cuối dừng, rồi cộng thời gian từng lệnh trong `progress.log` (`[QM-C] reports/WAVE5_REPORT.md`; `REPRODUCE.md` §Wave 5).
+- **Ai chạy kernel nào:** tên tài khoản không bao giờ ghi trong repo; repo chỉ ghi tên kernel. Người dùng giữ bảng tài khoản ↔ kernel để phiên sau xin lại đúng token khi cần tải output (`[QM-G] HANDOFF.md` §7.1).
 - Mô hình lớn chạy song song ở tài khoản khác (người dùng yêu cầu: Qwen2.5‑7B song song với OLMoE) (`[QM-G] HANDOFF.md` §1).
 - **Việc nhẹ chạy local trong lúc Kaggle chạy** (audit, phân tích file damping, viết dự đoán) (`[QM-C] RULES.md` #21).
 - Trong một kernel: nhiều tiến trình (`par`), mỗi tiến trình `cpu // par` luồng.
