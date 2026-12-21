@@ -5,7 +5,7 @@ Kho kinh nghiệm dùng chung cho nghiên cứu AI. **Nguồn hiện hành duy n
 **Tối giản ngữ cảnh:** chỉ đọc, tìm kiếm và ghi lại thông tin có tác động trực tiếp đến quyết định, tính đúng đắn, tốc độ hoặc giá trị khoa học của công việc hiện tại. Không chủ động tìm, đọc, sao chép hay tóm tắt quy định chung của Kaggle hoặc nền tảng khác khi không liên quan; không biến repo thành kho policy. Chỉ tra cứu điểm tối thiểu khi một yêu cầu cụ thể về quyền, giới hạn thực tế, bảo mật, an toàn hoặc xuất bản ảnh hưởng trực tiếp đến tác vụ; vẫn tuân thủ các ràng buộc áp dụng. Giữ kinh nghiệm kỹ thuật thực nghiệm, giới hạn lập lịch nội bộ, lỗi và cách sửa có thể tái sử dụng. Đọc index, diff và phần liên quan trước; không đọc lại tài liệu không đổi, không lưu trùng, không ghi log thừa.
 
 ## Đọc trước khi làm (theo thứ tự, chỉ phần liên quan hoặc đã thay đổi)
-1. [Master prompt](docs/autonomous-research-agent.md), [bản đồ thực thi](docs/execution-map.md), [63 quy tắc](docs/working-rules.md) và [chỉ thị người dùng](docs/research-directive.md).
+1. [Master prompt](docs/autonomous-research-agent.md), [bản đồ thực thi](docs/execution-map.md), [66 quy tắc](docs/working-rules.md) và [chỉ thị người dùng](docs/research-directive.md).
 2. [Sổ lỗi](lessons/README.md), [error learning](docs/error-learning-protocol.md), [research memory](docs/research-memory-protocol.md); đồng bộ main được phép.
 3. Trong repo đề tài: [bootstrap](docs/new-project-bootstrap.md), portfolio, [idea index](ideas/README.md), contributions, checkpoint, paper plan, handoff, FREEZE và raw results.
 4. Theo tác vụ: [playbook](docs/research-playbook.md), [coordination](docs/management-and-coordination.md), [engineering](docs/optimization-and-quantization-engineering.md), [resources](docs/resource-allocation.md), [Kaggle](docs/kaggle-compute-guide.md).
@@ -23,6 +23,8 @@ Kho kinh nghiệm dùng chung cho nghiên cứu AI. **Nguồn hiện hành duy n
 - **Paper + REPRODUCE chỉ viết một lần khi xong cả hướng** (quy tắc #27).
 
 - **Checkpoint:** ghi ngay phát hiện/sự cố; sau tối đa 3 bước có ý nghĩa hoặc ranh giới an toàn sau 30 phút, sau batch/trước gate/chuyển hướng/handoff, tổng hợp delta. Lỗi tổng quát về Research-Experience main; findings I0–I4, proof/evidence, novelty, dependency và paper plan ở repo đề tài; commit/read-back hoặc pending. Chỉ 2–3 hướng ACTIVE, không viết paper/REPRO trước G6. Xem [research memory](docs/research-memory-protocol.md).
+
+- **Vòng lặp tự chủ:** tự nghĩ ý tưởng, toán/prior art, code/test, chạy local/Kaggle CPU/GPU khi cần, lấy kết quả, phân tích và tiếp tục cải tiến ngay, không đợi prompt vòng sau. Dừng thành công chỉ khi có căn cứ đạt mục tiêu NeurIPS 70–90% hoặc Q1 90% nếu người dùng yêu cầu; G6/T70 không tự bằng xác suất. Trước cạn token/context lưu checkpoint; khi runtime thực sự khôi phục, tự nối đúng bước, không chạy trùng job. Tạm dừng khi giới hạn thực tế, user stop hoặc blocker/no feasible action; không hứa tự chạy nền. Xem master prompt §1.2 và #64–66.
 
 ## Chạy và tính toán
 - CPU local trước (unit test, mô hình tí hon, kiểm Monte Carlo, audit); GPU Kaggle chỉ khi giảm thời gian thực. `export OPENBLAS_NUM_THREADS=1` khi chạy nhiều tiến trình; một job mô hình nặng một lúc trên host 15 GB; lệnh dài đặt timeout dài / chạy nền.

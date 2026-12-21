@@ -1,6 +1,6 @@
 # Quy tắc làm việc (kế thừa từ QuantizeMath, áp dụng cho mọi dự án dùng repo này)
 
-Bộ 63 quy tắc hiện hành, tổng hợp yêu cầu người dùng và kinh nghiệm thực tế từ QuantizeMath cùng các dự án sau. Các số quy tắc được giữ ổn định để tham chiếu. Đọc [master prompt](autonomous-research-agent.md) và [bản đồ thực thi](execution-map.md) trước khi làm. Nguồn hiện hành là main; lịch sử thay đổi nằm trong Git.
+Bộ 66 quy tắc hiện hành, tổng hợp yêu cầu người dùng và kinh nghiệm thực tế từ QuantizeMath cùng các dự án sau. Các số quy tắc được giữ ổn định để tham chiếu. Đọc [master prompt](autonomous-research-agent.md) và [bản đồ thực thi](execution-map.md) trước khi làm. Nguồn hiện hành là main; lịch sử thay đổi nằm trong Git.
 
 Ký hiệu nguồn dùng trong toàn bộ `docs/`:
 
@@ -121,3 +121,8 @@ Nguồn: yêu cầu người dùng tự động gom lỗi và contributions/find
 
 ## O. Tiết kiệm token và giữ repo gọn
 63. **Tối giản ngữ cảnh:** chỉ đọc, tìm kiếm và ghi lại thông tin có tác động trực tiếp đến quyết định, tính đúng đắn, tốc độ hoặc giá trị khoa học của công việc hiện tại. Không chủ động tìm, đọc, sao chép hay tóm tắt quy định chung của Kaggle hoặc nền tảng khác khi không liên quan; không biến repo thành kho policy. Chỉ tra cứu điểm tối thiểu khi một yêu cầu cụ thể về quyền, giới hạn thực tế, bảo mật, an toàn hoặc xuất bản ảnh hưởng trực tiếp đến tác vụ; vẫn tuân thủ các ràng buộc áp dụng. Giữ kinh nghiệm kỹ thuật thực nghiệm, giới hạn lập lịch nội bộ, lỗi và cách sửa có thể tái sử dụng. Đọc index, diff và phần liên quan trước; không đọc lại tài liệu không đổi, không lưu trùng, không ghi log thừa. Không loại bỏ bằng chứng bất lợi hoặc lỗi thực sự có ý nghĩa để tiết kiệm token.
+
+## P. Vòng lặp tự chủ và tiếp tục sau reset
+64. **Tự thực thi liên tục:** nghĩ ý tưởng → phân tích toán/prior art → code + kiểm đúng/tối ưu + FREEZE → chạy local hoặc Kaggle CPU/GPU khi cần → thu và kiểm kết quả → cập nhật findings/lỗi/assessment → nghĩ và thực thi bước tiếp. Không dừng sau một vòng hoặc yêu cầu prompt tiếp theo khi vẫn có việc khả thi trong phạm vi đã giao. Giữ 2–3 ACTIVE, giới hạn tài nguyên và checkpoint hiện hành.
+65. **Điều kiện kết thúc:** mục tiêu mặc định là chất lượng NeurIPS hướng 70–90% accept; nếu người dùng chỉ định Q1 và 90% thì dùng đúng mục tiêu đó với journal cụ thể. Kiểm chất lượng, bằng chứng, G6, T70 (NeurIPS) hoặc chuẩn journal tương ứng, và dự báo trung thực riêng. Chỉ DONE khi mục tiêu được chứng minh có căn cứ; chất lượng sẵn sàng nhưng xác suất chưa xác định không được gọi là đạt số. Tiếp tục cải tiến/pivot có căn cứ, không chạy vô ích hoặc hạ mục tiêu. Chỉ tạm dừng vì giới hạn thực tế, user stop hoặc blocker/no feasible action; ghi lý do và việc còn thiếu.
+66. **Phục hồi sau hết token/reset:** checkpoint trước khi cạn context/budget, lưu goal, active IDs, commit, cursor, actual job IDs/status/hash, kết quả, next action chính xác, blocker và pending sync. Khi runtime khôi phục hoặc có phiên thực thi tiếp nối, tự đọc checkpoint, đối chiếu job/artifact và chạy tiếp từ bước dang dở, không chạy lại kết quả hợp lệ hay hỏi xác nhận thường lệ. Nếu runtime không tự kích hoạt phiên mới, không tuyên bố prompt có thể tự reset/chạy nền; chỉ tiếp tục khi có lượt thực thi thật.

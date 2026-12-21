@@ -7,7 +7,7 @@ Kho kinh nghiệm và chỉ thị nghiên cứu dùng chung cho Quantization / E
 **Tối giản ngữ cảnh:** chỉ đọc, tìm kiếm và ghi lại thông tin có tác động trực tiếp đến quyết định, tính đúng đắn, tốc độ hoặc giá trị khoa học của công việc hiện tại. Không chủ động tìm, đọc, sao chép hay tóm tắt quy định chung của Kaggle hoặc nền tảng khác khi không liên quan; không biến repo thành kho policy. Chỉ tra cứu điểm tối thiểu khi một yêu cầu cụ thể về quyền, giới hạn thực tế, bảo mật, an toàn hoặc xuất bản ảnh hưởng trực tiếp đến tác vụ; vẫn tuân thủ các ràng buộc áp dụng. Giữ kinh nghiệm kỹ thuật thực nghiệm, giới hạn lập lịch nội bộ, lỗi và cách sửa có thể tái sử dụng. Đọc index, diff và phần liên quan trước; không đọc lại tài liệu không đổi, không lưu trùng, không ghi log thừa.
 
 ## Bắt đầu
-Đọc [AGENTS.md](AGENTS.md) hoặc [CLAUDE.md](CLAUDE.md), rồi [Master prompt](docs/autonomous-research-agent.md), [bản đồ thực thi](docs/execution-map.md), [63 quy tắc](docs/working-rules.md) và [sổ lỗi](lessons/README.md). Khi dựng hoặc tiếp quản một repo nghiên cứu, theo [bootstrap](docs/new-project-bootstrap.md).
+Đọc [AGENTS.md](AGENTS.md) hoặc [CLAUDE.md](CLAUDE.md), rồi [Master prompt](docs/autonomous-research-agent.md), [bản đồ thực thi](docs/execution-map.md), [66 quy tắc](docs/working-rules.md) và [sổ lỗi](lessons/README.md). Khi dựng hoặc tiếp quản một repo nghiên cứu, theo [bootstrap](docs/new-project-bootstrap.md).
 
 ## Bản đồ tài liệu theo chức năng
 | Lớp | Nội dung | Tài liệu chuẩn |
@@ -25,6 +25,8 @@ Khôi phục trạng thái → xếp hạng và chọn 2–3 ACTIVE → formaliz
 Mỗi tài khoản Kaggle được phép dùng tối đa 3 CPU Commit sessions và 1 GPU Commit session đồng thời, kể cả slot giữ/đang chờ/chưa rõ terminal; nhiều hơn dễ treo theo kinh nghiệm. Tối ưu từng lỗi/lãng phí đã biết, pilot batch theo throughput/accuracy, tận dụng hai T4 bằng parallelism/sharding phù hợp; không giả định VRAM tự gộp. Kiểm quyền/quota thực và trạng thái server, không lách giới hạn. Ledger hiện tại chưa là khóa admission toàn hệ thống.
 
 Sau tối đa 3 bước nghiên cứu có ý nghĩa hoặc ranh giới an toàn sau 30 phút, sau batch và trước gate/handoff: checkpoint delta. Lỗi tổng quát đã sanitize → Research-Experience main; findings, proof/data và paper plans → repo đề tài. Xếp I0–I4 độc lập với novelty/evidence; kiểm dependency/overlap trước khi chọn workshop/A/A* hoặc nhiều bài độc lập. Không viết paper sớm, không tự nộp.
+
+**Vòng lặp tự chủ:** ý tưởng → toán/prior art → code/test → local hoặc Kaggle CPU/GPU khi cần → lấy kết quả → phân tích → ý tưởng tiếp theo. Không cần prompt cho từng vòng. Mục tiêu NeurIPS 70–90%, hoặc Q1 90% khi người dùng chỉ định; đánh giá có căn cứ, không tự gán xác suất. Trước cạn context, lưu checkpoint; khi phiên thực thi khôi phục, tự tiếp tục từ công việc dang dở. Xem master prompt §1.2, #64–66; tự kích hoạt phiên mới phụ thuộc runtime.
 
 ## Mẫu và công cụ
 | Nhiệm vụ | Biểu mẫu |

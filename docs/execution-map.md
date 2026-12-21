@@ -29,6 +29,9 @@ Không phải mọi đề tài đều cần GPU hoặc mọi dạng bằng chứ
 ## 2.1 Checkpoint xuyên suốt các bước
 Sau tối đa 3 bước nghiên cứu có ý nghĩa hoặc điểm an toàn sau 30 phút làm việc, sau batch và trước chuyển gate/hướng/bàn giao, tự gom delta: incident → Research-Experience; finding → repo đề tài; cập nhật dependency, importance và paper plans. Dùng [protocol](research-memory-protocol.md) và các mẫu [finding](../templates/FINDING_TEMPLATE.md), [index](../templates/CONTRIBUTIONS_INDEX_TEMPLATE.md), [paper plan](../templates/PAPER_PLAN_TEMPLATE.md). Ghi receipts và giới hạn nguồn; không tự mở hướng ACTIVE mới. Không cần đợi đến bước 7 mới lưu.
 
+## 2.2 Vòng lặp tự chủ và khôi phục
+Sau khi kiểm chứng mỗi kết quả, tự chọn và thực hiện bước tiếp theo, không chờ prompt mới. Lặp các bước 2–8 trong phạm vi ACTIVE đến khi đạt mục tiêu được giao hoặc gặp điều kiện tạm dừng thật. Chất lượng G6/T70 (hoặc journal Q1 tương ứng) và dự báo accept có căn cứ phải tách riêng. Trước cạn context/budget, lưu checkpoint/handoff cùng job ID, hash và hành động chính xác; khi phiên thực thi được khôi phục, quay lại bước 1 để đối chiếu trạng thái rồi tiếp tục. Xem master prompt §1.2, #64–66. Không giả định có tiến trình nền hoặc tự khởi động phiên nếu runtime không hỗ trợ.
+
 ## 3. Kiểm tra trước commit
 - Mục tiêu và giới hạn WIP nhất quán; số liệu lịch sử và trích dẫn giữ nguyên.
 - Link nội bộ, template, code/claim audit, secret scan và regression test phù hợp.

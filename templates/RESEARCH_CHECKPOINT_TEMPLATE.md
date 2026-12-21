@@ -37,3 +37,8 @@ Copy into research/checkpoints/CP-<unique-id>.md; maintain research/checkpoints/
 - Highest-value next action, exact task/command/proof question:
 - Pending sync and missing evidence:
 - Concise user-facing summary, if needed:
+
+- Assigned goal, venue/track, quality gate, acceptance target and actual justified forecast separately:
+- Loop state and pause/success reason; remaining context/budget if observable:
+- Last validated step, exact unfinished next action, current job IDs/status/config hash/output manifest, dependencies and pending sync:
+- On actual runtime resume: restore this cursor, reconcile actual remote/local artifacts, reuse validated results and continue without routine confirmation. No automatic reactivation assumed.

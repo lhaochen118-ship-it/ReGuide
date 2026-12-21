@@ -43,3 +43,6 @@ Chỉ đồng bộ phần cần thiết cho dự án; dùng index/diff, không t
 
 ## Đánh giá giá trị khoa học
 Khởi tạo assessment ở repo đề tài theo [NEURIPS_ASSESSMENT](../templates/NEURIPS_ASSESSMENT_TEMPLATE.md), đọc [chuẩn NeurIPS](neurips-readiness-assessment.md), cập nhật panel và T70/forecast tại các gate; không dùng điểm tự chấm làm xác suất.
+
+## Vòng lặp và phục hồi
+Khởi tạo goal/venue/target, checkpoint và handoff có next action, job IDs/hash/status. Thực hiện liên tục các vòng nghiên cứu theo master prompt §1.2; khi runtime tiếp nối sau reset, tự phục hồi từ trạng thái đã lưu. Không giả định chạy nền.

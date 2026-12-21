@@ -74,3 +74,10 @@ Số liệu ↔ dữ liệu thô (script) · file trong git ↔ được nhắc 
 
 ## 18. Đánh giá giá trị khoa học và NeurIPS
 - Assessment record, verified reference panel, anchors, significance/originality và evidence; T70 verdict riêng với loại/khoảng forecast hoặc NOT_ESTIMABLE; nguồn chưa đọc và giới hạn. 1–3 hành động nâng chất lượng, chi phí, trigger đánh giá lại.
+
+## 19. Khôi phục vòng lặp tự chủ
+- Goal/venue/track và target accept đã giao (NeurIPS 70–90% hoặc Q1 90% khi chỉ định); quality gate và forecast riêng.
+- Loop state: RUNNING / PAUSED_CONTEXT / PAUSED_RESOURCE / BLOCKED / QUALITY_READY_TARGET_UNVERIFIED / TARGET_NOT_MET / DONE / USER_STOP; lý do thực tế, điều kiện mở lại.
+- Last completed validated step, exact next unfinished action/command/proof, source cursor, branch/commit, active/backlog IDs, pending sync.
+- Jobs đã submit: ID/tham chiếu không nhạy cảm, trạng thái xác minh, config hash, output/manifest, dependency, slot; không launch lại khi chưa đối chiếu.
+- Khi phiên thực thi tiếp nối, tự khôi phục và chạy bước khả thi tiếp theo không hỏi thường lệ; nếu không có runtime resume, lưu trạng thái và báo giới hạn, không tuyên bố chạy nền.

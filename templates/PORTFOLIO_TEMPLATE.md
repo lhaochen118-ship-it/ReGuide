@@ -81,3 +81,8 @@ Keep research inventory distinct from manuscript drafts, use actual evidence, re
 | P-ID | Assessment link / evidence snapshot | Closest-work / accepted-paper anchors | T70 verdict | Forecast type and interval or NOT_ESTIMABLE | >=70% supported? / uncertainty | Next scientific bottleneck |
 |---|---|---|---|---|---|---|
 | | | | | | | |
+
+## Autonomous loop state
+- Assigned objective/venue, acceptance target (NeurIPS 70–90%, or explicitly requested Q1 90%), quality gate and separate forecast:
+- Current loop status, checkpoint link, last validated step, next executable action, actual blocking/pause reason if any:
+- Resume/reconcile existing jobs before submitting new work; continue within ACTIVE without routine user prompts.

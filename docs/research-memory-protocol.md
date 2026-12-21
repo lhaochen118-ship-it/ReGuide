@@ -96,3 +96,6 @@ Checkpoint sau 3 bước hoặc ranh giới bắt buộc phải có: phạm vi n
 
 ## 9. Tích lũy đánh giá chất lượng công trình
 Tại checkpoint có thay đổi claim/evidence/prior art, cập nhật assessment của P-ID theo [chuẩn NeurIPS](neurips-readiness-assessment.md): panel, anchor, T70, forecast riêng và lý do thay đổi. Giữ snapshot cũ có provenance; không ghi assessment riêng của đề tài về Research-Experience.
+
+## 10. Checkpoint trước ngắt phiên và tiếp tục tự chủ
+Ngoài checkpoint thông thường, ghi trạng thái khôi phục trước cạn token/context/budget, lưu mục tiêu, gate/forecast, bước vừa kiểm chứng, next action chính xác, job ID/hash/status, nguồn, pending sync và blocker. Khi phiên thực thi thực sự được khôi phục, đọc checkpoint rồi đối chiếu job/artifact trước khi tự chạy tiếp; không chờ prompt cho mỗi vòng, không chạy lại kết quả hợp lệ. Xem master prompt §1.2 và #64–66. Nếu không có cơ chế runtime tự resume, không tuyên bố có thể tự kích hoạt phiên mới.
