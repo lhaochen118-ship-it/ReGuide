@@ -14,3 +14,6 @@ Nguồn chuẩn: Research-Experience main. Đọc đầu mỗi phiên và trư�
 | [RE-20261221-FS06](RE-20261221-FS06.md) | Tải tệp lớn vượt hạn tổng | VERIFIED | Phân biệt timeout toàn yêu cầu và timeout khi không nhận dữ liệu. Giới hạn retry và không tiêu thụ bản tải dở. |
 | [RE-20261221-OR01](RE-20261221-OR01.md) | Khả thi, dịch chuyển chi phí và đối chứng | Theo hồ sơ nguồn, chuyển miền còn mở | Kiểm chi phí tối thiểu, đặc trưng trước quyết định và tốc độ cập nhật |
 | [RE-20261221-OR02](RE-20261221-OR02.md) | Phạm vi kiểm toán | Có phương án thay thế, quota thực chưa biết | Kiểm mount, tập phụ thuộc và phiên bản nguồn thay thế |
+| [RE-20261221-FS07](RE-20261221-FS07.md) | Kiểm tra hàng đợi và phiên bản | OPEN | Không dùng cờ mặc định của danh sách để giải phóng GPU. Không xóa phiên đang chạy, có đầu ra hoặc chứa phiên bản khác. |
+| [RE-20261221-FS08](RE-20261221-FS08.md) | Đối chứng vô hướng và chiều dữ liệu | VERIFIED | Kiểm ndim trước phép giảm chiều, chạy cả baseline hằng số trong test. |
+| [RE-20261221-FS09](RE-20261221-FS09.md) | Thư mục đóng gói bị giữ từ job trước | VERIFIED | Dùng một biến thư mục cho cả sinh và gửi. Đối chiếu slug, phiên bản và hash mã khi thu output. |
