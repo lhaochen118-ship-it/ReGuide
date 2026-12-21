@@ -15,6 +15,21 @@ Viết và **commit trước khi xem bất kỳ kết quả nào** của lượt
 - Ngân sách: thời gian ước lượng mỗi lượt (`est_min`), tổng giờ, thiết bị (CPU/T4/…), tài khoản (không ghi tên):
 - Các cấu hình **đã có số trong repo và sẽ không chạy lại**:
 
+## So với bài gốc (chỉ thị D6–D10, `docs/research-directive.md`)
+| Chỉ số | Số bài gốc khai báo (bảng/trang) | Giao thức của bài gốc (mô hình, bit, calib, tập đánh giá, ngữ cảnh) | Nguồn số so sánh: reported / reproduced from description / ours | Mục tiêu "≥" |
+|---|---|---|---|---|
+- Chỉ số nào chỉ cần **bằng hoặc hơn** số đã khai báo để thành paper:
+- Số nào bài gốc không cung cấp nên phải reproduce theo mô tả (ghi đoạn mô tả đã dùng):
+- Benchmark đã có số (của bài gốc hay repo) và **sẽ không chạy lại**:
+
+## Lập luận toán (chỉ thị D11–D13)
+- Định lý / mệnh đề dự kiến, giả thiết, vì sao giải thích được kết quả trước khi chạy:
+
+## Tài nguyên (`docs/resource-allocation.md`)
+- Nơi chạy (CPU local / Kaggle CPU / T4 ×2 / RTX PRO 6000) và ước lượng `T = t_queue + t_load + t_run`:
+- T4 ×2: data parallel hay model parallel, bộ nhớ đỉnh dự kiến mỗi GPU; batch size:
+- Số kernel và phân tài khoản (≤ 3 CPU + 1 GPU mỗi tài khoản; tên kernel, không ghi tên tài khoản):
+
 ## Dự đoán (có khoảng số)
 1. …  (ví dụ: "phương pháp X thắng baseline ở ≥ 8/12 cấu hình; trung vị gain 2–5 %")
 2. …  (dự đoán phản chứng: "nếu Y xảy ra thì nguyên nhân là Z")

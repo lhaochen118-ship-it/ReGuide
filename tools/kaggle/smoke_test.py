@@ -28,6 +28,8 @@ def main():
     for i in range(torch.cuda.device_count()):
         p = torch.cuda.get_device_properties(i)
         print(f"gpu{i}", p.name, round(p.total_memory / 2**30, 2), "GiB", "bf16", torch.cuda.is_bf16_supported())
+    if torch.cuda.device_count() > 1:  # T4 x2: 2 separate memories; direct GPU<->GPU copy once crashed (route via CPU)
+        print("peer_access_0_1", torch.cuda.can_device_access_peer(0, 1))
     if shutil.which("free"):
         print(subprocess.run(["free", "-g"], capture_output=True, text=True).stdout)
     for p in ["/kaggle/working", "/tmp", os.path.expanduser("~")]:

@@ -1,7 +1,8 @@
 """Build Kaggle kernel folders (script + kernel-metadata.json) from a job table. No credentials are stored anywhere.
 
     python tools/kaggle/make_kernels.py --jobs experiments/jobs.py OUTDIR KAGGLE_USER JOB [JOB ...]
-    KAGGLE_API_TOKEN=$(cat /root/.kaggle_<acc>/access_token) kaggle kernels push -p OUTDIR/<job> [--accelerator NvidiaTeslaT4]
+    tools/kaggle/queue_guard.sh <cpu|t4|rtx> OUTDIR/<job> ACC1 ACC2 ...   (push + queue rule: RTX 30 / T4 15 / CPU 10 min, 3 tries per account)
+    job keys: accelerator=cpu|t4|rtx, machine_shape (rtx), competition_sources, kernel_sources, internet
 
 Merged from two generators that ran ~30 kernels in QuantizeMath:
   * research/minimax-rotation-feedback  experiments/kaggle/make_kernels.py   (mode "script": one self-contained
@@ -24,6 +25,7 @@ Rules learned the hard way (docs/kaggle-compute-guide.md): one long kernel per a
 push again; keep kernel folders (they contain the account name) out of git; each job writes results incrementally.
 """
 import argparse
+import sys
 import base64
 import io
 import json
@@ -114,13 +116,25 @@ def main():
         d = os.path.join(a.outdir, name)
         os.makedirs(d, exist_ok=True)
         open(os.path.join(d, fn), "w").write(code)
+        acc = job.get("accelerator", "t4" if job.get("gpu") else "cpu")  # cpu | t4 (T4 x2) | rtx (RTX PRO 6000)
+        assert acc in ("cpu", "t4", "rtx"), acc
+        shape = {"cpu": "", "t4": "NvidiaTeslaT4"}.get(acc) or job.get("machine_shape") or os.environ.get("RTX_MACHINE_SHAPE", "")
+        if acc == "rtx" and not shape:
+            sys.exit(f"{name}: rtx needs machine_shape (job key or RTX_MACHINE_SHAPE); read it once with "
+                     "'kaggle kernels pull <kernel-that-ran-on-RTX> -m' (docs/resource-allocation.md §4)")
+        if acc == "rtx" and not job.get("competition_sources"):
+            sys.exit(f"{name}: rtx (competition grant) needs competition_sources=[<slug>] (ask the user)")
         meta = dict(id=f"{a.user}/{name}", title=name, code_file=fn, language="python", kernel_type="script",
-                    is_private=True, enable_gpu=bool(job.get("gpu", False)), enable_tpu=False,
-                    enable_internet=bool(job.get("internet", True)), dataset_sources=job.get("dataset_sources", []),
-                    kernel_sources=job.get("kernel_sources", []), competition_sources=[], model_sources=[])
+                    is_private=True, enable_gpu=acc != "cpu", enable_tpu=False,
+                    # RTX grant kernels run offline: weights/data come from an asset kernel via kernel_sources
+                    enable_internet=bool(job.get("internet", acc != "rtx")),
+                    dataset_sources=job.get("dataset_sources", []), kernel_sources=job.get("kernel_sources", []),
+                    competition_sources=job.get("competition_sources", []), model_sources=job.get("model_sources", []))
+        if shape:
+            meta["machine_shape"] = shape
         json.dump(meta, open(os.path.join(d, "kernel-metadata.json"), "w"), indent=1)
-        print(f"{d}: {n} {'runs' if job.get('mode') == 'script' else 'commands'}"
-              f" -> kaggle kernels push -p {d}{' --accelerator NvidiaTeslaT4' if job.get('gpu') else ''}")
+        print(f"{d}: {n} {'runs' if job.get('mode') == 'script' else 'commands'} [{acc}]"
+              f" -> tools/kaggle/queue_guard.sh {acc} {d} ACC1 ACC2 ...")
 
 
 if __name__ == "__main__":

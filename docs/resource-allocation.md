@@ -56,7 +56,8 @@ Nguồn: `[QM-G] docs/HANDOFF.md` §12 (quan sát kernel của một dự án kh
    "kernel_sources": ["<user>/<asset-kernel-chứa-trọng-số>"],
    "dataset_sources": [], "model_sources": [], "machine_shape": "<đọc từ kernel mẫu>"}
   ```
-  Dùng `tools/kaggle/make_kernels.py` với job có `kernel_sources` và sửa `competition_sources` / `enable_internet` theo trên.
+  `tools/kaggle/make_kernels.py` tự sinh metadata này từ job: `dict(..., accelerator="rtx", machine_shape="<chuỗi thật>", competition_sources=["<slug>"], kernel_sources=["<user>/<asset>"])`. Thiếu `machine_shape` hay `competition_sources` thì generator dừng và báo lỗi. Với RTX, `internet` mặc định là false. Đẩy bằng `tools/kaggle/queue_guard.sh rtx DIR ACC1 ACC2 …`: công cụ đọc `machine_shape` từ metadata.
+- T4 ×2: chạy `smoke_test.py` một lần để in `peer_access_0_1`. Dù kết quả là True, vẫn không copy trực tiếp GPU↔GPU (đã gây illegal memory access); chuyển tensor qua CPU khi chia lớp.
 - **Mẫu "asset kernel"** (vì kernel RTX không có internet):
   1. Một kernel **CPU có internet** tải trọng số và dữ liệu (HF, WikiText‑2, C4) thành **file thật** trong `/kaggle/working/` (không để symlink tới cache HF), rồi để công khai hoặc dùng chung trong các tài khoản.
   2. Kernel RTX gắn nó qua `kernel_sources`. Đọc từ `/kaggle/input/<asset-kernel>/…`, đặt `HF_HUB_OFFLINE=1`, `TRANSFORMERS_OFFLINE=1`.

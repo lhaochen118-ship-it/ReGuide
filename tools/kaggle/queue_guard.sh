@@ -5,13 +5,16 @@
 #   t4  (T4 x2):              still QUEUED after 15 min -> same, 3 tries per account
 #   cpu:                      10 min (older rule #9), 3 tries per account
 # The kernel id in kernel-metadata.json is rewritten to <ACC>/<slug> for each account.
-# RTX needs RTX_MACHINE_SHAPE (read it once from a kernel that ran on RTX: kaggle kernels pull ... -m; see
+# RTX takes machine_shape from kernel-metadata.json (make_kernels.py writes it) or RTX_MACHINE_SHAPE (read it once from a kernel that ran on RTX: kaggle kernels pull ... -m; see
 # docs/resource-allocation.md §4). Records each push in the ledger (tools/kaggle/ledger.py, outside the repo).
 # Exit 0 + "RUNNING <acc>/<slug>" when it leaves the queue; exit 3 when every account timed out (ask the user).
 . "$(dirname "$0")/_token.sh"
 kind=$1; dir=$2; shift 2
 case $kind in
-  rtx) lim=${QG_RTX_MIN:-30}; acc_flag=(--accelerator "${RTX_MACHINE_SHAPE:?set RTX_MACHINE_SHAPE}");;
+  rtx) lim=${QG_RTX_MIN:-30}
+       shape=${RTX_MACHINE_SHAPE:-$(python3 -c "import json,sys;print(json.load(open(sys.argv[1])).get('machine_shape',''))" "$dir/kernel-metadata.json")}
+       [ -n "$shape" ] || { echo "rtx: no machine_shape in metadata and RTX_MACHINE_SHAPE unset"; exit 1; }
+       acc_flag=(--accelerator "$shape");;
   t4)  lim=${QG_T4_MIN:-15};  acc_flag=(--accelerator NvidiaTeslaT4);;
   cpu) lim=${QG_CPU_MIN:-10}; acc_flag=();;
   *) echo "KIND must be t4|rtx|cpu"; exit 1;;

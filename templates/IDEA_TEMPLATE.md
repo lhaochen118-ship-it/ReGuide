@@ -8,9 +8,13 @@ Theo quy tắc #27 (`docs/working-rules.md`), đây là ghi chú nghiên cứu. 
 
 Một ví dụ đơn giản, điểm yếu của phương pháp gần nhất, vì sao thay đổi có thể giúp, và một tình huống nó có thể hại. Ghi nguồn đối chiếu tính mới (nhãn: mới / đã có (trích) / chưa kiểm).
 
+## So với bài gốc
+
+Chỉ số bài gốc đã khai báo (bảng/trang) và giao thức của nó. Chỉ số nào ta nhắm **≥** (chỉ cần một vài chỉ số, chỉ thị D6). Số nào phải reproduce theo mô tả (D8). Hội nghị A\* nhắm tới và ước lượng accept thẳng thắn, có lý do (D3–D4).
+
 ## Công thức
 
-Định nghĩa kích thước, biến ngẫu nhiên, miền, lượng từ, hàm mất mát, đơn vị. Tách: mệnh đề đã chứng minh · giả thuyết · bằng chứng thực nghiệm. Mỗi định lý: các bước chứng minh, trường hợp biên/suy biến, cách tìm phản ví dụ, chỗ cần phản biện.
+**Toán là nền tảng (D11–D13):** cơ chế của mô hình giải thích hiện tượng thế nào, định lý hay tính chất mới nào. Định nghĩa kích thước, biến ngẫu nhiên, miền, lượng từ, hàm mất mát, đơn vị. Tách: mệnh đề đã chứng minh · giả thuyết · bằng chứng thực nghiệm. Mỗi định lý: các bước chứng minh, trường hợp biên/suy biến, cách tìm phản ví dụ, chỗ cần phản biện.
 
 ## Bằng chứng
 
