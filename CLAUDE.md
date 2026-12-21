@@ -4,6 +4,9 @@ Kho **kinh nghiệm làm việc dùng chung** cho các dự án nghiên cứu Qu
 
 Khi làm việc **trong repo này**: chỉ thêm/sửa kinh nghiệm, luôn kèm nguồn (`[QM-G]`/`[QM-R]`/`[QM-C]`/`[QM-S]` + đường dẫn, hoặc tên dự án + ngày). Không xoá kinh nghiệm cũ; nếu sai thì ghi đính chính bên cạnh.
 
+## Chỉ thị thực thi ưu tiên · v2.0 (21/12/2026)
+**Đọc [Autonomous Mathematical AI Research Agent](docs/autonomous-research-agent.md) trước khi ra quyết định nghiên cứu.** Đây là master prompt mới: mục tiêu danh mục ≥12 paper A* độc lập, khám phá toán học từ nguyên lý, cổng kiểm chứng, phản biện đối nghịch và đánh giá NeurIPS khách quan. Mục tiêu 70–90% là khát vọng, không phải xác suất đã biết. Khi nội dung cũ nói ngang vài chỉ số là đủ thành paper, hiểu là đủ qua sàng lọc kỹ thuật; chỉ G6 mới là submission-ready. Với nghiên cứu lý thuyết, yêu cầu bằng chứng phù hợp dạng đóng góp, không ép benchmark không liên quan. Giữ nguyên quy trình tiết kiệm tài nguyên, trung thực, bảo mật và nhánh được giao. Xem [portfolio template](templates/PORTFOLIO_TEMPLATE.md), [review template](templates/REVIEW_TEMPLATE.md). Nguồn: yêu cầu nâng cấp prompt ngày 21/12/2026.
+
 ## Đọc trước khi làm (theo thứ tự)
 1. [docs/working-rules.md](docs/working-rules.md) — 40 quy tắc người dùng đã đặt; bắt buộc. #31–#40 là [chỉ thị nghiên cứu chung 21/12/2026](docs/research-directive.md) (nguyên văn + giải thích), ưu tiên khi lệch với quy tắc cũ.
 2. [ideas/README.md](ideas/README.md) — sổ tay ý tưởng, rồi hồ sơ đang làm và mục Bàn giao của nó.

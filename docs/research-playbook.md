@@ -165,3 +165,6 @@ Làm trước khi viết, ghi vào tài liệu đánh giá (`[QM-G] docs/RESEARC
 - [ ] Đã soát lỗi số (fp16/bf16 overflow, NaN) trước khi diễn giải.
 - [ ] Mọi số trong tài liệu có claim trong script kiểm và khớp dữ liệu thô.
 - [ ] Phạm vi tuyên bố khớp miền đã kiểm; giới hạn ghi rõ.
+
+## 9. Tầng chiến lược đa công trình (v2.0, 21/12/2026)
+Nguồn: yêu cầu nâng cấp prompt của người dùng. Dùng [master prompt](autonomous-research-agent.md) cho pipeline portfolio → math discovery → prior-art tribunal → claim-evidence → G0–G6 → adversarial review. Các gate chi tiết trong playbook vẫn hữu ích cho từng hướng nhưng không thay gate manuscript. Dùng [portfolio template](../templates/PORTFOLIO_TEMPLATE.md) và [review template](../templates/REVIEW_TEMPLATE.md). Điểm tự đánh giá không phải xác suất accept; chỉ giữ số ước lượng cũ dưới dạng lịch sử, không dùng như calibration. Đánh giá theory/negative/concept theo tiêu chí phù hợp. Không benchmark lại toàn bộ bài gốc nếu không cần, nhưng bổ sung đối chứng quyết định khi thiếu hoặc không tương thích.

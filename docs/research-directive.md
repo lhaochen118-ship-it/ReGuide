@@ -132,3 +132,6 @@
 | Mục tiêu "NeurIPS" trong các repo trước | **≥ 70 % accept ở hội nghị A\*** (D3); tự chọn hội nghị phù hợp nhất và nói thẳng. |
 | #28 không hứa 90 % | Vẫn giữ: ước lượng có lý do. Nay thêm yêu cầu nói thẳng, không khiêm tốn quá mức (D4). |
 | (chưa có) | D25 số phiên mỗi tài khoản; D26–D27, D30–D31 chọn và dùng GPU; D6–D10 tiêu chí so với số bài gốc. |
+
+## D. Bổ sung / đính chính về chuẩn paper (21/12/2026)
+Nguồn: yêu cầu nâng cấp prompt ngày 21/12/2026; chi tiết thực thi tại [Autonomous Mathematical AI Research Agent](autonomous-research-agent.md). Phần A giữ nguyên nguyên văn. Mục tiêu mới là ít nhất 12 manuscript A* độc lập, hướng NeurIPS; 70–90% là mục tiêu tham vọng cho từng manuscript trưởng thành, không phải số dự báo có sẵn. D6–D10 và C.2–C.3 được hiểu là tiết kiệm chi phí và sàng lọc kỹ thuật: so với số reported có thể đủ cho một mốc, không tự nó đủ cho một bài A*. Phải kiểm novelty, significance, correctness, evidence, limitations và reproducibility theo dạng đóng góp. Lý thuyết chặt có thể đứng độc lập; claim thực nghiệm bắt buộc có bằng chứng phù hợp. Chỉ trạng thái G6 sau audit và phản biện mới gọi là submission-ready; số dự đoán accept không được suy từ điểm tự chấm. Khi mâu thuẫn, D này và master prompt mới được ưu tiên trong chiến lược nghiên cứu; quy định trung thực/bảo mật vẫn giữ nguyên.

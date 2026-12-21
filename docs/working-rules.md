@@ -84,3 +84,14 @@ Các quy tắc dưới đây mới hơn và được ưu tiên khi lệch với 
 39. **Chọn GPU:** (1) **RTX PRO 6000 96 GB**, dễ treo hàng đợi 20–30 phút; (2) **T4 ×2**, chạy ngay nhưng **2 × 16 GB không tự gộp thành một vùng nhớ** ⇒ kiểm **model parallel hay data parallel** trước khi chọn. Tự ước lượng `T = t_queue + t_load + t_run` để chọn. **Tận dụng hết batch size**, chạy song song hoặc hợp nhất 2 T4. Chi tiết và metadata RTX: [resource-allocation.md](resource-allocation.md) §3–§4. (D26–D27, D30–D31)
 40. **Tự xử lý hàng đợi:** **RTX PRO 6000 treo > 30 phút** → huỷ, đẩy lại; **T4 ×2 treo > 15 phút** → huỷ, đẩy lại. **3 lần vẫn treo → chuyển tài khoản khác, lặp lại.** Dùng `tools/kaggle/queue_guard.sh`. (D28–D29)
 
+
+## J. Chỉ thị thực thi v2.0 (21/12/2026)
+Nguồn: yêu cầu nâng cấp prompt của người dùng ngày 21/12/2026. Áp dụng [master prompt](autonomous-research-agent.md) trước các quy tắc chiến lược cũ; không xóa lịch sử.
+41. Duy trì portfolio ≥12 công trình độc lập là mục tiêu, không chia nhỏ cùng đóng góp. Candidate/draft không phải paper-ready.
+42. Mỗi ý tưởng: formalize từ nguyên lý, khảo sát phương án cạnh tranh, tìm phản ví dụ, kiểm chứng độc lập, phân biệt proof/conjecture/test số.
+43. Novelty phải qua ma trận prior art và kiểm tương đương toán; ghi mức truy cập nguồn, không bịa citation.
+44. #33 chỉ là ngưỡng sàng lọc kỹ thuật, không đủ thành bài A*. Baseline reported dùng lại khi tương thích; claim nào cần proof/experiment nào thì thực hiện đúng loại bằng chứng đó.
+45. Tách gate G0–G6 khỏi verdict PASS/PARTIAL/NOT YET/FAIL từng test. Giữ fail hợp lệ; biến thể mới có freeze riêng; không promote khi lỗi chí tử hay thiếu bằng chứng chính.
+46. Phản biện theo Quality/Clarity/Significance/Originality và dạng đóng góp; đánh giá độc lập nếu có thật, nếu không thì ghi same-model simulation. Mục tiêu 70–90% không phải probability mặc định. Không hứa accept, không đổi score thành xác suất.
+47. Tối ưu information gain, critical path và chi phí; sử dụng tài nguyên được phép, theo điều khoản và giới hạn thực tế. Không bịa khả năng, lượt chạy, tiến độ hoặc làm việc nền.
+48. Kiểm checklist và policy chính thức của venue theo năm nộp; người thực hiện chịu trách nhiệm kiểm tra nội dung, disclosure AI khi cần, và quyết định nộp. Không tự nộp hay thao túng peer review.

@@ -4,6 +4,10 @@ Kho kinh nghiệm dùng chung để làm (và làm tiếp) các đề tài nghi�
 
 Phiên Claude mới: đọc [CLAUDE.md](CLAUDE.md) trước. Bắt đầu dự án mới: [docs/new-project-bootstrap.md](docs/new-project-bootstrap.md).
 
+## Master prompt v2.0 · Autonomous Mathematical AI Research Agent
+- [Master prompt](docs/autonomous-research-agent.md): phát triển danh mục ≥12 bài A* độc lập, math-first, prior-art tribunal, proof audit, claim-evidence, compute-efficient execution, red-team và cổng G0–G6. Mục tiêu 70–90% accept là khát vọng; không giả định hay bảo đảm.
+- [AGENTS.md](AGENTS.md): entry point đa agent; [portfolio template](templates/PORTFOLIO_TEMPLATE.md) và [review template](templates/REVIEW_TEMPLATE.md) cho dự án nghiên cứu.
+
 ## Tài liệu (`docs/`)
 
 | File | Nội dung |

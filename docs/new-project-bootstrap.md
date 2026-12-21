@@ -11,6 +11,9 @@
 6. Rà prior art theo [research-playbook.md](research-playbook.md) §2 (kèm công cụ tra cứu §2b) trước khi chọn hướng; mở `ideas/01-…/` theo mẫu.
 7. Nếu dự án học được kinh nghiệm mới: thêm vào repo này (kèm nguồn) để dự án sau dùng.
 
+## Bổ sung bootstrap v2.0 (21/12/2026)
+Nguồn: yêu cầu nâng cấp prompt ngày 21/12/2026. Chép thêm AGENTS.md; giữ [master prompt](autonomous-research-agent.md) và các quy tắc. Ở repo dự án, tạo research/PORTFOLIO.md từ [portfolio template](../templates/PORTFOLIO_TEMPLATE.md), lập index các ý tưởng cũ trước khi scout thêm, khai báo ngân sách/phạm vi, kiểm gate và overlap theo từng manuscript. Khi gần G5, dùng [review template](../templates/REVIEW_TEMPLATE.md). Không ghi paper-ready hoặc xác suất accept nếu chưa có bằng chứng. Không chép hoặc công bố secret.
+
 ## Chuyển kinh nghiệm giữa các repo (bài học từ chính việc dựng kho này)
 - Một lượt chép ban đầu bởi subagent (đọc mọi nhánh) vẫn sót; người dùng hỏi lại "còn sót không?" 3 lần, mỗi lần kiểm cơ học lại tìm thêm: lần 2 ≈ 15 mục (đo kernel CPU, lỗi solver/dung sai, hậu kiểm/holdout, báo cáo đợt); lần 3 tìm trong transcript phiên (công cụ tra cứu tài liệu) và trong comment code + log chạy (bắt OOM theo lượt, log `peak_gb`, cảnh báo vô hại).
 - Quy trình kiểm cơ học đã dùng (nên làm ngay từ lượt đầu):

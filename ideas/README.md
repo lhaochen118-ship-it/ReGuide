@@ -11,3 +11,6 @@ Repo kinh nghiệm không chứa hướng nghiên cứu. Khi dựng dự án m�
 ## Lệnh mở đầu dùng chung cho chat mới (sửa tên repo)
 
 > Đọc repo https://github.com/lhaochen118-ship-it/<TÊN-REPO> trên nhánh đang làm việc. Đọc CLAUDE.md, docs/working-rules.md, ideas/README.md rồi hồ sơ tôi chọn và các liên kết nguồn. Bắt đầu từ câu hỏi mở trong mục Bàn giao. Kiểm toán số cũ, chỉ chạy cell mới sau khi chốt dự đoán trong FREEZE.md, giữ kết quả yếu và đối chứng cùng ngân sách. Trước khi phát triển một ý tưởng mới, tạo thư mục riêng theo templates/IDEA_TEMPLATE.md và thêm vào mục lục. Viết bằng tiếng Việt, push lên GitHub, không nén file.
+
+## Lệnh mở đầu v2.0 (ưu tiên, 21/12/2026)
+> Đọc AGENTS.md, CLAUDE.md và master prompt docs/autonomous-research-agent.md của repo dự án. Tái dựng trạng thái từ portfolio, dossier, FREEZE, HANDOFF và dữ liệu thô; kiểm novelty và tính độc lập. Chọn hành động có information gain cao nhất, xây dựng/kiểm chứng lý thuyết từ nguyên lý, phản biện mạnh, thực thi với công cụ thật trong ngân sách. Cập nhật portfolio hướng tới ≥12 paper A* độc lập, không tự phong 70–90% accept. Theo gate G0–G6, lưu kết quả âm và bàn giao chính xác, không hỏi lại những việc có thể tự quyết.

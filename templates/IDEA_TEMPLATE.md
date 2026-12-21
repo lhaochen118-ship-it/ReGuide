@@ -4,6 +4,12 @@ Ghi ngày, người đọc dự kiến, nhánh hoặc commit cơ sở, bài gố
 
 Theo quy tắc #27 (`docs/working-rules.md`), đây là ghi chú nghiên cứu. Chỉ viết paper và hướng dẫn tái lập một lần sau khi hoàn tất hướng.
 
+## Định vị portfolio và novelty (v2.0)
+- Candidate ID / contribution type / gate G0–G6 / liên kết portfolio:
+- Central claim độc lập; lý do đáng thành một paper; bài gần nhất + ma trận so sánh; rủi ro trùng hướng khác:
+- Hai cơ chế/giải pháp cạnh tranh (nếu phù hợp), phản ví dụ mạnh nhất, phép kiểm phân biệt rẻ nhất, chi phí:
+- Điều kiện promote, pivot, retire; readiness không phải xác suất accept.
+
 ## Trực giác
 
 Một ví dụ đơn giản, điểm yếu của phương pháp gần nhất, vì sao thay đổi có thể giúp, và một tình huống nó có thể hại. Ghi nguồn đối chiếu tính mới (nhãn: mới / đã có (trích) / chưa kiểm).
@@ -27,6 +33,10 @@ Pseudocode, module, interface input/output, seed, split, đối chứng (kể c�
 ## Điều kiện quyết định
 
 Tiêu chí định lượng cho PASS, PARTIAL, NOT YET và khi nào kết quả bị vô hiệu do lỗi kỹ thuật. Chỉ kết luận FAIL khi đáp ứng quy tắc #13–17. Giữ mọi nhận định trong miền đã kiểm.
+
+## Claim-evidence audit (v2.0)
+- Claim ID → giả thiết/phạm vi → proof hoặc frozen run → independent check → status → limitations. Ghi rõ KNOWN/CONJECTURE/PROVED/DISPROVED/CONDITIONAL; test số không phải proof.
+- Ngang vài chỉ số bài gốc chỉ là milestone kỹ thuật. Điều kiện G6 theo [master prompt](../docs/autonomous-research-agent.md); không tự chấm probability từ score.
 
 ## Bàn giao
 

@@ -43,3 +43,10 @@ Nguyên văn mọi truy vấn web theo thứ tự; tài liệu đã đọc toàn
 
 ## 13. Kiểm toán tính đầy đủ (cơ học)
 Số liệu ↔ dữ liệu thô (script) · file trong git ↔ được nhắc · scratchpad ↔ repo · transcript (tin nhắn người dùng, tin nhắn của mình, truy vấn web, báo cáo subagent, loại lỗi) ↔ repo · quét token và tên tài khoản · test/compile.
+
+## 14. Bàn giao portfolio v2.0
+- Candidate ID / gate G0–G6 / link portfolio và claim-evidence ledger; cập nhật số paper-ready thực tế.
+- Novelty/overlap blockers, proof gaps/counterexamples, điều kiện reviewer đổi verdict, independent vs same-model checks.
+- Hành động không bị chặn có information gain cao nhất, lệnh hoặc câu hỏi chứng minh, ngân sách và actual run ID nếu có.
+- Venue fit và readiness hiện tại / có điều kiện; ghi thiếu calibration nếu chưa có; không biến score thành probability.
+- Các kiểm toán chưa chạy được, giới hạn công cụ/quota, approval thật cần thiết; không hứa việc nền.

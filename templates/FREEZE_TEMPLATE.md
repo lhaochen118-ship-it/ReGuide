@@ -48,3 +48,10 @@ Viết và **commit trước khi xem bất kỳ kết quả nào** của lượt
 
 ## Thay đổi sau khi chốt (nếu có)
 - <ngày> · thay đổi · lý do · ảnh hưởng tới so sánh
+
+## Bổ sung v2.0 — khóa quyết định trước dữ liệu
+- Claim ID, hướng tốt của metric (higher/lower), smallest meaningful effect, margin non-inferiority/equivalence nếu áp dụng:
+- Phân biệt exploratory / confirmatory; split/holdout chưa dùng; đơn vị độc lập và phương pháp paired/uncertainty/multiple testing phù hợp:
+- Giao thức tuning đối chứng, ngân sách công bằng, cách ghi endpoint âm và lỗi kỹ thuật:
+- Giả thuyết đối nghịch và kết quả phân biệt; điều kiện dừng/pivot; id biến thể nếu mở test mới:
+- Mục tiêu ngang/vượt chỉ số là milestone kỹ thuật, không phải bằng chứng đủ để submit A*. Giữ mọi kết quả và freeze gốc; dùng [master prompt](../docs/autonomous-research-agent.md).

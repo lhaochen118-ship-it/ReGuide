@@ -1,0 +1,49 @@
+# Internal adversarial review · <candidate ID> · <revision>
+Source: [Autonomous Mathematical AI Research Agent](../docs/autonomous-research-agent.md). This is an internal simulation, not an actual conference review. Check current official venue rubric and contribution type. Give each reviewer the same evidence packet without the desired acceptance rate or author assessment.
+
+## Review metadata
+- Manuscript / commit / evidence snapshot:
+- Target venue / year / track / contribution type:
+- Lens: theory+novelty / experiments+statistics / impact+clarity+ethics / synthesis:
+- Independent actual reviewer, separate agent or same-model sequential pass (state honestly):
+- Sources actually checked / missing evidence / confidence:
+
+## Independent review
+- Summary of central claim, in reviewer’s own words:
+- Strongest case for acceptance (specific evidence):
+- Strongest case for rejection (specific evidence):
+- Closest prior work / possible equivalence:
+- Theory: assumptions, proof gaps, counterexamples, scope:
+- Empirical: protocol, baselines, leakage, uncertainty, ablations, missing endpoints, resource fairness:
+- Significance: what changes if the result is correct?
+- Clarity / reproducibility / limitations / ethics / policy:
+- Contribution-specific evaluation (N/A with reason allowed):
+- Fatal issues (block promotion):
+- Major repairable issues:
+- Minor issues:
+- Three to five actionable questions and evidence that would change verdict:
+
+| Axis | 1 poor / 2 fair / 3 good / 4 excellent / UNKNOWN | Specific evidence |
+|---|---|---|
+| Quality | | |
+| Clarity | | |
+| Significance | | |
+| Originality | | |
+
+- Overall internal venue-style score (1–6; verify current venue scale), recommendation and confidence:
+- No fabricated probability; if forecasting, state actual calibration, assumptions and uncertainty:
+- Conditions for a higher/lower score:
+
+## Author response (after independent review)
+| Issue ID | Response and concrete fix | New proof/run/source | Claim narrowed? | Resolved / open |
+|---|---|---|---|---|
+| | | | | |
+
+## Area-chair-style synthesis (after all reviews)
+- Score range and dependence/independence limitations:
+- Disagreements and resolution from evidence:
+- Weakest defensible axis:
+- Unresolved fatal/major issues:
+- Readiness: continue / pivot / retire / ready for human submission decision:
+- Current vs conditional future assessment (do not treat as probability):
+- Venue fit and why:
