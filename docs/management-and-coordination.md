@@ -67,6 +67,8 @@ Tài liệu handoff **không lặp lại chứng minh**; nó ghi ngữ cảnh, l
 - Trong một kernel: nhiều tiến trình (`par`), mỗi tiến trình `cpu // par` luồng.
 - Kernel quá dài (> ngân sách giờ) → **chia nhỏ** và tái dùng kết quả trung gian (damping CV nạp qua `rel_init`) (`[QM-G] HANDOFF.md` §7.1).
 
+- Quy định số phiên (3 CPU + 1 GPU mỗi tài khoản), chọn GPU, xếp job, sổ tài khoản, nhiều phiên Claude cùng lúc: [resource-allocation.md](resource-allocation.md).
+
 ### 3.3 Subagent
 - Dùng subagent cho việc đọc/tra cứu song song: đọc toàn văn PDF prior art (qua `pdftotext`), "fetch closest prior-art pages" (`[QM-G] HANDOFF.md` §11: 2 subagent; `[QM-C]`: 6 subagent).
 - **Bài học:** báo cáo của subagent phải được ghi vào repo ngay. MaCa đã được subagent đọc nhưng không được ghi, chỉ lộ ra ở audit D10 khi trích mọi arXiv id từ các báo cáo subagent và đối chiếu với repo.

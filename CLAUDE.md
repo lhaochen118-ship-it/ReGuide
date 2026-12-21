@@ -5,15 +5,16 @@ Kho **kinh nghiệm làm việc dùng chung** cho các dự án nghiên cứu Qu
 Khi làm việc **trong repo này**: chỉ thêm/sửa kinh nghiệm, luôn kèm nguồn (`[QM-G]`/`[QM-R]`/`[QM-C]`/`[QM-S]` + đường dẫn, hoặc tên dự án + ngày). Không xoá kinh nghiệm cũ; nếu sai thì ghi đính chính bên cạnh.
 
 ## Đọc trước khi làm (theo thứ tự)
-1. [docs/working-rules.md](docs/working-rules.md) — 30 quy tắc người dùng đã đặt; bắt buộc.
+1. [docs/working-rules.md](docs/working-rules.md) — 40 quy tắc người dùng đã đặt; bắt buộc. #31–#40 là [chỉ thị nghiên cứu chung 21/12/2026](docs/research-directive.md) (nguyên văn + giải thích), ưu tiên khi lệch với quy tắc cũ.
 2. [ideas/README.md](ideas/README.md) — sổ tay ý tưởng, rồi hồ sơ đang làm và mục Bàn giao của nó.
-3. Tuỳ việc: [research-playbook](docs/research-playbook.md) · [quản lý & điều phối](docs/management-and-coordination.md) · [kỹ thuật quantization & tối ưu](docs/optimization-and-quantization-engineering.md) · [Kaggle](docs/kaggle-compute-guide.md) · [bài học](docs/lessons-learned.md).
+3. Tuỳ việc: [research-playbook](docs/research-playbook.md) · [quản lý & điều phối](docs/management-and-coordination.md) · [kỹ thuật quantization & tối ưu](docs/optimization-and-quantization-engineering.md) · [Kaggle](docs/kaggle-compute-guide.md) · [phân bổ tài khoản/CPU/GPU/phiên](docs/resource-allocation.md) · [bài học](docs/lessons-learned.md).
 
 ## Cách làm việc (tóm tắt)
 - **Giao tiếp:** tiếng Việt, ngắn. Trong lúc chạy chỉ hiện một dòng `%` (`tools/kaggle/progress.sh`). Khi xong: "tích cực/tiêu cực trên N test case", N tính bằng máy. Không dán log dài. Không cảnh báo token trong chat.
 - **Tự chủ:** không dừng hỏi về hướng đi; hướng mới ghi vào `ideas/` + hàng đợi để chạy đồng loạt lượt sau. Chỉ hỏi khi vướng môi trường (không GPU, kẹt hàng đợi mọi tài khoản, license/luật thi, hết quota) hoặc cần thêm tài khoản Kaggle.
 - **Không chạy lại** cái đã có số hợp lệ (kể cả bên trong một benchmark: chỉ chạy cửa sổ/lớp/cấu hình còn thiếu).
 - **Ý tưởng mới → thư mục `ideas/NN-ten/`** theo [templates/IDEA_TEMPLATE.md](templates/IDEA_TEMPLATE.md) ngay khi mở; **`FREEZE.md` với dự đoán có khoảng số trước khi chạy** ([mẫu](templates/FREEZE_TEMPLATE.md)).
+- **Mục tiêu và tiêu chí (chỉ thị 21/12):** ≥ 70 % accept ở hội nghị A\*, đánh giá thẳng thắn. Đủ thành paper khi một vài chỉ số mới ≥ số bài gốc đã khai báo. Số đã khai báo dùng lại, không reproduce; số thiếu thì reproduce theo mô tả. Toán và hiểu bản chất mô hình là nền tảng, ít phụ thuộc chạy kiểm chứng.
 - **Chấm:** PASS / PARTIAL / NOT YET / FAIL. FAIL chỉ khi rất tiêu cực *sau khi* soát code (chiều, đơn vị, dữ liệu, baseline) và thử ít nhất một thiết lập khác. Hơi âm → biến thể có lý do, chạy lượt sau. Lỗi kỹ thuật ≠ FAIL khoa học. Không đổi endpoint sau khi thấy số.
 - **Rà code trước mỗi batch** (cờ CLI có được tôn trọng, glob đệ quy, tính thừa, ép kiểu bão hoà, fail-closed) — checklist ở [docs/optimization-and-quantization-engineering.md §8](docs/optimization-and-quantization-engineering.md).
 - **Chất lượng bằng chứng:** baseline mạnh (kể cả một hằng số tốt), cùng ngân sách byte, nhiều seed, chỉ số đầu-cuối (PPL WikiText‑2 + C4 theo giao thức GPTQ), báo "x/y" + trung vị gain ghép cặp, không coi cặp lồng nhau là độc lập. Phân biệt lỗi số (fp16 overflow/NaN) với lỗi thuật toán trước khi kết luận.
@@ -22,7 +23,7 @@ Khi làm việc **trong repo này**: chỉ thêm/sửa kinh nghiệm, luôn kèm
 
 ## Chạy và tính toán
 - CPU local trước (unit test, mô hình tí hon, kiểm Monte Carlo, audit); GPU Kaggle chỉ khi giảm thời gian thực. `export OPENBLAS_NUM_THREADS=1` khi chạy nhiều tiến trình; một job mô hình nặng một lúc trên host 15 GB; lệnh dài đặt timeout dài / chạy nền.
-- Kaggle: token chỉ trong container (`/root/.kaggle_<acc>/access_token`, chmod 600), chọn tài khoản bằng `KAGGLE_API_TOKEN=$(cat …)` (KAGGLE_CONFIG_DIR bị bỏ qua). Sinh kernel bằng `python tools/kaggle/make_kernels.py --jobs <jobs.py> OUTDIR USER JOB…`, push với `--accelerator NvidiaTeslaT4` cho GPU. Hàng đợi > 10 phút → delete + push lại hoặc đổi tài khoản (`tools/kaggle/watch.sh`). Output chỉ tải được sau khi kernel dừng. Chi tiết: [docs/kaggle-compute-guide.md](docs/kaggle-compute-guide.md).
+- Kaggle: token chỉ trong container (`/root/.kaggle_<acc>/access_token`, chmod 600), chọn tài khoản bằng `KAGGLE_API_TOKEN=$(cat …)` (KAGGLE_CONFIG_DIR bị bỏ qua). Sinh kernel bằng `python tools/kaggle/make_kernels.py --jobs <jobs.py> OUTDIR USER JOB…`, push với `--accelerator NvidiaTeslaT4` cho GPU. Mỗi tài khoản **3 phiên CPU + 1 phiên GPU** cùng lúc. GPU: **RTX PRO 6000 96 GB** (treo hàng đợi > 30 phút → huỷ, đẩy lại) hoặc **T4 ×2** (> 15 phút → huỷ, đẩy lại; 2 × 16 GB không gộp, phải kiểm data/model parallel). 3 lần vẫn treo → đổi tài khoản; CPU giữ 10 phút (`tools/kaggle/queue_guard.sh`, `tools/kaggle/ledger.py`, [resource-allocation.md](docs/resource-allocation.md)). Output chỉ tải được sau khi kernel dừng. Chi tiết: [docs/kaggle-compute-guide.md](docs/kaggle-compute-guide.md).
 - Mỗi lượt ghi kết quả ngay (jsonl), kèm lệnh chính xác, seed, phiên bản, SHA‑256 dữ liệu; kiểm ngân sách giờ trước mỗi lượt (`SKIP (time budget)`).
 
 ## Trước mỗi commit / push

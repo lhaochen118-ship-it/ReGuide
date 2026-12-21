@@ -56,6 +56,7 @@ Luôn chạy một **kernel thăm dò môi trường** trước job thật (in `
 ## 5. Hàng đợi, theo dõi và tiến độ
 
 - **Quy tắc 10 phút**: kernel ở `QUEUED` quá 10 phút → `delete -y` rồi `push` lại, hoặc đổi tài khoản. Đã xảy ra 5–6 lần.
+- **Cập nhật 21/12/2026 (quy định người dùng):** RTX PRO 6000 treo > 30 phút, T4 ×2 treo > 15 phút → huỷ + đẩy lại; 3 lần vẫn treo → tài khoản khác, lặp lại. CPU giữ 10 phút. Tự động bằng `tools/kaggle/queue_guard.sh KIND DIR ACC1 ACC2 …`. Mỗi tài khoản tối đa 3 phiên CPU + 1 phiên GPU. Quy trình đầy đủ: [resource-allocation.md](resource-allocation.md).
 - [tools/kaggle/watch.sh](../tools/kaggle/watch.sh) `ACC KERNEL RUN_MINUTES`: đợi rời hàng đợi tối đa 10 phút (in `STILL_QUEUED_10MIN`), rồi theo dõi trong RUN_MINUTES và in các dòng tiến độ cuối từ log.
 - [tools/kaggle/wait_done.sh](../tools/kaggle/wait_done.sh) `MAX_MIN ACC/K1 [ACC/K2 ...]`: thoát khi một kernel bất kỳ dừng.
 - [tools/kaggle/progress.sh](../tools/kaggle/progress.sh) `START_EPOCH TONG_PHUT ACC/K1 ...`: **một dòng** thanh % theo thời gian (giới hạn 99 % khi còn chạy) + trạng thái từng kernel — đây là thứ duy nhất hiện cho người dùng trong lúc chạy.
@@ -98,6 +99,7 @@ Nguồn: `[QM-G] experiments/kaggle/qcal_e2e_gpu.py` (vòng `for run in job["run
 - **Nhiều tài khoản song song**: 4 tài khoản, mỗi kernel dài một tài khoản; 12 kernel Wave 5 rải trên 4 tài khoản. Hỏi người dùng thêm tài khoản khi muốn tăng tốc (quy tắc #7).
 - **Khi nào dùng Kaggle** (quy tắc #24): chỉ khi giảm thời gian thực sau khi tính cả xếp hàng + tải dữ liệu. Unit test, audit, checksum, phân tích dữ liệu đã có: CPU local. Mô hình 1–7B end-to-end, đo tốc độ kernel: Kaggle GPU. Nhiều job CPU nặng RAM (≤ 30 GB): Kaggle CPU session song song.
 - **Chọn GPU**: T4 đủ cho LLM 7–8B theo lớp (2×T4 cho 7B fp16). Mô hình MoE lớn (Qwen‑MoE, Mixtral) hoặc 7B fp32 toàn mô hình cần GPU lớn hơn.
+- **RTX PRO 6000 (96 GB)**: cách chọn, cách lấy `machine_shape` thật, metadata `competition_sources` / `kernel_sources` / `enable_internet=false`, mẫu asset kernel: [resource-allocation.md](resource-allocation.md) §3–§4.
 - **Mẫu "asset kernel" cho GPU mạnh không có internet** (quan sát từ một dự án khác của người dùng, chưa dùng ở QuantizeMath, cần xác minh quyền): một kernel CPU có internet tải trọng số mô hình thành file thật, để công khai; các kernel GPU RTX PRO 6000 (96 GB, cấp qua competition grant, **không có internet**) gắn nó qua `kernel_sources` (`HANDOFF.md` §12).
 - Model/dataset tải trực tiếp trong kernel từ HF (`enable_internet=true`) thay vì upload dataset riêng, trừ khi dữ liệu nhỏ có thể nhúng trong tarball (WikiText‑2 test parquet).
 - Checkpoint công khai được tải và lượng tử hoá **ngay trong phiên Kaggle** thay vì mang cache riêng ra ngoài (`[QM-R] ideas/01-minimax-rotation/real-gemv/PUBLIC.md`).
