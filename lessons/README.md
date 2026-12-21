@@ -12,3 +12,5 @@ Nguồn chuẩn: Research-Experience main. Đọc đầu mỗi phiên và trư�
 | [RE-20261221-FS04](RE-20261221-FS04.md) | Cấu hình SDK trong môi trường có proxy | VERIFIED | Kiểm import, kế thừa CA của runtime, không tắt xác minh TLS. Không log thông tin xác thực. |
 | [RE-20261221-FS05](RE-20261221-FS05.md) | Trạng thái phiên API không đọc được | OPEN | Khi kiểm tra quota, giữ chỗ đến khi có trạng thái kết thúc xác nhận. Kiểm tra metadata và server lại trước khi mở phiên mới. |
 | [RE-20261221-FS06](RE-20261221-FS06.md) | Tải tệp lớn vượt hạn tổng | VERIFIED | Phân biệt timeout toàn yêu cầu và timeout khi không nhận dữ liệu. Giới hạn retry và không tiêu thụ bản tải dở. |
+| [RE-20261221-OR01](RE-20261221-OR01.md) | Khả thi, dịch chuyển chi phí và đối chứng | Theo hồ sơ nguồn, chuyển miền còn mở | Kiểm chi phí tối thiểu, đặc trưng trước quyết định và tốc độ cập nhật |
+| [RE-20261221-OR02](RE-20261221-OR02.md) | Phạm vi kiểm toán | Có phương án thay thế, quota thực chưa biết | Kiểm mount, tập phụ thuộc và phiên bản nguồn thay thế |
