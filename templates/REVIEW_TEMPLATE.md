@@ -47,3 +47,8 @@ Source: [Autonomous Mathematical AI Research Agent](../docs/autonomous-research-
 - Readiness: continue / pivot / retire / ready for human submission decision:
 - Current vs conditional future assessment (do not treat as probability):
 - Venue fit and why:
+
+## Scientific merit and T70 assessment
+- Link to completed [NeurIPS assessment](NEURIPS_ASSESSMENT_TEMPLATE.md) instantiated in topic repo: reference panel, verified ranks/decisions, closest-work claim comparison and anchors for each score.
+- T70 verdict and each gate condition; separate forecast type/range or NOT_ESTIMABLE; current vs conditional; reviewer dependence and uncertainty. No rank/score/win-count conversion.
+- Top 1–3 scientific improvements, expected evidence and reassessment trigger.

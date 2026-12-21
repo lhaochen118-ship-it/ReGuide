@@ -5,14 +5,14 @@ Kho kinh nghiệm và chỉ thị nghiên cứu dùng chung cho Quantization / E
 **Mục tiêu:** viết ra ít nhất 20 bài báo A* độc lập và hướng tới khả năng accept NeurIPS 70–90% khi có căn cứ. Phát triển chuyên sâu 2–3 hướng đồng thời (tối đa 3), lưu mọi hướng tiềm năng còn lại. Không bảo đảm accept hoặc đánh đổi chất lượng để đạt số lượng.
 
 ## Bắt đầu
-Đọc [AGENTS.md](AGENTS.md) hoặc [CLAUDE.md](CLAUDE.md), rồi [Master prompt](docs/autonomous-research-agent.md), [bản đồ thực thi](docs/execution-map.md), [59 quy tắc](docs/working-rules.md) và [sổ lỗi](lessons/README.md). Khi dựng hoặc tiếp quản một repo nghiên cứu, theo [bootstrap](docs/new-project-bootstrap.md).
+Đọc [AGENTS.md](AGENTS.md) hoặc [CLAUDE.md](CLAUDE.md), rồi [Master prompt](docs/autonomous-research-agent.md), [bản đồ thực thi](docs/execution-map.md), [62 quy tắc](docs/working-rules.md) và [sổ lỗi](lessons/README.md). Khi dựng hoặc tiếp quản một repo nghiên cứu, theo [bootstrap](docs/new-project-bootstrap.md).
 
 ## Bản đồ tài liệu theo chức năng
 | Lớp | Nội dung | Tài liệu chuẩn |
 |---|---|---|
 | 0 | Khởi động, quyền, thứ tự và nguồn chuẩn | [Execution map](docs/execution-map.md) · [Bootstrap](docs/new-project-bootstrap.md) |
 | 1 | Mục tiêu, chiến lược và quy tắc | [Master prompt](docs/autonomous-research-agent.md) · [Working rules](docs/working-rules.md) · [Research directive](docs/research-directive.md) |
-| 2 | Khám phá, chọn hướng, toán, prior art, evidence, review | [Research playbook](docs/research-playbook.md) · [Idea index](ideas/README.md) |
+| 2 | Khám phá, chọn hướng, toán, prior art, evidence, review | [Research playbook](docs/research-playbook.md) · [Chuẩn NeurIPS](docs/neurips-readiness-assessment.md) · [Idea index](ideas/README.md) |
 | 3 | Điều phối, tối ưu code, CPU/GPU, Kaggle | [Coordination](docs/management-and-coordination.md) · [Engineering](docs/optimization-and-quantization-engineering.md) · [Resource allocation](docs/resource-allocation.md) · [Kaggle guide](docs/kaggle-compute-guide.md) |
 | 4 | Học từ lỗi, checkpoint, findings và paper plans | [Error learning](docs/error-learning-protocol.md) · [Research memory](docs/research-memory-protocol.md) · [Incident index](lessons/README.md) · [Lessons learned](docs/lessons-learned.md) |
 | 5 | Nguồn gốc kinh nghiệm và bằng chứng | [Source map](docs/quantizemath-source-map.md) · lịch sử Git |
@@ -31,7 +31,7 @@ Sau tối đa 3 bước nghiên cứu có ý nghĩa hoặc ranh giới an toàn 
 | Khóa thí nghiệm, lập lịch | [FREEZE](templates/FREEZE_TEMPLATE.md) · [NEXT_RUNS](templates/NEXT_RUNS_TEMPLATE.md) |
 | Sổ phát hiện và paper plans | [FINDING](templates/FINDING_TEMPLATE.md) · [CONTRIBUTIONS_INDEX](templates/CONTRIBUTIONS_INDEX_TEMPLATE.md) · [PAPER_PLAN](templates/PAPER_PLAN_TEMPLATE.md) |
 | Checkpoint, lỗi, bàn giao | [RESEARCH_CHECKPOINT](templates/RESEARCH_CHECKPOINT_TEMPLATE.md) · [CHECKPOINTS_INDEX](templates/CHECKPOINTS_INDEX_TEMPLATE.md) · [INCIDENT](templates/INCIDENT_TEMPLATE.md) · [HANDOFF](templates/HANDOFF_TEMPLATE.md) |
-| Phản biện | [REVIEW](templates/REVIEW_TEMPLATE.md) |
+| Phản biện | [REVIEW](templates/REVIEW_TEMPLATE.md) · [NEURIPS_ASSESSMENT](templates/NEURIPS_ASSESSMENT_TEMPLATE.md) |
 
 - `tools/kaggle/`: sinh kernel, thăm dò môi trường, ledger, queue guard, watch, wait, progress. Xem [Kaggle guide](docs/kaggle-compute-guide.md) và [resource allocation](docs/resource-allocation.md).
 - `tools/audit/`: secret scan, kiểm claim từ dữ liệu thô; `tools/ideas_check.py`: kiểm cấu trúc idea và link nội bộ.

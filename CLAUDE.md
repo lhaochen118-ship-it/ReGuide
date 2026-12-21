@@ -3,7 +3,7 @@
 Kho kinh nghiệm dùng chung cho nghiên cứu AI. **Nguồn hiện hành duy nhất: nhánh main.** Giữ nguồn kinh nghiệm (`[QM-G]`, `[QM-R]`, `[QM-C]`, `[QM-S]` hoặc dự án/ngày/commit), dữ liệu và lịch sử Git; sửa quy tắc tại tài liệu chuẩn, không tạo bản sao theo phiên bản. Research-Experience chứa quy trình và bài học đã sanitize; repo đề tài chứa nghiên cứu riêng. Không ghi đè thay đổi của phiên khác.
 
 ## Đọc trước khi làm (theo thứ tự)
-1. [Master prompt](docs/autonomous-research-agent.md), [bản đồ thực thi](docs/execution-map.md), [59 quy tắc](docs/working-rules.md) và [chỉ thị người dùng](docs/research-directive.md).
+1. [Master prompt](docs/autonomous-research-agent.md), [bản đồ thực thi](docs/execution-map.md), [62 quy tắc](docs/working-rules.md) và [chỉ thị người dùng](docs/research-directive.md).
 2. [Sổ lỗi](lessons/README.md), [error learning](docs/error-learning-protocol.md), [research memory](docs/research-memory-protocol.md); đồng bộ main được phép.
 3. Trong repo đề tài: [bootstrap](docs/new-project-bootstrap.md), portfolio, [idea index](ideas/README.md), contributions, checkpoint, paper plan, handoff, FREEZE và raw results.
 4. Theo tác vụ: [playbook](docs/research-playbook.md), [coordination](docs/management-and-coordination.md), [engineering](docs/optimization-and-quantization-engineering.md), [resources](docs/resource-allocation.md), [Kaggle](docs/kaggle-compute-guide.md).
@@ -39,3 +39,5 @@ git diff --stat
 - Kiểm các incident mới đã được ghi và đồng bộ về Research-Experience (hoặc có CENTRAL_SYNC_PENDING và lý do); không để lỗi đã biết tái diễn âm thầm.
 - Cập nhật Research-Experience trên main; repo đề tài làm trên nhánh được giao, không tạo PR khi chưa được yêu cầu, không force-push. Kết thúc commit bằng các dòng attribution theo hướng dẫn của phiên.
 - Khi người dùng hỏi "còn thiếu gì không?": chạy kiểm toán cơ học ở [docs/management-and-coordination.md §5](docs/management-and-coordination.md), không rà theo trí nhớ.
+
+- **Đánh giá xứng đáng NeurIPS:** đọc [chuẩn NeurIPS](docs/neurips-readiness-assessment.md); so contribution thực chất với closest work, NeurIPS/A* tiêu biểu và A/B/Q1 liên quan. Ghi T70 và forecast riêng, không biến rank/score thành xác suất. Lưu assessment trong repo đề tài trước G5/G6, theo #60–62.

@@ -19,7 +19,7 @@ Nguồn: yêu cầu sắp xếp lại quy trình ngày 21/12/2026. Đây là b�
 | 5. Preflight | Engineering, resource allocation, Kaggle, incident guard | Sửa mọi lỗi/lãng phí đã biết, kiểm reference/regression, slot, batch và dual T4 |
 | 6. Chạy | Chỉ job đủ điều kiện của ACTIVE; thu log/metadata | Raw data, code hash, trạng thái và chi phí thực |
 | 7. Kiểm tra & học | [Checkpoint](../templates/RESEARCH_CHECKPOINT_TEMPLATE.md), claim audit, kết quả âm, incident và finding | Incident central, contribution cards/index trong repo đề tài, paper plan, commit receipts hoặc pending |
-| 8. Review & publish-ready | [Review](../templates/REVIEW_TEMPLATE.md), gate G0–G6 | Paper + REPRO chỉ khi qua gate, human verification |
+| 8. Review & publish-ready | [Chuẩn NeurIPS](neurips-readiness-assessment.md), [Assessment](../templates/NEURIPS_ASSESSMENT_TEMPLATE.md), [Review](../templates/REVIEW_TEMPLATE.md), gate G0–G6 | Paper + REPRO khi qua gate, T70 verdict và forecast riêng, human verification |
 | 9. Bàn giao | [HANDOFF](../templates/HANDOFF_TEMPLATE.md), [NEXT_RUNS](../templates/NEXT_RUNS_TEMPLATE.md) | Milestone tiếp theo, slot/backlog, incident sync, commit |
 
 Không phải mọi đề tài đều cần GPU hoặc mọi dạng bằng chứng; dùng gate tương ứng dạng đóng góp. Lỗi hoặc thiếu dữ kiện quay lại bước thích hợp, không nhảy qua cổng. Khi xuất hiện ý tưởng mới, lưu riêng vào backlog rồi quay lại nhóm ACTIVE. Nếu phát hiện sai sót trong quy trình/hướng dẫn, sửa nguồn chuẩn và cập nhật liên kết/đính chính chứ không tạo bản sao mâu thuẫn.

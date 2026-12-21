@@ -38,3 +38,6 @@ Nguồn chuẩn duy nhất là Research-Experience main. Áp dụng [bản đồ
 |---|---|---|
 | `lhaochen118-ship-it/QuantizeMath` | nguồn gốc kinh nghiệm (GPTQ calibration, minimax rotation, CASS‑Q) | xem [quantizemath-source-map.md](quantizemath-source-map.md) |
 | `lhaochen118-ship-it/Qualcomm-Quantization` | mở rộng / tổng quát hoá một bài của Qualcomm AI Research, nhắm NeurIPS | chứa danh sách bài Qualcomm AI (1 265 bài; 566 bài A*/A/Q1) dạng `.xlsx`; cũng có ở repo `lhaochen118-ship-it/Qualcomm` |
+
+## Đánh giá giá trị khoa học
+Khởi tạo assessment ở repo đề tài theo [NEURIPS_ASSESSMENT](../templates/NEURIPS_ASSESSMENT_TEMPLATE.md), đọc [chuẩn NeurIPS](neurips-readiness-assessment.md), cập nhật panel và T70/forecast tại các gate; không dùng điểm tự chấm làm xác suất.

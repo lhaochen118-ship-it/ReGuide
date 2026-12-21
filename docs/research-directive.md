@@ -1,6 +1,6 @@
 # Chỉ thị nghiên cứu chung của người dùng
 
-Đây là bộ chỉ thị hiện hành duy nhất, áp dụng cho mọi repo nghiên cứu sử dụng Research-Experience. Đọc cùng [master prompt](autonomous-research-agent.md), [59 quy tắc](working-rules.md) và [bản đồ thực thi](execution-map.md). Các mã D1–D31 được giữ nguyên để tra cứu; nội dung đã thống nhất theo toàn bộ yêu cầu của người dùng ngày 21/12/2026. Lịch sử nguyên văn và các lần bổ sung được giữ trong [Git tại commit nguồn](https://github.com/lhaochen118-ship-it/Research-Experience/blob/de382e939510ee75ac827a2405f13e95d70d420a/docs/research-directive.md), không phải chỉ thị song song.
+Đây là bộ chỉ thị hiện hành duy nhất, áp dụng cho mọi repo nghiên cứu sử dụng Research-Experience. Đọc cùng [master prompt](autonomous-research-agent.md), [62 quy tắc](working-rules.md) và [bản đồ thực thi](execution-map.md). Các mã D1–D31 được giữ nguyên để tra cứu; nội dung đã thống nhất theo toàn bộ yêu cầu của người dùng ngày 21/12/2026. Lịch sử nguyên văn và các lần bổ sung được giữ trong [Git tại commit nguồn](https://github.com/lhaochen118-ship-it/Research-Experience/blob/de382e939510ee75ac827a2405f13e95d70d420a/docs/research-directive.md), không phải chỉ thị song song.
 
 ## A. Chỉ thị hiện hành
 
@@ -72,6 +72,12 @@
 | D34 | Findings có ID/file riêng, index, importance I0–I4, novelty/evidence độc lập, proof/run, dependency, paper role, revision; giữ known, conjecture, negative, counterexample và invalidated đúng nhãn. |
 | D35 | Tổ chức paper plans theo central claim, dependency closure, overlap và evidence; workshop subset hoàn chỉnh, paper A/A* tổng quát hoặc paper độc lập ngang cấp khi thật sự độc lập. Kiểm venue/track/policy; không salami slice, không tự submit, không tăng WIP quá 3. |
 | D36 | Chỉ viết paper + REPRO khi qua G0–G6, không viết lại mỗi vòng. Mọi claim, số liệu, trích dẫn và đánh giá khả năng accept phải trung thực, kiểm toán được. |
+
+### A9. Chuẩn giá trị khoa học và NeurIPS
+| # | Quy định |
+|---|---|
+| D37 | Đối chiếu proposed method với closest work, NeurIPS/A* tiêu biểu, rank A/B, Q1 liên quan và public reject/borderline nếu có; xác minh nguồn/rank/track/year, đọc bằng chứng, so đóng góp thực chất theo [chuẩn NeurIPS](neurips-readiness-assessment.md). |
+| D38 | Mục tiêu xứng đáng 70% accept: dùng cổng chất lượng T70 riêng với dự báo P(accept); đánh giá công tâm theo rubric, phản biện và so paper thật; chỉ báo khoảng xác suất có căn cứ, không tự cấp 70%. |
 
 ## C. Cách áp dụng
 ### C.1 Tài nguyên và thực thi

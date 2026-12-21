@@ -1,6 +1,6 @@
 # Quy tắc làm việc (kế thừa từ QuantizeMath, áp dụng cho mọi dự án dùng repo này)
 
-Bộ 59 quy tắc hiện hành, tổng hợp yêu cầu người dùng và kinh nghiệm thực tế từ QuantizeMath cùng các dự án sau. Các số quy tắc được giữ ổn định để tham chiếu. Đọc [master prompt](autonomous-research-agent.md) và [bản đồ thực thi](execution-map.md) trước khi làm. Nguồn hiện hành là main; lịch sử thay đổi nằm trong Git.
+Bộ 62 quy tắc hiện hành, tổng hợp yêu cầu người dùng và kinh nghiệm thực tế từ QuantizeMath cùng các dự án sau. Các số quy tắc được giữ ổn định để tham chiếu. Đọc [master prompt](autonomous-research-agent.md) và [bản đồ thực thi](execution-map.md) trước khi làm. Nguồn hiện hành là main; lịch sử thay đổi nằm trong Git.
 
 Ký hiệu nguồn dùng trong toàn bộ `docs/`:
 
@@ -113,3 +113,8 @@ Nguồn: yêu cầu người dùng tự động gom lỗi và contributions/find
 57. **Hai đích lưu trữ:** lỗi, nguyên nhân, fix, kiểm chứng, tổng quát hóa và guard → Research-Experience; mọi scientific finding nhỏ/lớn, known/conjecture/negative/counterexample/theorem/mechanism/algorithm → repo đề tài. Không công khai phát hiện riêng ở kho chung; nếu bị chặn, ghi CENTRAL_SYNC_PENDING hoặc PROJECT_SYNC_PENDING. Không mất dữ liệu hay nhân bản claim.
 58. **Sổ đóng góp chuẩn:** mỗi finding có ID/file riêng, index xếp theo I0–I4, novelty và evidence độc lập, proof/run/nguồn, dependency, giới hạn, paper role, revision và bước xác minh. Hợp nhất trùng, giữ kết quả bị bác bỏ và cập nhật dependents; không nhận conjecture/known là mới hoặc tính điểm thành xác suất accept.
 59. **Bản đồ paper candidate:** nhóm F-ID theo central claim, dependency closure, core/support/appendix, novelty/evidence và overlap. Đề xuất subset hoàn chỉnh cho workshop phù hợp, tập kết quả tổng quát cho A/A* hoặc nhiều bài độc lập khi thật sự có đóng góp riêng. Kiểm policy/rank/track; không salami-slice, không trùng submission, không tăng WIP quá 3, giữ #27 và G0–G6. Mục tiêu vẫn ≥20 paper A* hướng NeurIPS 70–90%, không bảo đảm.
+
+## N. Đối chiếu đóng góp khoa học và chuẩn NeurIPS
+60. **Đánh giá giá trị khoa học bằng paper thật:** mỗi proposed method có panel closest work, NeurIPS/A* tiêu biểu, A/B/Q1 liên quan, bài nền tảng và public reject/borderline nếu có. Xác minh rank/track/year/decision, đọc phần cần thiết, đối chiếu theorem/assumption/mechanism/evidence; không cherry-pick, không coi rank là chất lượng từng paper.
+61. **Chuẩn chất lượng T70 và dự báo accept tách riêng:** áp dụng [chuẩn NeurIPS](neurips-readiness-assessment.md), rubric Quality/Clarity/Significance/Originality, phản biện độc lập khi có thật, ma trận đối chiếu, claim-evidence và gate. T70_PASS không đồng nghĩa xác suất 70%. Chỉ báo xác suất có calibration hoặc expert judgment đủ căn cứ và nhãn rõ; nếu thiếu dùng NOT_ESTIMABLE. Không chuyển score/rank/số bài thắng thành phần trăm.
+62. **Đánh giá lặp theo bằng chứng:** screening G1/G2, panel G4, red-team G5, audit G6; ghi snapshot, paper/F-ID, nguồn, điểm neo, T70, loại dự báo, bất định và 1–3 việc nâng chất lượng quan trọng nhất trong repo đề tài. Mục tiêu 20 A*, 70–90% và tối đa 3 ACTIVE giữ nguyên; không hạ cổng để đạt số lượng.

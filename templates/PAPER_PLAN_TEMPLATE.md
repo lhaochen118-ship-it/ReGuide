@@ -29,3 +29,6 @@ Copy to research/paper-plans/README.md in the topic repository. This is planning
 | | | | |
 
 A workshop does not automatically inherit the parent venue's rank. Only distinct G6-ready A* manuscripts count toward the target of 20. Never double-count, conceal overlap, salami-slice, or submit automatically.
+
+## NeurIPS scientific merit assessment
+- Assessment record link; closest and representative accepted NeurIPS/A* anchors, relevant A/B/Q1 and public reject examples; significance and novelty with evidence; T70 verdict vs separate forecast type/range or NOT_ESTIMABLE; next decisive improvement. Use NEURIPS_ASSESSMENT_TEMPLATE.md.

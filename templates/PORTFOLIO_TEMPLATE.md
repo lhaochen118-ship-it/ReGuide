@@ -76,3 +76,8 @@ Do not launch backlog tasks. Reassess at meaningful milestones or slot availabil
 | | | | | | | |
 
 Keep research inventory distinct from manuscript drafts, use actual evidence, retain ≥20 A* target and maximum 3 ACTIVE. A workshop subset counts separately only when it has independent substance and policy permits; it does not count toward A* target merely by association with an A* conference.
+
+## Scientific merit / NeurIPS assessment register
+| P-ID | Assessment link / evidence snapshot | Closest-work / accepted-paper anchors | T70 verdict | Forecast type and interval or NOT_ESTIMABLE | >=70% supported? / uncertainty | Next scientific bottleneck |
+|---|---|---|---|---|---|---|
+| | | | | | | |
