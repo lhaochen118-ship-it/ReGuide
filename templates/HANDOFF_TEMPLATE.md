@@ -63,3 +63,11 @@ Số liệu ↔ dữ liệu thô (script) · file trong git ↔ được nhắc 
 - Central incident path + SHA thật hoặc CENTRAL_SYNC_PENDING và lý do; không ghi secret/tên tài khoản.
 - Code audit từng chi tiết, reference/regression, tối ưu batch/dual T4, peak memory và throughput; chỗ chưa đo ghi rõ.
 - Slot Kaggle: mỗi tài khoản được phép tối đa 3 CPU Commit + 1 GPU Commit, tính queued/unknown; đối chiếu server/ledger, không ghi tên tài khoản.
+
+## 17. Checkpoint bộ nhớ khoa học (v2.3)
+- CP-ID mới nhất, phạm vi nguồn thực sự đã xét (commit/run/log/proof), nguồn chưa xét và cursor kế tiếp:
+- Sổ contributions: F-ID mới, updated/merged/invalidated, importance I0–I4, novelty/evidence, dependents và proof/run links:
+- Sổ paper plans: P-ID, central claim, CORE/SUPPORT/APPENDIX, dependency closure, overlap/venue caveats, quyết định và next action:
+- Central incident IDs và SHA thật hoặc CENTRAL_SYNC_PENDING; topic finding/checkpoint commit SHA thật hoặc PROJECT_SYNC_PENDING; read-back/receipt:
+- Kiểm source coverage, IDs, links, số liệu, privacy; delta rỗng nếu không có tri thức mới. Không đoán số, không copy raw findings sang central repo.
+- Lượt sau đọc CP/indices rồi tiếp tục nhóm ACTIVE; checkpoint sau tối đa 3 bước có ý nghĩa hoặc ranh giới an toàn sau 30 phút, sau batch/trước gate/handoff.

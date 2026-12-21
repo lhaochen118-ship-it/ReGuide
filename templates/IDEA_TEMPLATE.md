@@ -38,6 +38,11 @@ Tiêu chí định lượng cho PASS, PARTIAL, NOT YET và khi nào kết quả 
 - Claim ID → giả thiết/phạm vi → proof hoặc frozen run → independent check → status → limitations. Ghi rõ KNOWN/CONJECTURE/PROVED/DISPROVED/CONDITIONAL; test số không phải proof.
 - Ngang vài chỉ số bài gốc chỉ là milestone kỹ thuật. Điều kiện G6 theo [master prompt](../docs/autonomous-research-agent.md); không tự chấm probability từ score.
 
+## Sổ phát hiện và tổ hợp paper (v2.3)
+- Finding IDs: link tới các card chuẩn ở research/contributions/ của repo đề tài; không copy proof hoặc số liệu. Mỗi insight nhỏ/lớn có status, importance, novelty, evidence, dependencies.
+- P-ID dự kiến và vai trò CORE/SUPPORT/APPENDIX/BACKGROUND/FUTURE_WORK; xem dependency closure và overlap, không coi idea là paper-ready.
+- Checkpoint delta và incident liên quan (sanitized cross-reference nếu được phép); cập nhật trước chuyển hướng/handoff theo docs/research-memory-protocol.md.
+
 ## Bàn giao
 
 > Câu lệnh dán được vào chat mới: repo của dự án, nhánh, thư mục này, thứ tự đọc, điều đã biết, việc chưa làm, cách kiểm chứng, hành động tiếp theo.

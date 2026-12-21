@@ -1,0 +1,39 @@
+# Research memory checkpoint · <CP-ID>
+Copy into research/checkpoints/CP-<unique-id>.md; maintain research/checkpoints/README.md as the checkpoint index. Use every 3 substantive steps or the next safe boundary after 30 minutes active work (whichever earlier), plus mandatory batch/gate/handoff triggers. Source: docs/research-memory-protocol.md in Research-Experience.
+
+## 1. Coverage cursor
+- Project, authorized branch, previous CP-ID, date, owner/session:
+- Trigger, actual completed research steps, active IDs (max 3):
+- Start/end source commit range, run IDs, note/log ranges, subagent reports and source docs actually reviewed:
+- Source inventory (each new source → captured IDs or exclusion reason):
+| Source / range / run | Actual review depth | Finding/incident IDs or reason no material delta | Pending |
+|---|---|---|---|
+| | | | |
+- Inaccessible/unreviewed sources and limitations (do not claim complete coverage):
+
+## 2. Central incident delta (Research-Experience)
+| Incident ID | Error / root cause or hypothesis | Fix / verification | Generalized guard / recurrence | Central path + confirmed commit or CENTRAL_SYNC_PENDING |
+|---|---|---|---|---|
+| | | | | |
+
+## 3. Topic scientific delta
+| F-ID / card | New / revised / merged / invalidated | One-sentence finding | I-level / novelty / evidence | Source and affected dependents |
+|---|---|---|---|---|
+| | | | | |
+
+## 4. Paper composition and backlog decisions
+- P-IDs changed, CORE/SUPPORT/APPENDIX findings, dependency/overlap and why:
+- Independent candidates or merge/split recommendation; not manuscript drafting:
+- New deferred idea dossiers / priorities, active set remains ≤3:
+
+## 5. Audit and persistence
+- Count deltas from actual rows; empty delta allowed:
+- ID/link/dependency check, proof/claim/raw data audit, secret/privacy check; actual results / skipped and reason:
+- Central branch + confirmed commit or pending with reason:
+- Topic branch + confirmed commit or PROJECT_SYNC_PENDING with reason:
+- Read-back and cursor for next checkpoint (record commit receipt after commit in next CP or handoff; don't predict its own SHA):
+
+## 6. Resume
+- Highest-value next action, exact task/command/proof question:
+- Pending sync and missing evidence:
+- Concise user-facing summary, if needed:

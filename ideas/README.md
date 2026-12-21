@@ -20,3 +20,6 @@ Chỉ 2–3 hướng ACTIVE (tối đa 3 toàn portfolio). Mỗi ý tưởng ti�
 
 ## Mục tiêu và quy trình v2.2
 Viết ra ít nhất 20 bài báo A* và hướng tới khả năng accept NeurIPS 70–90%, tích lũy theo các đợt 2–3 ACTIVE. Đọc [bản đồ thực thi](../docs/execution-map.md) và [sổ lỗi](../lessons/README.md) trước khi tiếp tục; ghi mọi ý tưởng còn lại riêng trong backlog.
+
+## Sổ findings và paper plans (v2.3)
+Ideas/BACKLOG lưu hướng muốn khám phá; research/contributions/ của repo đề tài lưu từng insight đã phát hiện (kể cả known/conjecture/disproved có nhãn), F-ID và bằng chứng. Không nhầm một ý tưởng với một đóng góp đã xác minh. Dùng [research-memory protocol](../docs/research-memory-protocol.md) để cập nhật sau 3 bước có ý nghĩa hoặc ranh giới an toàn sau 30 phút, sau batch/trước bàn giao; nối F-ID/P-ID vào hồ sơ ý tưởng, không nhân bản proof. Chỉ phát triển 2–3 ACTIVE. Các kho project có thể chọn cấu trúc tương đương; kho kinh nghiệm không chứa findings riêng của dự án.

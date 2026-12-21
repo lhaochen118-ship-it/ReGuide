@@ -64,3 +64,15 @@ Do not launch backlog tasks. Reassess at meaningful milestones or slot availabil
 | Job ID | Code/reference check | CPU/GPU Commit slot check | Batch/dual-GPU decision + measured performance | Incident ID / central commit or pending |
 |---|---|---|---|---|
 | | | | | |
+
+## Research memory and composition (v2.3)
+- Last checkpoint ID and source cursor / inaccessible sources / pending writes:
+- Canonical contribution index path; counts I0–I4/UNKNOWN, novelty and evidence (derive from actual rows):
+- Central incidents and confirmed central commit / CENTRAL_SYNC_PENDING:
+- Topic finding IDs, revised/invalidated dependents and confirmed project commit / PROJECT_SYNC_PENDING:
+- Paper plan register and independent central claims; dependency closure, overlaps and actual track/rank verification:
+| P-ID | Core F-IDs | Support / appendix F-IDs | Distinct scientific claim | Required evidence / scope | Merge / separate / defer | Gate |
+|---|---|---|---|---|---|---|
+| | | | | | | |
+
+Keep research inventory distinct from manuscript drafts, use actual evidence, retain ≥20 A* target and maximum 3 ACTIVE. A workshop subset counts separately only when it has independent substance and policy permits; it does not count toward A* target merely by association with an A* conference.

@@ -18,3 +18,6 @@ Repo Research-Experience có thể công khai: chỉ commit thông tin tổng qu
 
 ## 4. Chống tái diễn
 Incident mới → index → quy tắc/preflight/test → kiểm chứng → áp dụng ở các phiên sau. Kiểm xem lỗi lặp lại có do chưa đọc, guard thiếu, điều kiện thay đổi hay giả định sai; cập nhật biện pháp thay vì chỉ ghi thêm log. Ghi thời gian/compute tránh được nếu đo được, không bịa. Tổng hợp bài học ổn định vào [lessons learned](lessons-learned.md); không thay thế hồ sơ có provenance.
+
+## 5. Checkpoint v2.3
+Ghi sự cố ngay; sau tối đa 3 bước nghiên cứu có ý nghĩa hoặc ranh giới an toàn sau 30 phút, sau batch và trước gate/handoff, gom delta cùng scientific findings theo [research memory](research-memory-protocol.md). Chỉ incident/bài học tổng quát đã sanitize đi Research-Experience (main mặc định nếu được phép); findings và raw proof/data ở repo đề tài. Một sự kiện có thể sinh hai hồ sơ liên kết an toàn. Giữ receipt central thật hoặc CENTRAL_SYNC_PENDING, không đợi cuối dự án, không tự nhận đã push.

@@ -37,3 +37,11 @@ Khởi tạo portfolio có nhóm ACTIVE 2–3 hướng khả thi nhất (không 
 
 ## Bootstrap v2.2 (21/12/2026)
 Đọc [execution map](execution-map.md) và đồng bộ [incident index](../lessons/README.md) từ Research-Experience; chép thêm thư mục lessons/ và template incident nếu cần snapshot. Mục tiêu danh mục ≥20 bài báo A* hướng NeurIPS 70–90% qua các đợt 2–3 ACTIVE. Xác minh quyền/slot Kaggle Commit, chạy preflight correctness + profiling, ghi lỗi tại dự án và commit bài học chung về Research-Experience theo [error-learning protocol](error-learning-protocol.md).
+
+## Bootstrap v2.3 — sổ đóng góp và checkpoint
+Nguồn: yêu cầu người dùng ngày 21/12/2026. Đọc [research-memory protocol](research-memory-protocol.md). Khởi tạo hoặc ánh xạ các hồ sơ trong **repo đề tài** (không khởi tạo kết quả giả trong Research-Experience):
+- research/contributions/README.md từ [index template](../templates/CONTRIBUTIONS_INDEX_TEMPLATE.md); mỗi insight có F-ID/card từ [finding template](../templates/FINDING_TEMPLATE.md).
+- research/checkpoints/README.md từ [checkpoint index](../templates/CHECKPOINTS_INDEX_TEMPLATE.md) và CP-ID từ [checkpoint template](../templates/RESEARCH_CHECKPOINT_TEMPLATE.md).
+- research/paper-plans/README.md từ [paper plan template](../templates/PAPER_PLAN_TEMPLATE.md) để xếp nhóm central claim và F-ID, kiểm dependency/overlap.
+- Với repo cũ, rà nguồn có thật theo phạm vi được phép, backfill có checkpoint/cursor, ghi phần chưa đọc; không tái tạo số/định lý từ trí nhớ. Giữ cấu trúc tương đương đang dùng, nối index thay vì nhân bản.
+- Sau tối đa 3 bước có ý nghĩa hoặc ranh giới an toàn sau 30 phút, sau batch/trước gate/handoff, tự đồng bộ delta: lỗi đã sanitize → Research-Experience, findings → repo đề tài. Commit/read-back hoặc pending. Không tăng số ACTIVE, không viết paper sớm.

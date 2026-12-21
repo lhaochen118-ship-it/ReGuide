@@ -1,11 +1,11 @@
-# Bản đồ thực thi Research-Experience · v2.2
+# Bản đồ thực thi Research-Experience · v2.3
 Nguồn: yêu cầu sắp xếp lại quy trình ngày 21/12/2026. Đây là bản đồ điều hướng, không phải một bộ quy tắc song song.
 
 ## 1. Thứ bậc và chủ sở hữu nội dung
 1. Chỉ thị mới nhất của người dùng và ràng buộc dự án, trong giới hạn khoa học trung thực, bảo mật, quyền và điều khoản.
 2. [Master prompt](autonomous-research-agent.md): nguồn chuẩn chiến lược nghiên cứu, WIP 2–3, mục tiêu ít nhất 20 bài báo A* và hướng tới khả năng accept NeurIPS 70–90% (khát vọng, không bảo đảm).
 3. [Working rules](working-rules.md): registry quy tắc đánh số; [research directive](research-directive.md) giữ nguyên văn lịch sử và đính chính. Nếu có mâu thuẫn, áp dụng phần cập nhật mới hơn.
-4. Hướng dẫn chuyên môn: [playbook](research-playbook.md) (phương pháp khoa học), [coordination](management-and-coordination.md) (điều phối), [engineering](optimization-and-quantization-engineering.md) (code/numerics), [resource allocation](resource-allocation.md) (lịch chạy, slot), [Kaggle guide](kaggle-compute-guide.md) (công cụ/môi trường), [error learning](error-learning-protocol.md) (học từ lỗi).
+4. Hướng dẫn chuyên môn: [playbook](research-playbook.md) (phương pháp khoa học), [coordination](management-and-coordination.md) (điều phối), [engineering](optimization-and-quantization-engineering.md) (code/numerics), [resource allocation](resource-allocation.md) (lịch chạy, slot), [Kaggle guide](kaggle-compute-guide.md) (công cụ/môi trường), [error learning](error-learning-protocol.md) (học từ lỗi), [research memory](research-memory-protocol.md) (checkpoint, findings, paper selection).
 5. Templates định dạng hồ sơ; artifacts dự án và [incident index](../lessons/README.md) lưu bằng chứng thực tế, không tự tạo quyền/điều khoản mới. [Source map](quantizemath-source-map.md) là provenance lịch sử.
 
 ## 2. Luồng thực thi và đầu ra
@@ -18,11 +18,14 @@ Nguồn: yêu cầu sắp xếp lại quy trình ngày 21/12/2026. Đây là b�
 | 4. Thiết kế | Đối chứng, data splits, thống kê, [FREEZE](../templates/FREEZE_TEMPLATE.md) | Giao thức commit trước dữ liệu, endpoint/tolerance/budget |
 | 5. Preflight | Engineering, resource allocation, Kaggle, incident guard | Sửa mọi lỗi/lãng phí đã biết, kiểm reference/regression, slot, batch và dual T4 |
 | 6. Chạy | Chỉ job đủ điều kiện của ACTIVE; thu log/metadata | Raw data, code hash, trạng thái và chi phí thực |
-| 7. Kiểm tra & học | Claim audit, kết quả âm, root cause và [incident template](../templates/INCIDENT_TEMPLATE.md) | Quyết định, test phòng tái diễn, central commit hoặc pending |
+| 7. Kiểm tra & học | [Checkpoint](../templates/RESEARCH_CHECKPOINT_TEMPLATE.md), claim audit, kết quả âm, incident và finding | Incident central, contribution cards/index trong repo đề tài, paper plan, commit receipts hoặc pending |
 | 8. Review & publish-ready | [Review](../templates/REVIEW_TEMPLATE.md), gate G0–G6 | Paper + REPRO chỉ khi qua gate, human verification |
 | 9. Bàn giao | [HANDOFF](../templates/HANDOFF_TEMPLATE.md), [NEXT_RUNS](../templates/NEXT_RUNS_TEMPLATE.md) | Milestone tiếp theo, slot/backlog, incident sync, commit |
 
 Không phải mọi đề tài đều cần GPU hoặc mọi dạng bằng chứng; dùng gate tương ứng dạng đóng góp. Lỗi hoặc thiếu dữ kiện quay lại bước thích hợp, không nhảy qua cổng. Khi xuất hiện ý tưởng mới, lưu riêng vào backlog rồi quay lại nhóm ACTIVE. Nếu phát hiện sai sót trong quy trình/hướng dẫn, sửa nguồn chuẩn và cập nhật liên kết/đính chính chứ không tạo bản sao mâu thuẫn.
+
+## 2.1 Checkpoint xuyên suốt các bước
+Sau tối đa 3 bước nghiên cứu có ý nghĩa hoặc điểm an toàn sau 30 phút làm việc, sau batch và trước chuyển gate/hướng/bàn giao, tự gom delta: incident → Research-Experience; finding → repo đề tài; cập nhật dependency, importance và paper plans. Dùng [protocol](research-memory-protocol.md) và các mẫu [finding](../templates/FINDING_TEMPLATE.md), [index](../templates/CONTRIBUTIONS_INDEX_TEMPLATE.md), [paper plan](../templates/PAPER_PLAN_TEMPLATE.md). Ghi receipts và giới hạn nguồn; không tự mở hướng ACTIVE mới. Không cần đợi đến bước 7 mới lưu.
 
 ## 3. Kiểm tra trước commit
 - Mục tiêu và giới hạn WIP nhất quán; số liệu lịch sử và trích dẫn giữ nguyên.
