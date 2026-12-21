@@ -1,6 +1,6 @@
-# Hàng đợi chạy đồng loạt + nhật ký quyết định · <hướng>
+# Hàng đợi task ACTIVE và nhật ký quyết định · <hướng>
 
-Lượt chạy tiếp theo tự chạy các mục OPEN đủ điều kiện **chỉ thuộc tối đa 3 hướng ACTIVE đã chọn**, theo dependency và ngân sách; không launch BACKLOG, không dừng hỏi (quy tắc #49–51, ưu tiên hơn #5 cũ). Mục đã có kết quả hợp lệ không chạy lại (quy tắc #6, #22).
+Lượt chạy tiếp theo tự chạy các mục OPEN đủ điều kiện **chỉ thuộc tối đa 3 hướng ACTIVE đã chọn**, theo dependency và ngân sách; không launch BACKLOG, không dừng hỏi (quy tắc #5, #49–51). Mục đã có kết quả hợp lệ không chạy lại (quy tắc #6, #22).
 
 - Candidate ID / scheduling status: ACTIVE / BACKLOG / PAUSED / BLOCKED:
 - Active IDs của portfolio (tối đa 3) / slot / owner / milestone:

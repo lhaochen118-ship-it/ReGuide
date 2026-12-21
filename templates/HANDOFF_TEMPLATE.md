@@ -5,8 +5,8 @@ Tài liệu này gom **mọi** thông tin hữu ích để một phiên khác đ
 ## 0. Đọc nhanh (10 phút)
 Bảng TL;DR: thư viện + test · tính hợp lệ · kết quả dương mạnh nhất · kết quả âm mạnh nhất · tiêu chí đã chốt và điểm · batch Kaggle · xác suất accept trung thực.
 
-## 1. Yêu cầu của người dùng (theo thời gian) và ràng buộc
-Đánh số từng yêu cầu (trích ý chính). Ràng buộc bảo mật (token chỉ trong container, chmod 600, không ghi tên tài khoản). Nhánh làm việc, quy tắc PR.
+## 1. Chỉ thị hiện hành và ràng buộc
+Đánh số từng yêu cầu hiện hành (trích ý chính), tham chiếu Research-Experience main và commit nguồn; lịch sử thay đổi giữ trong Git. Ràng buộc bảo mật (token chỉ trong container, chmod 600, không ghi tên tài khoản). Nhánh làm việc, quy tắc PR.
 
 ## 2. Bảng trạng thái một trang
 | Kết quả | Toán học | Kiểm tổng hợp | Kiểm trên mô hình thật | Ghi chú (mới / đã có) |
@@ -44,27 +44,27 @@ Nguyên văn mọi truy vấn web theo thứ tự; tài liệu đã đọc toàn
 ## 13. Kiểm toán tính đầy đủ (cơ học)
 Số liệu ↔ dữ liệu thô (script) · file trong git ↔ được nhắc · scratchpad ↔ repo · transcript (tin nhắn người dùng, tin nhắn của mình, truy vấn web, báo cáo subagent, loại lỗi) ↔ repo · quét token và tên tài khoản · test/compile.
 
-## 14. Bàn giao portfolio v2.0
+## 14. Bàn giao portfolio
 - Candidate ID / gate G0–G6 / link portfolio và claim-evidence ledger; cập nhật số paper-ready thực tế.
 - Novelty/overlap blockers, proof gaps/counterexamples, điều kiện reviewer đổi verdict, independent vs same-model checks.
 - Hành động không bị chặn có information gain cao nhất, lệnh hoặc câu hỏi chứng minh, ngân sách và actual run ID nếu có.
 - Venue fit và readiness hiện tại / có điều kiện; ghi thiếu calibration nếu chưa có; không biến score thành probability.
 - Các kiểm toán chưa chạy được, giới hạn công cụ/quota, approval thật cần thiết; không hứa việc nền.
 
-## 15. Nhóm tập trung và backlog (v2.1)
+## 15. Nhóm tập trung và backlog
 - Active IDs (tối đa 3 trên toàn portfolio), owner/session, milestone, job còn chạy/queued:
 - Ranked backlog: link từng dossier, ưu tiên, lý do hoãn, điều kiện mở lại:
 - Quyết định promote/pause/retire/merge và checkpoint; xác minh slot thật sự trống:
 - Lượt sau chỉ chạy task thuộc ACTIVE, không chạy đồng loạt toàn bộ backlog.
 
-## 16. Audit kỹ thuật và bộ nhớ lỗi (v2.2)
+## 16. Audit kỹ thuật và bộ nhớ lỗi
 - Tiến độ paper-ready G6 / 20, mục tiêu NeurIPS 70–90% là khát vọng; không tự gán xác suất.
-- Commit Research-Experience đã đọc, incident liên quan đã áp dụng, lỗi mới và root cause/fix/verification/guard.
-- Central incident path + SHA thật hoặc CENTRAL_SYNC_PENDING và lý do; không ghi secret/tên tài khoản.
+- Commit Research-Experience main đã đọc, incident liên quan đã áp dụng, lỗi mới và root cause/fix/verification/guard.
+- Central main incident path + SHA thật hoặc CENTRAL_SYNC_PENDING và lý do; không ghi secret/tên tài khoản.
 - Code audit từng chi tiết, reference/regression, tối ưu batch/dual T4, peak memory và throughput; chỗ chưa đo ghi rõ.
 - Slot Kaggle: mỗi tài khoản được phép tối đa 3 CPU Commit + 1 GPU Commit, tính queued/unknown; đối chiếu server/ledger, không ghi tên tài khoản.
 
-## 17. Checkpoint bộ nhớ khoa học (v2.3)
+## 17. Checkpoint bộ nhớ khoa học
 - CP-ID mới nhất, phạm vi nguồn thực sự đã xét (commit/run/log/proof), nguồn chưa xét và cursor kế tiếp:
 - Sổ contributions: F-ID mới, updated/merged/invalidated, importance I0–I4, novelty/evidence, dependents và proof/run links:
 - Sổ paper plans: P-ID, central claim, CORE/SUPPORT/APPENDIX, dependency closure, overlap/venue caveats, quyết định và next action:

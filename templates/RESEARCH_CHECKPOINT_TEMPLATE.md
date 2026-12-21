@@ -29,7 +29,7 @@ Copy into research/checkpoints/CP-<unique-id>.md; maintain research/checkpoints/
 ## 5. Audit and persistence
 - Count deltas from actual rows; empty delta allowed:
 - ID/link/dependency check, proof/claim/raw data audit, secret/privacy check; actual results / skipped and reason:
-- Central branch + confirmed commit or pending with reason:
+- Research-Experience main + confirmed commit or pending with reason:
 - Topic branch + confirmed commit or PROJECT_SYNC_PENDING with reason:
 - Read-back and cursor for next checkpoint (record commit receipt after commit in next CP or handoff; don't predict its own SHA):
 

@@ -8,7 +8,7 @@ Cách tổ chức công việc đã được người dùng kiểm nghiệm tron
 
 - **Repo là bộ nhớ duy nhất giữa các phiên.** Container là tạm thời: token, cache mô hình, scratchpad đều mất. Mọi thứ cần cho phiên sau (giả thuyết, suy luận, kết quả âm, lỗi, hàng đợi) phải nằm trên GitHub, không nén ZIP (`[QM-R] docs/RULES.md` #26).
 - **Phiên mới đọc theo thứ tự cố định**: `CLAUDE.md` → `docs/working-rules.md` → `ideas/README.md` → hồ sơ ý tưởng được chọn → handoff. Lệnh mở đầu chung dán vào chat mới có ở `[QM-R] ideas/README.md`; bản dùng cho repo này ở [CLAUDE.md](../CLAUDE.md).
-- **Không dừng hỏi; ghi hướng mới vào backlog; chỉ chạy task thuộc 2–3 hướng ACTIVE** (quy tắc #49–51 thay phần chạy đồng loạt của #5).
+- **Không dừng hỏi; ghi hướng mới vào backlog; chỉ chạy task thuộc 2–3 hướng ACTIVE** (quy tắc #5, #49–51).
 
 ---
 
@@ -32,7 +32,7 @@ Cấu trúc đã dùng ở `[QM-G] docs/HANDOFF.md` (72 KB) và `[QM-C] research
 5. Kết quả (bảng số, dữ liệu gốc ở đâu), **kể cả âm**.
 6. Lượt chạy còn dở + **các bước khôi phục nếu phiên chết khi kernel đang chạy**.
 7. Hạ tầng: kinh nghiệm và bảng lỗi đã gặp → nguyên nhân → sửa.
-8. Hướng tiếp theo xếp theo lợi ích/chi phí + "Hàng đợi chạy đồng loạt" (mới nhất ở trên, cũ giữ làm lịch sử).
+8. Hướng tiếp theo xếp theo lợi ích/chi phí + "Hàng đợi task đủ điều kiện thuộc ACTIVE" (mới nhất ở trên, cũ giữ làm lịch sử).
 9. Câu hỏi mở cho người đánh giá.
 10. Bản đồ file.
 11. Nhật ký prior art đầy đủ.
@@ -115,11 +115,11 @@ Người dùng hỏi câu này nhiều lần và **mỗi lần kiểm lại theo
 - Trước push: `python tools/ideas_check.py`, các audit liên quan, `bash tools/audit/secret_scan.sh`, xem `git diff`.
 - Không sửa lịch sử tài liệu theo thời điểm (`ROTATION_PREDICTIONS.md`, FREEZE cũ): chỉ thêm mới.
 
-## Bổ sung v2.1 — giới hạn WIP 2–3 hướng (21/12/2026)
-Nguồn: yêu cầu mới của người dùng. Điều phối chung portfolio với tối đa 3 ý tưởng ACTIVE kể cả qua nhiều phiên/nhánh/subagent; chia công việc song song bên trong nhóm này. Mọi ý tưởng tiềm năng ngoài nhóm phải có hồ sơ riêng, index và priority BACKLOG, không tự chạy. Khi một slot trống thật sự, tự chọn hướng khả thi ưu tiên cao nhất; lưu handoff trước khi thay thế. Cập nhật active IDs, owner, job đang chạy, milestone, lý do ưu tiên và backlog trong mỗi handoff. Quy tắc này thay phần chạy tất cả hướng đồng loạt; các hàng đợi cũ chỉ chạy task OPEN của nhóm ACTIVE. Xem [master prompt](autonomous-research-agent.md) §2.1.
+## 7. Điều phối nhóm ACTIVE và backlog
+Nguồn: yêu cầu mới của người dùng. Điều phối chung portfolio với tối đa 3 ý tưởng ACTIVE kể cả qua nhiều phiên/nhánh/subagent; chia công việc song song bên trong nhóm này. Mọi ý tưởng tiềm năng ngoài nhóm phải có hồ sơ riêng, index và priority BACKLOG, không tự chạy. Khi một slot trống thật sự, tự chọn hướng khả thi ưu tiên cao nhất; lưu handoff trước khi thay thế. Cập nhật active IDs, owner, job đang chạy, milestone, lý do ưu tiên và backlog trong mỗi handoff. Các hàng đợi chỉ chạy task OPEN đủ điều kiện của nhóm ACTIVE. Xem [master prompt](autonomous-research-agent.md) §2.1.
 
-## Bổ sung v2.2 — memory và kiểm soát chất lượng
+## 8. Kiểm soát chất lượng và tài nguyên
 Mục tiêu ≥20 bài A* hướng NeurIPS 70–90% (không bảo đảm), theo wave 2–3 hướng. Bàn giao có commit chuẩn Research-Experience, incident IDs mới, nguyên nhân/fix/test/guard, SHA write-back hoặc CENTRAL_SYNC_PENDING; trước mỗi session/batch đọc incident liên quan. Coordinator xác minh slot thực tế 3 CPU Commit + 1 GPU Commit/tài khoản và giữ slot trước push; kiểm từng dòng code và reference trước batch, ghi hiệu năng và độ chính xác. Xem [execution map](execution-map.md), [error learning](error-learning-protocol.md).
 
-## Bổ sung v2.3 — checkpoint hai kho và bàn giao
-Mỗi agent ghi insight/sự cố ngay, tự tổng hợp sau tối đa 3 bước có ý nghĩa hoặc ranh giới an toàn sau 30 phút, sau batch/trước gate/chuyển hướng/bàn giao. Coordinator đối chiếu nguồn thực sự đã đọc với F-ID/incident ID, hợp nhất trùng, cập nhật index và dependency/overlap. Ghi lỗi đã sanitize về Research-Experience, findings chỉ về repo chủ đề, cập nhật paper plan. Phân quyền file/ID để nhiều phiên không ghi đè; đọc lại head và reconcile khi có conflict, không force push. Commit từng repo riêng, ghi receipt thật sau commit hoặc pending; không giả định transaction xuyên repo. Đọc [research-memory protocol](research-memory-protocol.md) và [checkpoint template](../templates/RESEARCH_CHECKPOINT_TEMPLATE.md). Giữ tối đa 3 ACTIVE, lưu hướng khác cho sau.
+## 9. Checkpoint hai kho và bàn giao
+Mỗi agent ghi insight/sự cố ngay, tự tổng hợp sau tối đa 3 bước có ý nghĩa hoặc ranh giới an toàn sau 30 phút, sau batch/trước gate/chuyển hướng/bàn giao. Coordinator đối chiếu nguồn thực sự đã đọc với F-ID/incident ID, hợp nhất trùng, cập nhật index và dependency/overlap. Ghi lỗi đã sanitize về Research-Experience main, findings chỉ về repo chủ đề, cập nhật paper plan. Phân quyền file/ID để nhiều phiên không ghi đè; đọc lại head và reconcile khi có conflict, không force push. Commit từng repo riêng (Research-Experience main, repo đề tài trên nhánh được giao), ghi receipt thật sau commit hoặc pending; không giả định transaction xuyên repo. Đọc [research-memory protocol](research-memory-protocol.md) và [checkpoint template](../templates/RESEARCH_CHECKPOINT_TEMPLATE.md). Giữ tối đa 3 ACTIVE, lưu hướng khác cho sau.

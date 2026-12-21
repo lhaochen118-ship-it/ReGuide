@@ -16,4 +16,4 @@ Fix, exact test/command/reference, before/after output, affected old claims, rem
 Trigger, general failure mechanism, actionable guard/preflight/regression, exceptions, owner and next action. Check prior occurrences.
 
 ## Central write-back
-Central index/incident path, update to canonical guide if needed, secret scan, central branch and actual commit SHA (fill in project handoff after commit). If blocked: CENTRAL_SYNC_PENDING, reason and next authorized action. Never include tokens, account identifiers or private material.
+Central index/incident path, update to canonical guide if needed, secret scan, Research-Experience main and actual commit SHA (fill in project handoff after commit). If blocked: CENTRAL_SYNC_PENDING, reason and next authorized action. Never include tokens, account identifiers or private material.

@@ -55,8 +55,8 @@ Luôn chạy một **kernel thăm dò môi trường** trước job thật (in `
 
 ## 5. Hàng đợi, theo dõi và tiến độ
 
-- **Quy tắc 10 phút**: kernel ở `QUEUED` quá 10 phút → `delete -y` rồi `push` lại, hoặc đổi tài khoản. Đã xảy ra 5–6 lần.
-- **Cập nhật 21/12/2026 (quy định người dùng):** RTX PRO 6000 treo > 30 phút, T4 ×2 treo > 15 phút → huỷ + đẩy lại; 3 lần vẫn treo → tài khoản khác, lặp lại. CPU giữ 10 phút. Tự động bằng `tools/kaggle/queue_guard.sh KIND DIR ACC1 ACC2 …`. Mỗi tài khoản tối đa 3 phiên CPU + 1 phiên GPU. Quy trình đầy đủ: [resource-allocation.md](resource-allocation.md).
+- **CPU QUEUED quá 10 phút**: xác minh chưa chạy/chưa có output trước khi hủy/retry; ngưỡng GPU khác nhau như dưới đây. Không xóa job đang chạy/đã có output.
+- **Quy định hàng đợi:** RTX PRO 6000 treo > 30 phút, T4 ×2 treo > 15 phút → huỷ + đẩy lại; 3 lần vẫn treo → tài khoản khác, lặp lại. CPU giữ 10 phút. Tự động bằng `tools/kaggle/queue_guard.sh KIND DIR ACC1 ACC2 …`. Mỗi tài khoản tối đa 3 phiên CPU + 1 phiên GPU. Quy trình đầy đủ: [resource-allocation.md](resource-allocation.md).
 - [tools/kaggle/watch.sh](../tools/kaggle/watch.sh) `ACC KERNEL RUN_MINUTES`: đợi rời hàng đợi tối đa 10 phút (in `STILL_QUEUED_10MIN`), rồi theo dõi trong RUN_MINUTES và in các dòng tiến độ cuối từ log.
 - [tools/kaggle/wait_done.sh](../tools/kaggle/wait_done.sh) `MAX_MIN ACC/K1 [ACC/K2 ...]`: thoát khi một kernel bất kỳ dừng.
 - [tools/kaggle/progress.sh](../tools/kaggle/progress.sh) `START_EPOCH TONG_PHUT ACC/K1 ...`: **một dòng** thanh % theo thời gian (giới hạn 99 % khi còn chạy) + trạng thái từng kernel — đây là thứ duy nhất hiện cho người dùng trong lúc chạy.
@@ -96,7 +96,7 @@ Nguồn: `[QM-G] experiments/kaggle/qcal_e2e_gpu.py` (vòng `for run in job["run
 
 ## 8. Phân bổ tài nguyên
 
-- **Nhiều tài khoản song song**: 4 tài khoản, mỗi kernel dài một tài khoản; 12 kernel Wave 5 rải trên 4 tài khoản. Hỏi người dùng thêm tài khoản khi muốn tăng tốc (quy tắc #7).
+- **Nhiều tài khoản song song**: 4 tài khoản, mỗi kernel dài một tài khoản; 12 kernel Wave 5 rải trên 4 tài khoản. Chỉ hỏi thêm tài nguyên được phép, đúng điều khoản khi cần (quy tắc #7).
 - **Khi nào dùng Kaggle** (quy tắc #24): chỉ khi giảm thời gian thực sau khi tính cả xếp hàng + tải dữ liệu. Unit test, audit, checksum, phân tích dữ liệu đã có: CPU local. Mô hình 1–7B end-to-end, đo tốc độ kernel: Kaggle GPU. Nhiều job CPU nặng RAM (≤ 30 GB): Kaggle CPU session song song.
 - **Chọn GPU**: T4 đủ cho LLM 7–8B theo lớp (2×T4 cho 7B fp16). Mô hình MoE lớn (Qwen‑MoE, Mixtral) hoặc 7B fp32 toàn mô hình cần GPU lớn hơn.
 - **RTX PRO 6000 (96 GB)**: cách chọn, cách lấy `machine_shape` thật, metadata `competition_sources` / `kernel_sources` / `enable_internet=false`, mẫu asset kernel: [resource-allocation.md](resource-allocation.md) §3–§4.
@@ -116,5 +116,5 @@ Nguồn: `[QM-G] experiments/kaggle/qcal_e2e_gpu.py` (vòng `for run in job["run
 
 QuantizeMath không dùng Colab hay cloud trả phí; mọi GPU đều là Kaggle T4. Nếu cần, áp dụng cùng nguyên tắc: generator tái tạo được, token ngoài repo, progress log, ngân sách giờ, ghi từng lượt.
 
-## 11. Commit sessions và phòng tái diễn (v2.2)
-Mỗi tài khoản được phép tối đa **3 CPU Commit sessions + 1 GPU Commit session cùng lúc**; nhiều hơn dễ bị treo hàng đợi theo kinh nghiệm. Tính cả reservation và queued/starting/running/unknown; T4 ×2 vẫn là một GPU session. Kiểm quota, quyền, điều khoản và trạng thái thật trước push; dùng coordinator chung, không coi ledger local là trạng thái server. Xem [resource allocation](resource-allocation.md) §10. Tận dụng batch size theo throughput và accuracy; dùng cả hai T4 khi có lợi bằng hai worker/data parallel hoặc sharding/model parallel, không giả định 32 GB VRAM hợp nhất. Mỗi OOM, queue stall, timeout, lỗi CUDA/API/numerics phải ghi root cause hoặc giả thuyết, fix, test, bài học tổng quát và commit về Research-Experience theo [error-learning protocol](error-learning-protocol.md). Không công bố token hoặc tên tài khoản.
+## 11. Commit sessions và phòng tái diễn
+Mỗi tài khoản được phép tối đa **3 CPU Commit sessions + 1 GPU Commit session cùng lúc**; nhiều hơn dễ bị treo hàng đợi theo kinh nghiệm. Tính cả reservation và queued/starting/running/unknown; T4 ×2 vẫn là một GPU session. Kiểm quota, quyền, điều khoản và trạng thái thật trước push; dùng coordinator chung, không coi ledger local là trạng thái server. Xem [resource allocation](resource-allocation.md) §10. Tận dụng batch size theo throughput và accuracy; dùng cả hai T4 khi có lợi bằng hai worker/data parallel hoặc sharding/model parallel, không giả định 32 GB VRAM hợp nhất. Mỗi OOM, queue stall, timeout, lỗi CUDA/API/numerics phải ghi root cause hoặc giả thuyết, fix, test, bài học tổng quát và commit về Research-Experience main theo [error-learning protocol](error-learning-protocol.md). Không công bố token hoặc tên tài khoản.

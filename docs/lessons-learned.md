@@ -72,5 +72,5 @@ Danh sách gom từ mọi handoff, decision log, failed_runs và commit của Qu
 - CASS-Q (`[QM-C] NEXT_RUNS.md`): so vLLM exact replay vs INT8 cache có chứng chỉ trên GPU; định lý chặt (lower-bound family); mô hình scan khác (Mamba‑1, RWKV, GLA); DSQ baseline chính xác.
 - Minimax rotation (`[QM-R] HANDOFF.md` §8): phản biện cận dưới, đối chiếu tiền lệ GMD/MIMO, so cùng checkpoint với GPTQ chuẩn có clipping tốt, đường W3/W4 tối ưu cùng backend.
 
-## 6. Bộ nhớ lỗi sống (v2.2)
+## 6. Bộ nhớ lỗi dùng chung
 Từ 21/12/2026, mỗi sự cố mới có hồ sơ riêng trong [incident index](../lessons/README.md); ghi nguyên nhân, cách khắc phục, kiểm chứng, bài học tổng quát và guard/regression. Commit bài học đã sanitize về Research-Experience và dẫn SHA trong project handoff. Đọc bài học trước phiên/batch để tránh lặp. Xem [error-learning protocol](error-learning-protocol.md). Các bảng lịch sử ở trên giữ nguyên provenance.

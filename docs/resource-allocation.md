@@ -14,7 +14,7 @@ Chỉ dùng Kaggle khi tổng thời gian (xếp hàng + tải dữ liệu + ch�
 
 - **Mỗi tài khoản Kaggle được phép: tối đa 3 CPU Commit sessions + 1 GPU Commit session tại một thời điểm.** Dùng nhiều hơn dễ bị treo/chậm hàng đợi theo kinh nghiệm; đây không phải cam kết về giới hạn chính thức của Kaggle. Tính tất cả commit đang RESERVED/QUEUED/STARTING/RUNNING/chưa xác minh terminal, không chỉ job đã bắt đầu chạy. Một phiên T4 ×2 là một GPU Commit session. Tuân thủ điều khoản, grant, quota và giới hạn thật; nếu thấp hơn thì dùng giới hạn thấp hơn.
 - Với N tài khoản thì trần là 3N kernel CPU + N kernel GPU cùng lúc. QuantizeMath có 4 tài khoản, tức 12 CPU + 4 GPU. Wave 5 dùng 13 kernel (3+3+3+2 và 1+1): xong trong 92 phút, so với tổng 8.7 giờ lệnh, tức nhanh hơn khoảng 5.7×.
-- Cần nhanh hơn trần này thì **hỏi người dùng thêm tài khoản** (quy tắc #7).
+- Nếu cần thêm tài nguyên được phép và phù hợp điều khoản, hỏi người dùng theo quy tắc #7; không dùng tài khoản để lách giới hạn.
 
 ## 3. Chọn GPU: RTX PRO 6000 hay T4 ×2 (quy định + ước lượng)
 
@@ -106,8 +106,8 @@ Nguồn: `[QM-G] docs/HANDOFF.md` §12 (quan sát kernel của một dự án kh
 - [ ] Mỗi kernel ≤ 11.3 giờ, có `SKIP (time budget)`, bắt OOM theo lượt, ghi `peak_gb`.
 - [ ] `queue_guard.sh` cho mọi kernel GPU; `progress.sh` cho cả batch.
 
-## 10. Preflight Commit session và điều phối an toàn (v2.2)
-Nguồn: yêu cầu mới ngày 21/12/2026. Dùng một coordinator và ledger chung có cơ chế giữ slot nguyên tử nếu nhiều process cùng launch; nếu các container không chia sẻ ledger/lock, chỉ coordinator được quyền push. Kiểm trạng thái provider (kể cả phiên mở ngoài tool) và quota trước mỗi lần push; đặt reservation trước push, cập nhật sau phản hồi. Không coi timeout/push lỗi là chắc chắn chưa tạo commit: xác minh server, giữ slot nếu trạng thái UNKNOWN. Chỉ release sau khi server xác nhận terminal/canceled; không xóa kernel đã chạy/đã có output. Retry trong giới hạn, có backoff; không dùng nhiều tài khoản để vượt quota, điều khoản hoặc restriction. Sổ cục bộ hiện có chỉ là công cụ hỗ trợ, không tự phát hiện phiên từ server hoặc container khác. [Incident RE-20261221-001](../lessons/RE-20261221-001-kaggle-ledger.md) ghi hạn chế đã phát hiện; áp dụng preflight cho tới khi có guard được kiểm chứng.
+## 10. Preflight Commit session và điều phối an toàn
+Nguồn: yêu cầu người dùng ngày 21/12/2026. Dùng một coordinator và ledger chung có cơ chế giữ slot nguyên tử nếu nhiều process cùng launch; nếu các container không chia sẻ ledger/lock, chỉ coordinator được quyền push. Kiểm trạng thái provider (kể cả phiên mở ngoài tool) và quota trước mỗi lần push; đặt reservation trước push, cập nhật sau phản hồi. Không coi timeout/push lỗi là chắc chắn chưa tạo commit: xác minh server, giữ slot nếu trạng thái UNKNOWN. Chỉ release sau khi server xác nhận terminal/canceled; không xóa kernel đã chạy/đã có output. Retry trong giới hạn, có backoff; không dùng nhiều tài khoản để vượt quota, điều khoản hoặc restriction. Sổ cục bộ hiện có chỉ là công cụ hỗ trợ, không tự phát hiện phiên từ server hoặc container khác. [Incident RE-20261221-001](../lessons/RE-20261221-001-kaggle-ledger.md) ghi hạn chế đã phát hiện; áp dụng preflight cho tới khi có guard được kiểm chứng.
 
 ### Dual T4 và batch size
 Thăm dò VRAM từng GPU, topology/P2P, peak activation và workspace; dùng hai worker độc lập hoặc data parallel khi mô hình vừa một GPU; dùng model/tensor/pipeline parallel hoặc sharding hợp lệ nếu không vừa. VRAM không tự gộp; kiểm copy/communication và so với GPU lớn khi được phép. Pilot batch size theo throughput thực, headroom và reference equivalence; batch lớn nhất vừa VRAM chưa chắc nhanh nhất. Ghi batch, throughput, utilization, peak mỗi GPU, queue/load/run/retrieval và độ chính xác. Không hy sinh độ chính xác hoặc giao thức đóng băng. Mọi lỗi ghi về [error-learning protocol](error-learning-protocol.md).

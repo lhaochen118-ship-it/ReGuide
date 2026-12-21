@@ -16,9 +16,9 @@ Viết và **commit trước khi xem bất kỳ kết quả nào** của lượt
 - Các cấu hình **đã có số trong repo và sẽ không chạy lại**:
 
 ## So với bài gốc (chỉ thị D6–D10, `docs/research-directive.md`)
-| Chỉ số | Số bài gốc khai báo (bảng/trang) | Giao thức của bài gốc (mô hình, bit, calib, tập đánh giá, ngữ cảnh) | Nguồn số so sánh: reported / reproduced from description / ours | Mục tiêu "≥" |
+| Chỉ số | Số bài gốc khai báo (bảng/trang) | Giao thức của bài gốc (mô hình, bit, calib, tập đánh giá, ngữ cảnh) | Nguồn số so sánh: reported / reproduced from description / ours | Mục tiêu ngang/vượt |
 |---|---|---|---|---|
-- Chỉ số nào chỉ cần **bằng hoặc hơn** số đã khai báo để thành paper:
+- Chỉ số nào cần ngang/vượt số reported để qua mốc sàng lọc kỹ thuật (không tự đủ thành paper):
 - Số nào bài gốc không cung cấp nên phải reproduce theo mô tả (ghi đoạn mô tả đã dùng):
 - Benchmark đã có số (của bài gốc hay repo) và **sẽ không chạy lại**:
 
@@ -28,7 +28,7 @@ Viết và **commit trước khi xem bất kỳ kết quả nào** của lượt
 ## Tài nguyên (`docs/resource-allocation.md`)
 - Nơi chạy (CPU local / Kaggle CPU / T4 ×2 / RTX PRO 6000) và ước lượng `T = t_queue + t_load + t_run`:
 - T4 ×2: data parallel hay model parallel, bộ nhớ đỉnh dự kiến mỗi GPU; batch size:
-- Số kernel và phân tài khoản (≤ 3 CPU + 1 GPU mỗi tài khoản; tên kernel, không ghi tên tài khoản):
+- Số kernel và phân tài khoản (≤ 3 CPU Commit + 1 GPU Commit mỗi tài khoản được phép, tính cả queued/unknown; tên kernel, không ghi tên tài khoản):
 
 ## Dự đoán (có khoảng số)
 1. …  (ví dụ: "phương pháp X thắng baseline ở ≥ 8/12 cấu hình; trung vị gain 2–5 %")
@@ -49,7 +49,7 @@ Viết và **commit trước khi xem bất kỳ kết quả nào** của lượt
 ## Thay đổi sau khi chốt (nếu có)
 - <ngày> · thay đổi · lý do · ảnh hưởng tới so sánh
 
-## Bổ sung v2.0 — khóa quyết định trước dữ liệu
+## Khóa quyết định và kiểm thống kê trước dữ liệu
 - Claim ID, hướng tốt của metric (higher/lower), smallest meaningful effect, margin non-inferiority/equivalence nếu áp dụng:
 - Phân biệt exploratory / confirmatory; split/holdout chưa dùng; đơn vị độc lập và phương pháp paired/uncertainty/multiple testing phù hợp:
 - Giao thức tuning đối chứng, ngân sách công bằng, cách ghi endpoint âm và lỗi kỹ thuật:

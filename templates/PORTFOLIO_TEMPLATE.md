@@ -3,7 +3,7 @@ Source: [Autonomous Mathematical AI Research Agent](../docs/autonomous-research-
 
 ## Session and budget
 - Mission: at least 20 independent A* papers; aim for 70–90% NeurIPS acceptance prospect when justified, not a guarantee. Track G6-ready / 20.
-- Central Research-Experience revision, incident checks and pending sync:
+- Central Research-Experience main revision, incident checks and pending sync:
 - Date / branch / base commit:
 - Target venue and year (verify official policy):
 - Authorized time, compute, data, agent/tool access and constraints:
@@ -65,7 +65,7 @@ Do not launch backlog tasks. Reassess at meaningful milestones or slot availabil
 |---|---|---|---|---|
 | | | | | |
 
-## Research memory and composition (v2.3)
+## Research memory and composition
 - Last checkpoint ID and source cursor / inaccessible sources / pending writes:
 - Canonical contribution index path; counts I0–I4/UNKNOWN, novelty and evidence (derive from actual rows):
 - Central incidents and confirmed central commit / CENTRAL_SYNC_PENDING:

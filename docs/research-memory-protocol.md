@@ -1,4 +1,4 @@
-# Chỉ thị tích lũy tri thức nghiên cứu và tổ chức đóng góp · v2.3
+# Chỉ thị tích lũy tri thức nghiên cứu và tổ chức đóng góp
 Nguồn: yêu cầu của người dùng ngày 21/12/2026 về việc tự động gom lỗi và contributions/findings sau vài bước, tổ chức để dễ chọn lọc paper. Đây là prompt thực thi bắt buộc cho mọi AI Research Agent sử dụng Research-Experience; không phải một bản thảo paper.
 
 ## 1. Mục tiêu và nguyên tắc
@@ -15,7 +15,7 @@ Mục tiêu dài hạn vẫn là ít nhất 20 bài báo A* độc lập, hướ
 ## 3. Hai đích lưu trữ, không trộn lẫn
 | Loại tri thức | Đích chuẩn | Nội dung |
 |---|---|---|
-| Lỗi, sự cố, cách khắc phục và bài học tái sử dụng | Research-Experience / lessons/ | Incident ID, trigger, root cause, fix, verification, generalized rule, regression/preflight, recurrence; áp dụng [error learning](error-learning-protocol.md) |
+| Lỗi, sự cố, cách khắc phục và bài học tái sử dụng | Research-Experience main / lessons/ | Incident ID, trigger, root cause, fix, verification, generalized rule, regression/preflight, recurrence; áp dụng [error learning](error-learning-protocol.md) |
 | Phát hiện / đóng góp khoa học theo chủ đề | Repo của chính đề tài, ví dụ Qualcomm-Quantization, research/contributions/ | Claim chính xác, chứng minh/bằng chứng, novelty, importance, dependency, paper role |
 | Ý tưởng chưa phát triển | Repo đề tài, ideas/ | Hồ sơ riêng, ACTIVE/BACKLOG; nối Finding ID nếu có |
 | Cách kết hợp thành paper | Repo đề tài, research/paper-plans/ | Danh mục paper candidate, claim trung tâm, tập Finding ID, dependency/overlap, điều kiện sẵn sàng |
@@ -30,7 +30,7 @@ Nếu một bug cho thấy một hiện tượng khoa học thực sự (ví d�
 4. CONSOLIDATE: cập nhật index và hồ sơ riêng của từng finding theo §5–6; cập nhật incident theo giao thức lỗi. Nếu một ý tưởng mới còn backlog, chỉ ghi nhận và xếp hạng, không tự mở thêm job.
 5. SYNTHESIZE: cập nhật paper plans (§7), nhóm theo câu hỏi khoa học và cơ chế trung tâm; đề xuất workshop / paper chính / nhiều paper độc lập khi có căn cứ. Không cần viết lại bản thảo ở mỗi checkpoint.
 6. AUDIT: đối chiếu từng nguồn mới với danh sách đã gom hoặc lý do loại trừ; kiểm ID/link, proof/claim/raw log, phụ thuộc, trạng thái, trùng lặp, secret và quyền chia sẻ. Không gọi độ phủ 100% nếu có nguồn chưa đọc. Ghi lỗi chưa rõ nguyên nhân là OPEN; finding chưa có bằng chứng là provisional.
-7. PERSIST: commit/push các hồ sơ về đúng repo và nhánh được phép; central mặc định main trừ khi được giao nhánh khác; project dùng nhánh đang nghiên cứu. Không force-push, không ghi đè công việc của phiên khác, không tạo PR ngoài yêu cầu. Kiểm read-back. Ghi commit trung tâm và commit đề tài đã xác nhận vào handoff/receipt ở checkpoint sau hoặc tại bước xác nhận sau commit (không tự tham chiếu SHA của chính commit chứa file). Nếu không thể write/push, lưu artifact trong nơi được phép, gắn CENTRAL_SYNC_PENDING hoặc PROJECT_SYNC_PENDING, lý do và hành động khôi phục; không nhận đã lưu trên GitHub. Hai repo là hai transaction độc lập, không giả định cập nhật nguyên tử xuyên repo.
+7. PERSIST: commit/push các hồ sơ về đúng repo và nhánh được phép; Research-Experience dùng main duy nhất; project dùng nhánh đang nghiên cứu. Không force-push, không ghi đè công việc của phiên khác, không tạo PR ngoài yêu cầu. Kiểm read-back. Ghi commit trung tâm và commit đề tài đã xác nhận vào handoff/receipt ở checkpoint sau hoặc tại bước xác nhận sau commit (không tự tham chiếu SHA của chính commit chứa file). Nếu không thể write/push, lưu artifact trong nơi được phép, gắn CENTRAL_SYNC_PENDING hoặc PROJECT_SYNC_PENDING, lý do và hành động khôi phục; không nhận đã lưu trên GitHub. Hai repo là hai transaction độc lập, không giả định cập nhật nguyên tử xuyên repo.
 8. RESUME: cập nhật cursor nguồn, active set, việc ưu tiên; tiếp tục nghiên cứu ngay trong giới hạn 2–3 hướng. Báo người dùng ngắn gọn số incident/finding mới theo loại, điều chỉnh quan trọng, link hồ sơ và blocker; không xả log, không dựng số.
 
 Mẫu bắt buộc: [RESEARCH_CHECKPOINT_TEMPLATE](../templates/RESEARCH_CHECKPOINT_TEMPLATE.md). Một checkpoint không có phát hiện mới có thể chỉ ghi record delta rỗng và không tạo commit trung tâm thừa.
@@ -52,7 +52,7 @@ Khởi tạo ở **repo nghiên cứu**, không tạo các kết quả giả tro
 
 Tạo ID ổn định, duy nhất trong project (dùng project namespace/ngày/owner hoặc ID đã có để tránh va chạm giữa phiên, không đưa tên tài khoản bí mật). Tên file dùng slug ngắn, không chứa secret. Một finding = một claim hoặc insight có thể tham chiếu độc lập; không chia từng phép biến đổi tầm thường để tăng số lượng. Nhiều biến thể của cùng claim là revision hoặc ID có quan hệ rõ; không ghi đè kết quả cũ. Sổ index xếp hạng theo tầm quan trọng, có tóm tắt một dòng và đường dẫn; proof/experiment đầy đủ nằm ở file gốc.
 
-Mẫu: [CONTRIBUTIONS_INDEX_TEMPLATE](../templates/CONTRIBUTIONS_INDEX_TEMPLATE.md), [FINDING_TEMPLATE](../templates/FINDING_TEMPLATE.md), [PAPER_PLAN_TEMPLATE](../templates/PAPER_PLAN_TEMPLATE.md). Mỗi dự án có một index chuẩn (hoặc phân vùng rõ và roll-up chung); khi nhiều agent, phân công file/ID, đồng bộ trước commit và hợp nhất có kiểm toán.
+Mẫu: [CHECKPOINTS_INDEX_TEMPLATE](../templates/CHECKPOINTS_INDEX_TEMPLATE.md), [CONTRIBUTIONS_INDEX_TEMPLATE](../templates/CONTRIBUTIONS_INDEX_TEMPLATE.md), [FINDING_TEMPLATE](../templates/FINDING_TEMPLATE.md), [PAPER_PLAN_TEMPLATE](../templates/PAPER_PLAN_TEMPLATE.md). Mỗi dự án có một index chuẩn (hoặc phân vùng rõ và roll-up chung); khi nhiều agent, phân công file/ID, đồng bộ trước commit và hợp nhất có kiểm toán.
 
 ## 6. Phân loại và xếp hạng từng finding
 Ghi đủ các trục độc lập, không gộp thành một con số giả chính xác.

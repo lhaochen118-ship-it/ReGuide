@@ -126,8 +126,8 @@ Danh sách kiểm, rút từ D8/D9/D12:
 - [ ] Đã tắt autograd (`torch.set_grad_enabled(False)` / `inference_mode`) ở đường đánh giá?
 - [ ] Xoá file rác/đánh dấu hàng đợi (ví dụ `*.state` chứa "done") khỏi thư mục kết quả trước commit (`[QM-C] DECISION_LOG.md` D9 #12)?
 
-## 9. Gate tối ưu từng chi tiết, không giảm độ chính xác (v2.2)
-Nguồn: yêu cầu mới ngày 21/12/2026. Rà từng dòng code/nhánh/loop/shape/dtype/IO/cờ CLI, cả đường lỗi và script tổng hợp. **Không bỏ qua bất kỳ lỗi hoặc phần lãng phí đã phát hiện dù nhỏ nhất.** Sửa mọi vấn đề trước job phụ thuộc, hoặc đánh dấu blocker và không dùng kết quả bị ảnh hưởng. Không tuyên bố đã đạt tối ưu toàn cục hay hết bug chưa biết.
+## 9. Gate tối ưu từng chi tiết, không giảm độ chính xác
+Nguồn: yêu cầu người dùng ngày 21/12/2026. Rà từng dòng code/nhánh/loop/shape/dtype/IO/cờ CLI, cả đường lỗi và script tổng hợp. **Không bỏ qua bất kỳ lỗi hoặc phần lãng phí đã phát hiện dù nhỏ nhất.** Sửa mọi vấn đề trước job phụ thuộc, hoặc đánh dấu blocker và không dùng kết quả bị ảnh hưởng. Không tuyên bố đã đạt tối ưu toàn cục hay hết bug chưa biết.
 
 | Lớp kiểm | Hành động bắt buộc | Bằng chứng |
 |---|---|---|
