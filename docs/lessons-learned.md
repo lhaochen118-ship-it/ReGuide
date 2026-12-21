@@ -71,3 +71,6 @@ Danh sách gom từ mọi handoff, decision log, failed_runs và commit của Qu
 - Hàng đợi GPTQ (`[QM-G] HANDOFF.md` §8): CV lưới mở rộng {1, 3, 10}; `stein_fixed` (Stein + damping 1.0, bỏ chi phí CV); ablation `down_proj`; damping theo công thức rel = c·d/n hoặc θ*/n; ngân sách 32/64 chuỗi; seed 1–2 cho Qwen; luật căn bậc hai phân bổ calibration cho MoE n_e ∝ √(π_e K_e); lượt bf16; Llama‑3‑8B, MoE lớn, Hadamard (QuaRot/QuIP#) trước GPTQ, 2 bit, act-order.
 - CASS-Q (`[QM-C] NEXT_RUNS.md`): so vLLM exact replay vs INT8 cache có chứng chỉ trên GPU; định lý chặt (lower-bound family); mô hình scan khác (Mamba‑1, RWKV, GLA); DSQ baseline chính xác.
 - Minimax rotation (`[QM-R] HANDOFF.md` §8): phản biện cận dưới, đối chiếu tiền lệ GMD/MIMO, so cùng checkpoint với GPTQ chuẩn có clipping tốt, đường W3/W4 tối ưu cùng backend.
+
+## 6. Bộ nhớ lỗi sống (v2.2)
+Từ 21/12/2026, mỗi sự cố mới có hồ sơ riêng trong [incident index](../lessons/README.md); ghi nguyên nhân, cách khắc phục, kiểm chứng, bài học tổng quát và guard/regression. Commit bài học đã sanitize về Research-Experience và dẫn SHA trong project handoff. Đọc bài học trước phiên/batch để tránh lặp. Xem [error-learning protocol](error-learning-protocol.md). Các bảng lịch sử ở trên giữ nguyên provenance.

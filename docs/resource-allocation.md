@@ -12,7 +12,7 @@ Chỉ dùng Kaggle khi tổng thời gian (xếp hàng + tải dữ liệu + ch�
 
 ## 2. Số phiên mỗi tài khoản (quy định)
 
-- **Mỗi tài khoản: tối đa 3 phiên CPU + 1 phiên GPU chạy cùng lúc.** Đẩy nhiều hơn dễ bị kẹt hàng đợi.
+- **Mỗi tài khoản Kaggle được phép: tối đa 3 CPU Commit sessions + 1 GPU Commit session tại một thời điểm.** Dùng nhiều hơn dễ bị treo/chậm hàng đợi theo kinh nghiệm; đây không phải cam kết về giới hạn chính thức của Kaggle. Tính tất cả commit đang RESERVED/QUEUED/STARTING/RUNNING/chưa xác minh terminal, không chỉ job đã bắt đầu chạy. Một phiên T4 ×2 là một GPU Commit session. Tuân thủ điều khoản, grant, quota và giới hạn thật; nếu thấp hơn thì dùng giới hạn thấp hơn.
 - Với N tài khoản thì trần là 3N kernel CPU + N kernel GPU cùng lúc. QuantizeMath có 4 tài khoản, tức 12 CPU + 4 GPU. Wave 5 dùng 13 kernel (3+3+3+2 và 1+1): xong trong 92 phút, so với tổng 8.7 giờ lệnh, tức nhanh hơn khoảng 5.7×.
 - Cần nhanh hơn trần này thì **hỏi người dùng thêm tài khoản** (quy tắc #7).
 
@@ -80,7 +80,7 @@ Nguồn: `[QM-G] docs/HANDOFF.md` §12 (quan sát kernel của một dự án kh
 1. Lập danh sách lượt còn thiếu (không chạy lại số đã có, quy tắc #22), mỗi lượt có `est_min` và bộ nhớ đỉnh dự kiến.
 2. Gom lượt thành kernel. Mỗi kernel ≤ 11.3 giờ (`budget_h`) và có `SKIP (time budget)`. RAM đỉnh < 30 GB (CPU). VRAM đỉnh < 90 % (GPU). Lượt chung dữ liệu hay mô hình thì gom chung để khỏi nạp lại.
 3. Xếp **dài trước** (LPT): sắp kernel theo thời gian giảm dần, mỗi kernel vào tài khoản còn chỗ và đang có tổng giờ thấp nhất (`ledger.py pick`). Kernel GPU dài ưu tiên tài khoản còn nhiều giờ GPU nhất.
-4. Đẩy tất cả cùng lúc trong giới hạn §2. Dùng `tools/kaggle/queue_guard.sh` cho từng kernel GPU để áp ngưỡng treo §3 và tự chuyển tài khoản.
+4. Chỉ đẩy task đủ điều kiện thuộc 2–3 hướng ACTIVE, trong giới hạn §2, sau khi kiểm trạng thái thực tế và giữ slot. Dùng `tools/kaggle/queue_guard.sh` cho từng kernel GPU để áp ngưỡng treo §3 và tự chuyển tài khoản.
 5. Một kernel OOM hay lỗi thì không chặn cả batch: runner bắt OOM theo lượt ([kaggle-compute-guide.md](kaggle-compute-guide.md) §7b). Lượt hỏng được xếp lại ở batch sau với cấu hình nhỏ hơn.
 
 ## 7. Theo dõi tiến độ
@@ -105,3 +105,9 @@ Nguồn: `[QM-G] docs/HANDOFF.md` §12 (quan sát kernel của một dự án kh
 - [ ] Kernel RTX: đã có `machine_shape` thật, `competition_sources`, asset kernel, `enable_internet=false`, kiểm SHA.
 - [ ] Mỗi kernel ≤ 11.3 giờ, có `SKIP (time budget)`, bắt OOM theo lượt, ghi `peak_gb`.
 - [ ] `queue_guard.sh` cho mọi kernel GPU; `progress.sh` cho cả batch.
+
+## 10. Preflight Commit session và điều phối an toàn (v2.2)
+Nguồn: yêu cầu mới ngày 21/12/2026. Dùng một coordinator và ledger chung có cơ chế giữ slot nguyên tử nếu nhiều process cùng launch; nếu các container không chia sẻ ledger/lock, chỉ coordinator được quyền push. Kiểm trạng thái provider (kể cả phiên mở ngoài tool) và quota trước mỗi lần push; đặt reservation trước push, cập nhật sau phản hồi. Không coi timeout/push lỗi là chắc chắn chưa tạo commit: xác minh server, giữ slot nếu trạng thái UNKNOWN. Chỉ release sau khi server xác nhận terminal/canceled; không xóa kernel đã chạy/đã có output. Retry trong giới hạn, có backoff; không dùng nhiều tài khoản để vượt quota, điều khoản hoặc restriction. Sổ cục bộ hiện có chỉ là công cụ hỗ trợ, không tự phát hiện phiên từ server hoặc container khác. [Incident RE-20261221-001](../lessons/RE-20261221-001-kaggle-ledger.md) ghi hạn chế đã phát hiện; áp dụng preflight cho tới khi có guard được kiểm chứng.
+
+### Dual T4 và batch size
+Thăm dò VRAM từng GPU, topology/P2P, peak activation và workspace; dùng hai worker độc lập hoặc data parallel khi mô hình vừa một GPU; dùng model/tensor/pipeline parallel hoặc sharding hợp lệ nếu không vừa. VRAM không tự gộp; kiểm copy/communication và so với GPU lớn khi được phép. Pilot batch size theo throughput thực, headroom và reference equivalence; batch lớn nhất vừa VRAM chưa chắc nhanh nhất. Ghi batch, throughput, utilization, peak mỗi GPU, queue/load/run/retrieval và độ chính xác. Không hy sinh độ chính xác hoặc giao thức đóng băng. Mọi lỗi ghi về [error-learning protocol](error-learning-protocol.md).

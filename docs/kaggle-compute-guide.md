@@ -115,3 +115,6 @@ Nguồn: `[QM-G] experiments/kaggle/qcal_e2e_gpu.py` (vòng `for run in job["run
 ## 10. Colab / cloud khác
 
 QuantizeMath không dùng Colab hay cloud trả phí; mọi GPU đều là Kaggle T4. Nếu cần, áp dụng cùng nguyên tắc: generator tái tạo được, token ngoài repo, progress log, ngân sách giờ, ghi từng lượt.
+
+## 11. Commit sessions và phòng tái diễn (v2.2)
+Mỗi tài khoản được phép tối đa **3 CPU Commit sessions + 1 GPU Commit session cùng lúc**; nhiều hơn dễ bị treo hàng đợi theo kinh nghiệm. Tính cả reservation và queued/starting/running/unknown; T4 ×2 vẫn là một GPU session. Kiểm quota, quyền, điều khoản và trạng thái thật trước push; dùng coordinator chung, không coi ledger local là trạng thái server. Xem [resource allocation](resource-allocation.md) §10. Tận dụng batch size theo throughput và accuracy; dùng cả hai T4 khi có lợi bằng hai worker/data parallel hoặc sharding/model parallel, không giả định 32 GB VRAM hợp nhất. Mỗi OOM, queue stall, timeout, lỗi CUDA/API/numerics phải ghi root cause hoặc giả thuyết, fix, test, bài học tổng quát và commit về Research-Experience theo [error-learning protocol](error-learning-protocol.md). Không công bố token hoặc tên tài khoản.

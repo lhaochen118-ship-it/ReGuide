@@ -1,7 +1,9 @@
-# Research Portfolio · ≥12 independent A* manuscripts (aspirational)
+# Research Portfolio · ≥20 independent A* manuscripts (aspirational)
 Source: [Autonomous Mathematical AI Research Agent](../docs/autonomous-research-agent.md). Copy into research/PORTFOLIO.md in a project. Keep one canonical portfolio per coordinated project; link related repos/commits where allowed. Rows below are blank placeholders, not research results.
 
 ## Session and budget
+- Mission: at least 20 independent A* papers; aim for 70–90% NeurIPS acceptance prospect when justified, not a guarantee. Track G6-ready / 20.
+- Central Research-Experience revision, incident checks and pending sync:
 - Date / branch / base commit:
 - Target venue and year (verify official policy):
 - Authorized time, compute, data, agent/tool access and constraints:
@@ -57,3 +59,8 @@ Do not launch backlog tasks. Reassess at meaningful milestones or slot availabil
 - Independent parallel tasks, if supported:
 - Unresolved external dependencies:
 - Human verification/approval required:
+
+## Execution quality and incident sync
+| Job ID | Code/reference check | CPU/GPU Commit slot check | Batch/dual-GPU decision + measured performance | Incident ID / central commit or pending |
+|---|---|---|---|---|
+| | | | | |

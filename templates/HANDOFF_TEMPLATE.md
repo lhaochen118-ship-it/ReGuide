@@ -29,7 +29,7 @@ Các bước nếu phiên kết thúc khi kernel đang chạy.
 | Lỗi | Nguyên nhân | Sửa | Log gốc |
 
 ## 8. Hướng tiếp theo (xếp theo lợi ích / chi phí)
-Mới nhất ở trên. "Hàng đợi chạy đồng loạt" cho lượt sau (không cần hỏi). Mục nào đã có kết quả thì đánh dấu.
+Mới nhất ở trên. Chỉ task đủ điều kiện thuộc 2–3 hướng ACTIVE được chạy; backlog không tự launch (không cần hỏi). Mục nào đã có kết quả thì đánh dấu.
 
 ## 9. Câu hỏi mở cho người đánh giá
 
@@ -56,3 +56,10 @@ Số liệu ↔ dữ liệu thô (script) · file trong git ↔ được nhắc 
 - Ranked backlog: link từng dossier, ưu tiên, lý do hoãn, điều kiện mở lại:
 - Quyết định promote/pause/retire/merge và checkpoint; xác minh slot thật sự trống:
 - Lượt sau chỉ chạy task thuộc ACTIVE, không chạy đồng loạt toàn bộ backlog.
+
+## 16. Audit kỹ thuật và bộ nhớ lỗi (v2.2)
+- Tiến độ paper-ready G6 / 20, mục tiêu NeurIPS 70–90% là khát vọng; không tự gán xác suất.
+- Commit Research-Experience đã đọc, incident liên quan đã áp dụng, lỗi mới và root cause/fix/verification/guard.
+- Central incident path + SHA thật hoặc CENTRAL_SYNC_PENDING và lý do; không ghi secret/tên tài khoản.
+- Code audit từng chi tiết, reference/regression, tối ưu batch/dual T4, peak memory và throughput; chỗ chưa đo ghi rõ.
+- Slot Kaggle: mỗi tài khoản được phép tối đa 3 CPU Commit + 1 GPU Commit, tính queued/unknown; đối chiếu server/ledger, không ghi tên tài khoản.

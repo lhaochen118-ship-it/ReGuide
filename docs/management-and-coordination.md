@@ -8,7 +8,7 @@ Cách tổ chức công việc đã được người dùng kiểm nghiệm tron
 
 - **Repo là bộ nhớ duy nhất giữa các phiên.** Container là tạm thời: token, cache mô hình, scratchpad đều mất. Mọi thứ cần cho phiên sau (giả thuyết, suy luận, kết quả âm, lỗi, hàng đợi) phải nằm trên GitHub, không nén ZIP (`[QM-R] docs/RULES.md` #26).
 - **Phiên mới đọc theo thứ tự cố định**: `CLAUDE.md` → `docs/working-rules.md` → `ideas/README.md` → hồ sơ ý tưởng được chọn → handoff. Lệnh mở đầu chung dán vào chat mới có ở `[QM-R] ideas/README.md`; bản dùng cho repo này ở [CLAUDE.md](../CLAUDE.md).
-- **Không dừng hỏi; ghi hướng mới vào hàng đợi; chạy đồng loạt ở lượt sau** (quy tắc #5).
+- **Không dừng hỏi; ghi hướng mới vào backlog; chỉ chạy task thuộc 2–3 hướng ACTIVE** (quy tắc #49–51 thay phần chạy đồng loạt của #5).
 
 ---
 
@@ -117,3 +117,6 @@ Người dùng hỏi câu này nhiều lần và **mỗi lần kiểm lại theo
 
 ## Bổ sung v2.1 — giới hạn WIP 2–3 hướng (21/12/2026)
 Nguồn: yêu cầu mới của người dùng. Điều phối chung portfolio với tối đa 3 ý tưởng ACTIVE kể cả qua nhiều phiên/nhánh/subagent; chia công việc song song bên trong nhóm này. Mọi ý tưởng tiềm năng ngoài nhóm phải có hồ sơ riêng, index và priority BACKLOG, không tự chạy. Khi một slot trống thật sự, tự chọn hướng khả thi ưu tiên cao nhất; lưu handoff trước khi thay thế. Cập nhật active IDs, owner, job đang chạy, milestone, lý do ưu tiên và backlog trong mỗi handoff. Quy tắc này thay phần chạy tất cả hướng đồng loạt; các hàng đợi cũ chỉ chạy task OPEN của nhóm ACTIVE. Xem [master prompt](autonomous-research-agent.md) §2.1.
+
+## Bổ sung v2.2 — memory và kiểm soát chất lượng
+Mục tiêu ≥20 bài A* hướng NeurIPS 70–90% (không bảo đảm), theo wave 2–3 hướng. Bàn giao có commit chuẩn Research-Experience, incident IDs mới, nguyên nhân/fix/test/guard, SHA write-back hoặc CENTRAL_SYNC_PENDING; trước mỗi session/batch đọc incident liên quan. Coordinator xác minh slot thực tế 3 CPU Commit + 1 GPU Commit/tài khoản và giữ slot trước push; kiểm từng dòng code và reference trước batch, ghi hiệu năng và độ chính xác. Xem [execution map](execution-map.md), [error learning](error-learning-protocol.md).

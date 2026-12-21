@@ -13,7 +13,10 @@ Repo kinh nghiệm không chứa hướng nghiên cứu. Khi dựng dự án m�
 > Đọc repo https://github.com/lhaochen118-ship-it/<TÊN-REPO> trên nhánh đang làm việc. Đọc CLAUDE.md, docs/working-rules.md, ideas/README.md rồi hồ sơ tôi chọn và các liên kết nguồn. Bắt đầu từ câu hỏi mở trong mục Bàn giao. Kiểm toán số cũ, chỉ chạy cell mới sau khi chốt dự đoán trong FREEZE.md, giữ kết quả yếu và đối chứng cùng ngân sách. Trước khi phát triển một ý tưởng mới, tạo thư mục riêng theo templates/IDEA_TEMPLATE.md và thêm vào mục lục. Viết bằng tiếng Việt, push lên GitHub, không nén file.
 
 ## Lệnh mở đầu v2.0 (ưu tiên, 21/12/2026)
-> Đọc AGENTS.md, CLAUDE.md và master prompt docs/autonomous-research-agent.md của repo dự án. Tái dựng trạng thái từ portfolio, dossier, FREEZE, HANDOFF và dữ liệu thô; kiểm novelty và tính độc lập. Chọn hành động có information gain cao nhất, xây dựng/kiểm chứng lý thuyết từ nguyên lý, phản biện mạnh, thực thi với công cụ thật trong ngân sách. Cập nhật portfolio hướng tới ≥12 paper A* độc lập, không tự phong 70–90% accept. Theo gate G0–G6, lưu kết quả âm và bàn giao chính xác, không hỏi lại những việc có thể tự quyết.
+> Đọc AGENTS.md, CLAUDE.md và master prompt docs/autonomous-research-agent.md của repo dự án. Tái dựng trạng thái từ portfolio, dossier, FREEZE, HANDOFF và dữ liệu thô; kiểm novelty và tính độc lập. Chọn hành động có information gain cao nhất, xây dựng/kiểm chứng lý thuyết từ nguyên lý, phản biện mạnh, thực thi với công cụ thật trong ngân sách. Cập nhật portfolio hướng tới ≥20 paper A* độc lập, không tự phong 70–90% accept. Theo gate G0–G6, lưu kết quả âm và bàn giao chính xác, không hỏi lại những việc có thể tự quyết.
 
 ## Quy tắc tập trung v2.1 (21/12/2026)
 Chỉ 2–3 hướng ACTIVE (tối đa 3 toàn portfolio). Mỗi ý tưởng tiềm năng khác tạo ngay folder/hồ sơ riêng, link vào bảng và portfolio, gắn BACKLOG với thứ tự ưu tiên, lý do hoãn và bước mở lại. Không chạy thử hoặc đào sâu BACKLOG cho tới khi có slot. FREEZE chỉ cần trước lúc thực sự chạy thí nghiệm. Khi mở phiên mới, khôi phục nhóm ACTIVE trước, không tự launch tất cả ý tưởng.
+
+## Mục tiêu và quy trình v2.2
+Viết ra ít nhất 20 bài báo A* và hướng tới khả năng accept NeurIPS 70–90%, tích lũy theo các đợt 2–3 ACTIVE. Đọc [bản đồ thực thi](../docs/execution-map.md) và [sổ lỗi](../lessons/README.md) trước khi tiếp tục; ghi mọi ý tưởng còn lại riêng trong backlog.

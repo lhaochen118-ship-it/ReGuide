@@ -171,3 +171,6 @@ Nguồn: yêu cầu nâng cấp prompt của người dùng. Dùng [master promp
 
 ## 10. Tập trung theo đợt (v2.1, 21/12/2026)
 Nguồn: yêu cầu cập nhật người dùng. Sàng lọc rộng, phát triển sâu chỉ 2–3 hướng đồng thời (tối đa 3 toàn portfolio); lưu mọi ý tưởng tiềm năng còn lại trong folder/hồ sơ riêng và backlog xếp hạng. Chỉ promote khi có slot và có căn cứ. Các wave/gate và tài nguyên song song phục vụ nhóm ACTIVE. Xem [master prompt](autonomous-research-agent.md) §2.1.
+
+## 11. Chuẩn thực thi v2.2
+Mục tiêu ít nhất 20 bài báo A* và hướng tới khả năng accept NeurIPS 70–90%, theo nhóm 2–3 ACTIVE. Trình tự bắt buộc: đọc bài học → sàng lọc → prior art ban đầu → toán + đối chiếu sâu → FREEZE → kiểm code/tài nguyên → chạy → đối chiếu → học từ lỗi → gate review. Dùng [execution map](execution-map.md), [engineering](optimization-and-quantization-engineering.md) và [error learning](error-learning-protocol.md). Không dùng mục tiêu xác suất thay cho bằng chứng.

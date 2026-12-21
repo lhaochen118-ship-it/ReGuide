@@ -34,3 +34,6 @@ Nguồn: yêu cầu nâng cấp prompt ngày 21/12/2026. Chép thêm AGENTS.md; 
 
 ## Giới hạn tập trung v2.1 (21/12/2026)
 Khởi tạo portfolio có nhóm ACTIVE 2–3 hướng khả thi nhất (không quá 3) và BACKLOG gồm hồ sơ riêng cho mọi hướng tiềm năng còn lại. Các phiên dùng chung nhóm ACTIVE; chỉ promote khi có slot thật sự. Xem [master prompt](autonomous-research-agent.md) §2.1.
+
+## Bootstrap v2.2 (21/12/2026)
+Đọc [execution map](execution-map.md) và đồng bộ [incident index](../lessons/README.md) từ Research-Experience; chép thêm thư mục lessons/ và template incident nếu cần snapshot. Mục tiêu danh mục ≥20 bài báo A* hướng NeurIPS 70–90% qua các đợt 2–3 ACTIVE. Xác minh quyền/slot Kaggle Commit, chạy preflight correctness + profiling, ghi lỗi tại dự án và commit bài học chung về Research-Experience theo [error-learning protocol](error-learning-protocol.md).

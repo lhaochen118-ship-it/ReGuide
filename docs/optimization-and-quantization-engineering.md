@@ -125,3 +125,18 @@ Danh sách kiểm, rút từ D8/D9/D12:
 - [ ] Solver có fallback (CLARABEL → SCS) và ghi solver thật đã dùng?
 - [ ] Đã tắt autograd (`torch.set_grad_enabled(False)` / `inference_mode`) ở đường đánh giá?
 - [ ] Xoá file rác/đánh dấu hàng đợi (ví dụ `*.state` chứa "done") khỏi thư mục kết quả trước commit (`[QM-C] DECISION_LOG.md` D9 #12)?
+
+## 9. Gate tối ưu từng chi tiết, không giảm độ chính xác (v2.2)
+Nguồn: yêu cầu mới ngày 21/12/2026. Rà từng dòng code/nhánh/loop/shape/dtype/IO/cờ CLI, cả đường lỗi và script tổng hợp. **Không bỏ qua bất kỳ lỗi hoặc phần lãng phí đã phát hiện dù nhỏ nhất.** Sửa mọi vấn đề trước job phụ thuộc, hoặc đánh dấu blocker và không dùng kết quả bị ảnh hưởng. Không tuyên bố đã đạt tối ưu toàn cục hay hết bug chưa biết.
+
+| Lớp kiểm | Hành động bắt buộc | Bằng chứng |
+|---|---|---|
+| Correctness | Check tensor shape, indexing, precision, overflow, metric, baseline, split, seed, boundary; reference FP64/exact khi phù hợp | Unit/property/regression, tolerance đã khóa |
+| Algorithm | Phân tích complexity, bỏ phép tính trùng, vectorize, cache fingerprint, chỉ tính phần thiếu | Profile + before/after |
+| CPU/IO | Tránh oversubscription, batch/vectorization, reuse buffer, streaming/prefetch, tránh load/copy thừa | Wall time + peak RAM |
+| GPU | Pilot batch throughput, warmup, utilization, memory headroom, fuse/compile khi có lợi | End-to-end throughput + peak VRAM từng GPU |
+| Dual T4 | Hai worker/data parallel nếu vừa một GPU, sharding/model/tensor/pipeline parallel nếu cần, đo overhead | Output equivalence, scaling thật, không lặp sample |
+| Scientific integrity | Giữ protocol/effective batch/loss reduction/seed/dtype; nếu thay đổi vượt tolerance thì variant mới | Frozen protocol, reference checks |
+| Failure paths | Fail closed với kết quả không hợp lệ, cô lập lỗi từng job, checkpoint, kiểm hồi phục và cache | Negative/regression tests |
+
+Tối ưu theo profile từ critical path, sau đó rà cả chi tiết nhỏ. Không chọn batch chỉ vì đầy VRAM: chọn batch ổn định đạt throughput tốt nhất, đủ headroom cho input xấu nhất. Hai T4 không có vùng VRAM thống nhất tự động; đo topology, P2P/communication, không tự ép copy đã biết lỗi. Kiểm độ chính xác sau mỗi tối ưu, không thay đổi metric hoặc baseline ngầm. Ghi mọi phát hiện/cách sửa/ảnh hưởng tới dữ liệu cũ, cả khi sửa xong nhanh, theo [error-learning protocol](error-learning-protocol.md). Trước batch/commit: checklist §8 + bảng trên + kiểm incident liên quan + kiểm slot Commit. Không báo PASS nếu chưa có kiểm chứng.

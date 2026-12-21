@@ -87,7 +87,7 @@ Các quy tắc dưới đây mới hơn và được ưu tiên khi lệch với 
 
 ## J. Chỉ thị thực thi v2.0 (21/12/2026)
 Nguồn: yêu cầu nâng cấp prompt của người dùng ngày 21/12/2026. Áp dụng [master prompt](autonomous-research-agent.md) trước các quy tắc chiến lược cũ; không xóa lịch sử.
-41. Duy trì portfolio ≥12 công trình độc lập là mục tiêu, không chia nhỏ cùng đóng góp. Candidate/draft không phải paper-ready.
+41. Duy trì portfolio ≥20 công trình độc lập là mục tiêu, không chia nhỏ cùng đóng góp. Candidate/draft không phải paper-ready.
 42. Mỗi ý tưởng: formalize từ nguyên lý, khảo sát phương án cạnh tranh, tìm phản ví dụ, kiểm chứng độc lập, phân biệt proof/conjecture/test số.
 43. Novelty phải qua ma trận prior art và kiểm tương đương toán; ghi mức truy cập nguồn, không bịa citation.
 44. #33 chỉ là ngưỡng sàng lọc kỹ thuật, không đủ thành bài A*. Baseline reported dùng lại khi tương thích; claim nào cần proof/experiment nào thì thực hiện đúng loại bằng chứng đó.
@@ -98,6 +98,12 @@ Nguồn: yêu cầu nâng cấp prompt của người dùng ngày 21/12/2026. Á
 
 ## K. Giới hạn tập trung nghiên cứu (v2.1, 21/12/2026)
 Nguồn: yêu cầu mới của người dùng ngày 21/12/2026: tập trung phát triển chuyên sâu khoảng 2–3 ý tưởng tại một thời điểm; tự chọn 2–3 hướng khả thi nhất; lưu toàn bộ hướng ưu tiên thấp hơn để phát triển sau. Chi tiết tại [master prompt](autonomous-research-agent.md) §2.1.
-49. **Tối đa 3 hướng ACTIVE toàn portfolio**, thường 2–3; có thể ít hơn nếu không đủ hướng đáng làm. Tất cả phiên/subagent dùng chung giới hạn; song song job bên trong các hướng ACTIVE không bị đồng nhất với số hướng. Mục tiêu 12+ paper tích lũy qua nhiều đợt.
+49. **Tối đa 3 hướng ACTIVE toàn portfolio**, thường 2–3; có thể ít hơn nếu không đủ hướng đáng làm. Tất cả phiên/subagent dùng chung giới hạn; song song job bên trong các hướng ACTIVE không bị đồng nhất với số hướng. Mục tiêu 20+ paper tích lũy qua nhiều đợt.
 50. **Không bỏ sót ý tưởng tiềm năng:** sàng lọc, xếp hạng theo tiềm năng khoa học và khả thi; tự chọn 2–3 tốt nhất. Mỗi hướng còn lại có folder/file hồ sơ riêng trong ideas/, liên kết index + portfolio, ghi lý do hoãn, ưu tiên, cơ chế, nguồn, bước tiếp theo và điều kiện mở lại. Không đào sâu/backtest các hướng BACKLOG trước khi promote.
 51. Chỉ đưa hướng BACKLOG vào ACTIVE khi có slot sau khi hoàn thành, retire/merge hoặc tạm dừng thật sự có handoff; không chuyển nhãn để lách giới hạn khi vẫn có job đang chạy. Đánh giá lại thứ tự ưu tiên tại các mốc, tránh đổi hướng liên tục. **Thay thế phần “chạy tất cả hướng đồng loạt” của #5, #35 và D17**: chỉ chạy các job đủ điều kiện thuộc nhóm ACTIVE; lưu các hướng còn lại cho lượt sau. Không thay đổi quy tắc trung thực, bằng chứng, kiểm thử và tài nguyên.
+
+## L. Chỉ thị v2.2 — mục tiêu, tính toán và học từ lỗi (21/12/2026)
+52. **Mục tiêu toàn repo: viết ra ít nhất 20 bài báo A* và hướng tới khả năng accept NeurIPS 70–90%.** Tích lũy qua 2–3 hướng ACTIVE mỗi đợt; không đổi điểm tự chấm thành xác suất, không bảo đảm accept.
+53. **Mỗi tài khoản Kaggle: tối đa 3 CPU Commit sessions + 1 GPU Commit session tại một thời điểm.** Dùng nhiều hơn dễ treo hàng đợi theo kinh nghiệm. Tính cả slot đã giữ, QUEUED, STARTING, RUNNING hoặc chưa xác minh terminal; kiểm quota, quyền, điều khoản và trạng thái thật trước push; dùng ledger chung, không vượt trần hoặc lách giới hạn.
+54. **Không bỏ qua bất kỳ lỗi hay chỗ code chưa tối ưu đã phát hiện, dù nhỏ nhất.** Rà từng đường chạy; sửa, profile, kiểm chứng với reference/regression, giữ đúng giao thức và độ chính xác; tối đa throughput batch, dùng cả hai T4 song song hoặc model/tensor/pipeline parallel/sharding khi nhanh hơn và hợp lệ; không giả định VRAM hợp nhất. Chưa xác minh thì ghi rõ và chặn job/claim bị ảnh hưởng. Xem [engineering](optimization-and-quantization-engineering.md).
+55. **Mỗi lỗi phải trở thành bài học dùng chung:** ghi triệu chứng, nguyên nhân hoặc giả thuyết, sửa, kiểm chứng, quy tắc tổng quát hóa và regression/preflight; commit vào Research-Experience ngay khi khả thi và dẫn commit trong handoff. Nếu chưa có quyền thì lưu CENTRAL_SYNC_PENDING, đồng bộ ở phiên được phép tiếp theo. Đọc [incident index](../lessons/README.md) trước khi làm; dùng [error-learning protocol](error-learning-protocol.md).
