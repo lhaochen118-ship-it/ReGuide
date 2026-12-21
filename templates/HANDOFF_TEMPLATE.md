@@ -83,3 +83,5 @@ Số liệu ↔ dữ liệu thô (script) · file trong git ↔ được nhắc 
 - Khi phiên thực thi tiếp nối, tự khôi phục và chạy bước khả thi tiếp theo không hỏi thường lệ; nếu không có runtime resume, lưu trạng thái và báo giới hạn, không tuyên bố chạy nền.
 
 - Kiểm trước khi kết thúc: mục tiêu đã đạt có căn cứ chưa? Còn việc hữu ích khả thi không? Nếu còn, tiếp tục ngay; nếu tạm dừng, ghi giới hạn thật, bằng chứng và các phương án độc lập/pivot đã xét. Không dùng báo cáo hoặc hoàn thành batch làm lý do dừng (#67).
+
+- Nếu mất kết nối: số lần thử, lỗi đã ghi, công việc offline tiếp tục, NEXT_RUNS.md với toàn bộ DEFERRED_CONNECTIVITY jobs và UNKNOWN jobs đã submit; trigger kiểm kết nối và batch chạy sau phục hồi (#68).

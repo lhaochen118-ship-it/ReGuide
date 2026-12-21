@@ -30,3 +30,10 @@ Quyết định, lý do, bằng chứng, ảnh hưởng.
 **Lỗi tìm được (theo thứ tự):**
 1. <mô tả> → <cách sửa>. Ảnh hưởng tới kết quả cũ: <không / có, định lượng>.
 **Chấm batch theo dự đoán đã chốt:** P1 … PASS/MISS (mild)/…
+
+## Hàng đợi thí nghiệm hoãn vì kết nối
+Sau tối đa 3 lần thử cùng sự cố, gắn DEFERRED_CONNECTIVITY cho job chưa submit; job đã submit nhưng chưa xác minh dùng UNKNOWN và đối chiếu trước khi retry. Chuẩn bị đủ FREEZE, code/config và lệnh chạy. Không tự gán kết quả. Khi phục hồi, gom job đủ điều kiện thuộc ACTIVE theo dependency và slot, chạy thành đợt phối hợp, không vượt giới hạn.
+
+| Run ID | Trạng thái | FREEZE / code-config hash / data-model revision | Lệnh / device / budget | Dependency / priority | Tiêu chí kiểm / output path | Job ID đã submit nếu có |
+|---|---|---|---|---|---|---|
+| | | | | | | |

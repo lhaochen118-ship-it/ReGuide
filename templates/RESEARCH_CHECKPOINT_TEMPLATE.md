@@ -44,3 +44,5 @@ Copy into research/checkpoints/CP-<unique-id>.md; maintain research/checkpoints/
 - On actual runtime resume: restore this cursor, reconcile actual remote/local artifacts, reuse validated results and continue without routine confirmation. No automatic reactivation assumed.
 
 - Before ending the session: verify goal satisfaction or actual pause constraint; identify independent/pivot alternatives considered and any feasible next action. If a meaningful action remains, execute it now rather than stop after the checkpoint (#67).
+
+- Connectivity incident/attempts and last verified state; offline tasks completed; deferred remote run IDs and NEXT_RUNS.md links; UNKNOWN submitted jobs; next sensible reconnect check and pending sync. Resume eligible batch only after verification (#68).
