@@ -6,6 +6,8 @@ Trong suốt quá trình nghiên cứu, hãy xây dựng bộ nhớ khoa học b
 
 Mục tiêu dài hạn vẫn là ít nhất 20 bài báo A* độc lập, hướng tới khả năng accept NeurIPS 70–90% khi chất lượng/bằng chứng cho phép đánh giá; chỉ 2–3 hướng ACTIVE đồng thời. Việc lưu hồ sơ không tính là mở thêm hướng chuyên sâu, không hạ gate, không viết paper/REPRO sớm trái #27, không tự nộp bài hoặc cam kết accept.
 
+Chỉ lưu delta có giá trị khoa học hoặc kinh nghiệm thực thi có thể tái sử dụng. Không sao chép quy định chung của nền tảng, thông tin ngoài phạm vi, log dài lặp lại hay tài liệu đã có. Giữ tham chiếu ngắn cho ràng buộc thiết yếu nếu nó thực sự ảnh hưởng công việc. Không bỏ sót bằng chứng hoặc lỗi có ý nghĩa, kể cả kết quả âm (#63).
+
 ## 2. Nhịp checkpoint tự động trong phiên đang làm
 - Ghi nhanh phát hiện/sự cố có ý nghĩa **ngay khi xuất hiện** vào hồ sơ hoặc nhật ký nguồn; lỗi nghiêm trọng có thể làm sai kết quả phải lưu và xử lý trước công việc phụ thuộc.
 - Tối đa mỗi **3 bước nghiên cứu có ý nghĩa** (một suy dẫn, một batch thí nghiệm, một quyết định prior art, một thay đổi triển khai có kiểm chứng, một phản biện, v.v.), hoặc tại điểm an toàn kế tiếp sau 30 phút làm việc chủ động, tùy điều kiện nào đến trước, tự thực hiện checkpoint. Không tính từng lệnh đọc file là một bước; không chia nhỏ giả tạo. Khi nhiều bước không tạo tri thức mới, ghi delta rỗng sau khi kiểm tra.

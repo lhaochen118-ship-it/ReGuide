@@ -1,6 +1,6 @@
 # Quy tắc làm việc (kế thừa từ QuantizeMath, áp dụng cho mọi dự án dùng repo này)
 
-Bộ 62 quy tắc hiện hành, tổng hợp yêu cầu người dùng và kinh nghiệm thực tế từ QuantizeMath cùng các dự án sau. Các số quy tắc được giữ ổn định để tham chiếu. Đọc [master prompt](autonomous-research-agent.md) và [bản đồ thực thi](execution-map.md) trước khi làm. Nguồn hiện hành là main; lịch sử thay đổi nằm trong Git.
+Bộ 63 quy tắc hiện hành, tổng hợp yêu cầu người dùng và kinh nghiệm thực tế từ QuantizeMath cùng các dự án sau. Các số quy tắc được giữ ổn định để tham chiếu. Đọc [master prompt](autonomous-research-agent.md) và [bản đồ thực thi](execution-map.md) trước khi làm. Nguồn hiện hành là main; lịch sử thay đổi nằm trong Git.
 
 Ký hiệu nguồn dùng trong toàn bộ `docs/`:
 
@@ -118,3 +118,6 @@ Nguồn: yêu cầu người dùng tự động gom lỗi và contributions/find
 60. **Đánh giá giá trị khoa học bằng paper thật:** mỗi proposed method có panel closest work, NeurIPS/A* tiêu biểu, A/B/Q1 liên quan, bài nền tảng và public reject/borderline nếu có. Xác minh rank/track/year/decision, đọc phần cần thiết, đối chiếu theorem/assumption/mechanism/evidence; không cherry-pick, không coi rank là chất lượng từng paper.
 61. **Chuẩn chất lượng T70 và dự báo accept tách riêng:** áp dụng [chuẩn NeurIPS](neurips-readiness-assessment.md), rubric Quality/Clarity/Significance/Originality, phản biện độc lập khi có thật, ma trận đối chiếu, claim-evidence và gate. T70_PASS không đồng nghĩa xác suất 70%. Chỉ báo xác suất có calibration hoặc expert judgment đủ căn cứ và nhãn rõ; nếu thiếu dùng NOT_ESTIMABLE. Không chuyển score/rank/số bài thắng thành phần trăm.
 62. **Đánh giá lặp theo bằng chứng:** screening G1/G2, panel G4, red-team G5, audit G6; ghi snapshot, paper/F-ID, nguồn, điểm neo, T70, loại dự báo, bất định và 1–3 việc nâng chất lượng quan trọng nhất trong repo đề tài. Mục tiêu 20 A*, 70–90% và tối đa 3 ACTIVE giữ nguyên; không hạ cổng để đạt số lượng.
+
+## O. Tiết kiệm token và giữ repo gọn
+63. **Tối giản ngữ cảnh:** chỉ đọc, tìm kiếm và ghi lại thông tin có tác động trực tiếp đến quyết định, tính đúng đắn, tốc độ hoặc giá trị khoa học của công việc hiện tại. Không chủ động tìm, đọc, sao chép hay tóm tắt quy định chung của Kaggle hoặc nền tảng khác khi không liên quan; không biến repo thành kho policy. Chỉ tra cứu điểm tối thiểu khi một yêu cầu cụ thể về quyền, giới hạn thực tế, bảo mật, an toàn hoặc xuất bản ảnh hưởng trực tiếp đến tác vụ; vẫn tuân thủ các ràng buộc áp dụng. Giữ kinh nghiệm kỹ thuật thực nghiệm, giới hạn lập lịch nội bộ, lỗi và cách sửa có thể tái sử dụng. Đọc index, diff và phần liên quan trước; không đọc lại tài liệu không đổi, không lưu trùng, không ghi log thừa. Không loại bỏ bằng chứng bất lợi hoặc lỗi thực sự có ý nghĩa để tiết kiệm token.

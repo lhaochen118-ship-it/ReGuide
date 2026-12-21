@@ -1,5 +1,8 @@
 # Hướng dẫn dùng Kaggle CPU/GPU (và CPU local)
 
+Phạm vi: chỉ kinh nghiệm thực thi, cấu hình kỹ thuật, giới hạn lập lịch do người dùng đặt và lỗi/cách sửa có giá trị thực tế. Không chủ động đọc, tìm hay lưu quy định chung của Kaggle; chỉ kiểm điểm tối thiểu cần thiết khi quyền hoặc giới hạn thực tế trực tiếp ảnh hưởng tác vụ (#63).
+
+
 Tổng hợp từ ~30 kernel đã chạy thật trong QuantizeMath (GPTQ trên OLMoE/Qwen bằng T4, CASS-Q trên CPU session, kernel Triton/CUDA Graph trên T4). Ký hiệu nguồn ở [working-rules.md](working-rules.md). **Không bao giờ ghi token hay tên tài khoản Kaggle vào repo.**
 
 ---

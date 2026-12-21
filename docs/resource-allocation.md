@@ -1,5 +1,8 @@
 # Quy trình phân bổ tài nguyên: tài khoản Kaggle, CPU/GPU, phiên Claude
 
+Phạm vi: chỉ kinh nghiệm thực thi, cấu hình kỹ thuật, giới hạn lập lịch do người dùng đặt và lỗi/cách sửa có giá trị thực tế. Không chủ động đọc, tìm hay lưu quy định chung của Kaggle; chỉ kiểm điểm tối thiểu cần thiết khi quyền hoặc giới hạn thực tế trực tiếp ảnh hưởng tác vụ (#63).
+
+
 Quy định của người dùng (21/12/2026) cộng với kinh nghiệm đo được ở QuantizeMath. Áp dụng cho **mọi repo nghiên cứu**. Phần nào là quy định của người dùng thì ghi "(quy định)". Phần nào chưa đo thì ghi "chưa đo", không đoán.
 
 ## 1. Thứ tự chọn nơi chạy

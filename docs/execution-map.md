@@ -8,6 +8,8 @@ Nguồn: yêu cầu sắp xếp lại quy trình ngày 21/12/2026. Đây là b�
 4. Hướng dẫn chuyên môn: [playbook](research-playbook.md) (phương pháp khoa học), [coordination](management-and-coordination.md) (điều phối), [engineering](optimization-and-quantization-engineering.md) (code/numerics), [resource allocation](resource-allocation.md) (lịch chạy, slot), [Kaggle guide](kaggle-compute-guide.md) (công cụ/môi trường), [error learning](error-learning-protocol.md) (học từ lỗi), [research memory](research-memory-protocol.md) (checkpoint, findings, paper selection).
 5. Templates định dạng hồ sơ; artifacts dự án và [incident index](../lessons/README.md) lưu bằng chứng thực tế, không tự tạo quyền/điều khoản mới. [Source map](quantizemath-source-map.md) là provenance lịch sử.
 
+**Lọc ngữ cảnh trước khi đọc:** dùng index và diff, chỉ mở phần cần cho công việc hiện tại; không thu thập quy định chung của nền tảng, không đọc lại tài liệu đã xác minh không đổi. Kiểm tối thiểu các ràng buộc thực sự ảnh hưởng tác vụ. Xem quy tắc #63.
+
 ## 2. Luồng thực thi và đầu ra
 | Bước | Đọc / làm | Đầu ra bắt buộc trước bước phụ thuộc |
 |---|---|---|

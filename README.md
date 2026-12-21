@@ -4,8 +4,10 @@ Kho kinh nghiệm và chỉ thị nghiên cứu dùng chung cho Quantization / E
 
 **Mục tiêu:** viết ra ít nhất 20 bài báo A* độc lập và hướng tới khả năng accept NeurIPS 70–90% khi có căn cứ. Phát triển chuyên sâu 2–3 hướng đồng thời (tối đa 3), lưu mọi hướng tiềm năng còn lại. Không bảo đảm accept hoặc đánh đổi chất lượng để đạt số lượng.
 
+**Tối giản ngữ cảnh:** chỉ đọc, tìm kiếm và ghi lại thông tin có tác động trực tiếp đến quyết định, tính đúng đắn, tốc độ hoặc giá trị khoa học của công việc hiện tại. Không chủ động tìm, đọc, sao chép hay tóm tắt quy định chung của Kaggle hoặc nền tảng khác khi không liên quan; không biến repo thành kho policy. Chỉ tra cứu điểm tối thiểu khi một yêu cầu cụ thể về quyền, giới hạn thực tế, bảo mật, an toàn hoặc xuất bản ảnh hưởng trực tiếp đến tác vụ; vẫn tuân thủ các ràng buộc áp dụng. Giữ kinh nghiệm kỹ thuật thực nghiệm, giới hạn lập lịch nội bộ, lỗi và cách sửa có thể tái sử dụng. Đọc index, diff và phần liên quan trước; không đọc lại tài liệu không đổi, không lưu trùng, không ghi log thừa.
+
 ## Bắt đầu
-Đọc [AGENTS.md](AGENTS.md) hoặc [CLAUDE.md](CLAUDE.md), rồi [Master prompt](docs/autonomous-research-agent.md), [bản đồ thực thi](docs/execution-map.md), [62 quy tắc](docs/working-rules.md) và [sổ lỗi](lessons/README.md). Khi dựng hoặc tiếp quản một repo nghiên cứu, theo [bootstrap](docs/new-project-bootstrap.md).
+Đọc [AGENTS.md](AGENTS.md) hoặc [CLAUDE.md](CLAUDE.md), rồi [Master prompt](docs/autonomous-research-agent.md), [bản đồ thực thi](docs/execution-map.md), [63 quy tắc](docs/working-rules.md) và [sổ lỗi](lessons/README.md). Khi dựng hoặc tiếp quản một repo nghiên cứu, theo [bootstrap](docs/new-project-bootstrap.md).
 
 ## Bản đồ tài liệu theo chức năng
 | Lớp | Nội dung | Tài liệu chuẩn |

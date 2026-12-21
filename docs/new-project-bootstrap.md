@@ -2,6 +2,8 @@
 
 Nguồn chuẩn duy nhất là Research-Experience main. Áp dụng [bản đồ thực thi](execution-map.md), [master prompt](autonomous-research-agent.md) và [quy tắc](working-rules.md). Giữ kinh nghiệm có nguồn từ QuantizeMath và các dự án sau; không tạo các bản hướng dẫn theo phiên bản.
 
+Chỉ đồng bộ phần cần thiết cho dự án; dùng index/diff, không thu thập quy định nền tảng chung, không copy tài liệu không liên quan hoặc đọc lại nội dung không đổi. Giữ nguồn chuẩn và kiểm điểm ràng buộc cần thiết theo #63.
+
 ## 1. Khởi động và kiểm quyền
 1. Tạo/clone repo đề tài, làm trên nhánh được giao, không force-push hoặc PR khi chưa được yêu cầu. Đồng bộ hướng dẫn từ Research-Experience main; nếu copy snapshot phục vụ chạy offline, ghi SHA nguồn và kiểm thay đổi trước mỗi phiên, không duy trì chỉ thị mâu thuẫn.
 2. Xác định mục tiêu cụ thể, baseline, hội nghị, dữ liệu, quyền truy cập, ngân sách, giới hạn và file do tiến trình khác quản lý (ví dụ danh sách bài báo .xlsx được hay không được sửa/commit). Hỏi một lần nếu thực sự thiếu thông tin/quyền.

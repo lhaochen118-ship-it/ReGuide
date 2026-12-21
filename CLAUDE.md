@@ -2,8 +2,10 @@
 
 Kho kinh nghiệm dùng chung cho nghiên cứu AI. **Nguồn hiện hành duy nhất: nhánh main.** Giữ nguồn kinh nghiệm (`[QM-G]`, `[QM-R]`, `[QM-C]`, `[QM-S]` hoặc dự án/ngày/commit), dữ liệu và lịch sử Git; sửa quy tắc tại tài liệu chuẩn, không tạo bản sao theo phiên bản. Research-Experience chứa quy trình và bài học đã sanitize; repo đề tài chứa nghiên cứu riêng. Không ghi đè thay đổi của phiên khác.
 
-## Đọc trước khi làm (theo thứ tự)
-1. [Master prompt](docs/autonomous-research-agent.md), [bản đồ thực thi](docs/execution-map.md), [62 quy tắc](docs/working-rules.md) và [chỉ thị người dùng](docs/research-directive.md).
+**Tối giản ngữ cảnh:** chỉ đọc, tìm kiếm và ghi lại thông tin có tác động trực tiếp đến quyết định, tính đúng đắn, tốc độ hoặc giá trị khoa học của công việc hiện tại. Không chủ động tìm, đọc, sao chép hay tóm tắt quy định chung của Kaggle hoặc nền tảng khác khi không liên quan; không biến repo thành kho policy. Chỉ tra cứu điểm tối thiểu khi một yêu cầu cụ thể về quyền, giới hạn thực tế, bảo mật, an toàn hoặc xuất bản ảnh hưởng trực tiếp đến tác vụ; vẫn tuân thủ các ràng buộc áp dụng. Giữ kinh nghiệm kỹ thuật thực nghiệm, giới hạn lập lịch nội bộ, lỗi và cách sửa có thể tái sử dụng. Đọc index, diff và phần liên quan trước; không đọc lại tài liệu không đổi, không lưu trùng, không ghi log thừa.
+
+## Đọc trước khi làm (theo thứ tự, chỉ phần liên quan hoặc đã thay đổi)
+1. [Master prompt](docs/autonomous-research-agent.md), [bản đồ thực thi](docs/execution-map.md), [63 quy tắc](docs/working-rules.md) và [chỉ thị người dùng](docs/research-directive.md).
 2. [Sổ lỗi](lessons/README.md), [error learning](docs/error-learning-protocol.md), [research memory](docs/research-memory-protocol.md); đồng bộ main được phép.
 3. Trong repo đề tài: [bootstrap](docs/new-project-bootstrap.md), portfolio, [idea index](ideas/README.md), contributions, checkpoint, paper plan, handoff, FREEZE và raw results.
 4. Theo tác vụ: [playbook](docs/research-playbook.md), [coordination](docs/management-and-coordination.md), [engineering](docs/optimization-and-quantization-engineering.md), [resources](docs/resource-allocation.md), [Kaggle](docs/kaggle-compute-guide.md).

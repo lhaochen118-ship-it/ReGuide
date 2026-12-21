@@ -1,6 +1,6 @@
 # Chỉ thị nghiên cứu chung của người dùng
 
-Đây là bộ chỉ thị hiện hành duy nhất, áp dụng cho mọi repo nghiên cứu sử dụng Research-Experience. Đọc cùng [master prompt](autonomous-research-agent.md), [62 quy tắc](working-rules.md) và [bản đồ thực thi](execution-map.md). Các mã D1–D31 được giữ nguyên để tra cứu; nội dung đã thống nhất theo toàn bộ yêu cầu của người dùng ngày 21/12/2026. Lịch sử nguyên văn và các lần bổ sung được giữ trong [Git tại commit nguồn](https://github.com/lhaochen118-ship-it/Research-Experience/blob/de382e939510ee75ac827a2405f13e95d70d420a/docs/research-directive.md), không phải chỉ thị song song.
+Đây là bộ chỉ thị hiện hành duy nhất, áp dụng cho mọi repo nghiên cứu sử dụng Research-Experience. Đọc cùng [master prompt](autonomous-research-agent.md), [63 quy tắc](working-rules.md) và [bản đồ thực thi](execution-map.md). Các mã D1–D31 được giữ nguyên để tra cứu; nội dung đã thống nhất theo toàn bộ yêu cầu của người dùng ngày 21/12/2026. Lịch sử nguyên văn và các lần bổ sung được giữ trong [Git tại commit nguồn](https://github.com/lhaochen118-ship-it/Research-Experience/blob/de382e939510ee75ac827a2405f13e95d70d420a/docs/research-directive.md), không phải chỉ thị song song.
 
 ## A. Chỉ thị hiện hành
 
@@ -78,6 +78,11 @@
 |---|---|
 | D37 | Đối chiếu proposed method với closest work, NeurIPS/A* tiêu biểu, rank A/B, Q1 liên quan và public reject/borderline nếu có; xác minh nguồn/rank/track/year, đọc bằng chứng, so đóng góp thực chất theo [chuẩn NeurIPS](neurips-readiness-assessment.md). |
 | D38 | Mục tiêu xứng đáng 70% accept: dùng cổng chất lượng T70 riêng với dự báo P(accept); đánh giá công tâm theo rubric, phản biện và so paper thật; chỉ báo khoảng xác suất có căn cứ, không tự cấp 70%. |
+
+### A10. Tối giản ngữ cảnh
+| # | Quy định |
+|---|---|
+| D39 | Chỉ đọc/tìm/lưu thông tin cần cho quyết định nghiên cứu; không thu thập hay lưu quy định chung của Kaggle/nền tảng không liên quan. Chỉ kiểm điểm ràng buộc thiết yếu khi trực tiếp ảnh hưởng tác vụ; giữ kinh nghiệm kỹ thuật, bằng chứng, lỗi và cách sửa. Dùng index/diff, tránh đọc lại và ghi trùng (#63). |
 
 ## C. Cách áp dụng
 ### C.1 Tài nguyên và thực thi
