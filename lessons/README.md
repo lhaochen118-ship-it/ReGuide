@@ -6,3 +6,9 @@ Nguồn chuẩn: Research-Experience main. Đọc đầu mỗi phiên và trư�
 | [RE-20261221-001](RE-20261221-001-kaggle-ledger.md) | Kaggle ledger / queue admission | OPEN — phát hiện qua rà code | Kiểm provider + slot trước push; không coi ledger cũ là khóa nguyên tử |
 | [RE-20261221-PS01](RE-20261221-PS01.md) | Timeout/EOF tải checkpoint lớn | Theo hồ sơ nguồn: đã xác minh SHA sau phục hồi, EOF tại nguồn chưa rõ nguyên nhân | Range có hỗ trợ, kiểm hash/length, khóa revision, atomic publish |
 | [RE-20261221-PS02](RE-20261221-PS02.md) | Consumer đọc kết quả trước producer hoàn tất | Theo hồ sơ nguồn: đã khôi phục, kiểm manifest | Exit code producer, manifest ghi cuối, kiểm hash/cardinality trước consumer |
+| [RE-20261221-FS01](RE-20261221-FS01.md) | SDP trên mặt suy biến | VERIFIED | Luôn kiểm status, nghiệm chéo và hạng. Không đặt lại tolerance sau khi thấy lỗi. Không giảm mặt bằng điều kiện gần 0 tùy ý. |
+| [RE-20261221-FS02](RE-20261221-FS02.md) | Giá trị mặc định trong cascade | VERIFIED | Kiểm cả bộ sinh dữ liệu trước solver và trường hợp không tầng nào dừng sớm. |
+| [RE-20261221-FS03](RE-20261221-FS03.md) | Hai lược đồ provenance | VERIFIED | Ghi schema version và kiểm cả resume lẫn chạy mới trước khi bàn giao. |
+| [RE-20261221-FS04](RE-20261221-FS04.md) | Cấu hình SDK trong môi trường có proxy | VERIFIED | Kiểm import, kế thừa CA của runtime, không tắt xác minh TLS. Không log thông tin xác thực. |
+| [RE-20261221-FS05](RE-20261221-FS05.md) | Trạng thái phiên API không đọc được | OPEN | Khi kiểm tra quota, giữ chỗ đến khi có trạng thái kết thúc xác nhận. Kiểm tra metadata và server lại trước khi mở phiên mới. |
+| [RE-20261221-FS06](RE-20261221-FS06.md) | Tải tệp lớn vượt hạn tổng | OPEN | Phân biệt timeout toàn yêu cầu và timeout khi không nhận dữ liệu. Giới hạn retry và không tiêu thụ bản tải dở. |
