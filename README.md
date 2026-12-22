@@ -44,7 +44,7 @@ Sau tối đa 3 bước nghiên cứu có ý nghĩa hoặc ranh giới an toàn 
 | Phản biện | [REVIEW](templates/REVIEW_TEMPLATE.md) · [NEURIPS_ASSESSMENT](templates/NEURIPS_ASSESSMENT_TEMPLATE.md) |
 
 - `tools/kaggle/`: sinh kernel, thăm dò môi trường, ledger, queue guard, watch, wait, progress. Xem [Kaggle guide](docs/kaggle-compute-guide.md) và [resource allocation](docs/resource-allocation.md).
-- `tools/audit/`: secret scan, kiểm claim từ dữ liệu thô; `tools/ideas_check.py`: kiểm cấu trúc idea và link nội bộ.
+- `tools/audit/`: secret scan, kiểm claim từ dữ liệu thô; `tools/ideas_check.py`: kiểm cấu trúc idea và link nội bộ. Khi sửa `tools/`: `python -m unittest discover -s tests` (offline).
 - `ideas/` là mẫu chỉ mục; findings riêng và raw results nằm tại repo đề tài, không công khai về kho kinh nghiệm.
 
 Nguồn kinh nghiệm: QuantizeMath (GPTQ calibration, minimax rotation, CASS-Q, giới hạn phép quay), Qualcomm-Quantization và các bài học từ các phiên nghiên cứu. Giữ nguồn, kết quả âm và hồ sơ lỗi. Chỉ cập nhật hướng dẫn chuẩn, không tạo bản sao mâu thuẫn.

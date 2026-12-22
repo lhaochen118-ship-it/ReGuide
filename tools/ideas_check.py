@@ -9,6 +9,7 @@ Top-level folders must be named NN-name (two digits). Every relative link in *.m
 """
 import re
 from pathlib import Path
+from urllib.parse import unquote
 
 ROOT = Path(__file__).resolve().parents[1]
 IDEAS = ROOT / "ideas"
@@ -17,7 +18,7 @@ HEADINGS = ("Trực giác", "Công thức", "Bằng chứng", "Thực thi", "Đi
 
 def check():
     errors = []
-    index = (IDEAS / "README.md").read_text() if (IDEAS / "README.md").is_file() else ""
+    index = (IDEAS / "README.md").read_text(encoding="utf-8") if (IDEAS / "README.md").is_file() else ""
     if not index:
         errors.append("Missing ideas/README.md")
     folders = sorted(p for p in IDEAS.rglob("*") if p.is_dir()
@@ -32,23 +33,24 @@ def check():
         if not p.is_file() or f"]({rel.as_posix()})" not in index:
             errors.append(f"Missing or not indexed: {rel}")
             continue
-        data = p.read_text()
+        data = p.read_text(encoding="utf-8")
         last = -1
         for title in HEADINGS:
             pos = data.find(f"\n## {title}\n")
             if pos <= last:
                 errors.append(f"Missing or out-of-order heading {title} in {rel}")
-            last = pos
+            last = max(last, pos)   # a missing heading must not reset the order check
         if not re.search(r"^(?:> |```text\n)\S", data[last:], re.M):
             errors.append(f"No transfer prompt in {rel}")
     links = 0
     for p in ROOT.rglob("*.md"):
-        if ".git" in p.parts:
+        if {".git", "node_modules", ".venv", "venv"} & set(p.relative_to(ROOT).parts):
             continue
-        for href in re.findall(r"\[[^\]\n]+\]\(([^)\n]+)\)", p.read_text()):
+        for href in re.findall(r"\[[^\]\n]+\]\(([^)\n]+)\)", p.read_text(encoding="utf-8")):
+            href = re.sub(r"\s+[\"'].*$", "", href.strip()).strip("<>")   # [text](<path> "title")
             if href.startswith(("http://", "https://", "#", "mailto:")):
                 continue
-            target = (p.parent / href.split("#")[0]).resolve()
+            target = (p.parent / unquote(href.split("#")[0])).resolve()
             if not target.is_relative_to(ROOT) or not target.exists():
                 errors.append(f"{p.relative_to(ROOT)} -> {href}")
             links += 1

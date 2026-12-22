@@ -32,7 +32,7 @@ Nguồn chính của file này: `[QM-R] docs/RULES.md` (bản 18/12/2026, quy t�
 ## C. Kỹ thuật và bảo mật
 
 9. **Ngưỡng QUEUED:** CPU >10 phút, T4 ×2 >15 phút, RTX PRO 6000 >30 phút; xác minh chưa chạy/chưa có output rồi hủy và retry tối đa 3 lần mỗi tài khoản. Chuyển tài khoản được phép khi hợp lệ; không lách quota. Dùng `tools/kaggle/queue_guard.sh` và kiểm server/ledger trước push (#40, #53). Không xóa job đã chạy hoặc đã có output.
-10. **Trước mỗi commit: quét token và tên tài khoản.** `bash tools/audit/secret_scan.sh` (grep `KGAT_|hf_[A-Za-z0-9]{20,}`; chỉ được khớp các file chứa chính mẫu grep). Tên tài khoản Kaggle không bao giờ ghi vào repo; quét bằng danh sách tên chỉ có trong chat, kết quả phải rỗng. (#10)
+10. **Trước mỗi commit: quét token và tên tài khoản.** `bash tools/audit/secret_scan.sh` (Kaggle, HF, GitHub, `sk-`; quét cả file chưa add và nội dung đã stage; mã thoát 2 nghĩa là chưa quét được, không phải sạch). Tên tài khoản Kaggle không bao giờ ghi vào repo; quét bằng danh sách tên chỉ có trong chat, kết quả phải rỗng. (#10)
 11. **Mọi kết quả, kể cả âm, đưa lên repo kèm dữ liệu gốc. Dự đoán viết TRƯỚC khi có kết quả. Số trong tài liệu đối chiếu tự động với file kết quả.** (#11)
 12. Research-Experience dùng nhánh `main` làm nguồn hiện hành duy nhất; repo đề tài làm trên nhánh được giao. Không tạo PR khi chưa được yêu cầu, không force-push; giữ lịch sử và không ghi đè thay đổi của phiên khác.
 

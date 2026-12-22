@@ -20,3 +20,4 @@ Nguồn chuẩn: Research-Experience main. Đọc đầu mỗi phiên và trư�
 
 | [RE-20261222-001](RE-20261222-001-kaggle-cli-dependency.md) | Kaggle CLI import failure after successful pip install | VERIFIED — dependency fix and CLI help regression | Pin missing dependency and isolated Python; test actual CLI imports/options before live use |
 | [RE-20261222-002](RE-20261222-002-coordinator-recovery.md) | Coordinator success vs external execution; ambiguous state writes and independent planning | VERIFIED guard/recovery; hardware not inferred | Independent stages, exact read-back, reason codes, immutable receipts; no blind retry |
+| [RE-20261222-003](RE-20261222-003-fail-open-checks.md) | Check, scan, or wrapper reports success when it did not run or could not tell | VERIFIED by offline regression; live provider behaviour not inferred | Three outcomes (yes / no / unknown); test the check itself with input it must reject |

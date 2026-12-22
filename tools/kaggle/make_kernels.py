@@ -1,7 +1,7 @@
 """Build Kaggle kernel folders (script + kernel-metadata.json) from a job table. No credentials are stored anywhere.
 
     python tools/kaggle/make_kernels.py --jobs experiments/jobs.py OUTDIR KAGGLE_USER JOB [JOB ...]
-    tools/kaggle/queue_guard.sh <cpu|t4|rtx> OUTDIR/<job> ACC1 ACC2 ...   (push + queue rule: RTX 30 / T4 15 / CPU 10 min, 3 tries per account)
+    Pool accounts: submit through the ReImple coordinator, never push these folders directly (queue_guard.sh is disabled).
     job keys: accelerator=cpu|t4|rtx, machine_shape (rtx), competition_sources, kernel_sources, internet
 
 Merged from two generators that ran ~30 kernels in QuantizeMath:
@@ -43,12 +43,13 @@ LOG = open("/kaggle/working/progress.log", "a")
 def log(m):
     LOG.write(time.strftime("%H:%M:%S ") + m + "\n"); LOG.flush(); print(m, flush=True)
 if PIP:
-    subprocess.run([sys.executable, "-m", "pip", "install", "-q", *PIP], check=False)
+    rc = subprocess.run([sys.executable, "-m", "pip", "install", "-q", *PIP], check=False).returncode
+    if rc: log(f"PIP INSTALL FAILED with exit {rc}: commands run with the image's packages")
 W = "/kaggle/working/code"; os.makedirs(W, exist_ok=True)
 tarfile.open(fileobj=io.BytesIO(base64.b64decode(TAR))).extractall(W)
 env = dict(os.environ, QQ_DATA=W + "/data", OUT=OUT, PYTHONUNBUFFERED="1",
            QQ_THREADS=str(max(1, (os.cpu_count() or 4) // PAR)), **ENV)
-running, todo = {}, list(enumerate(CMDS))
+running, todo, failed = {}, list(enumerate(CMDS)), 0
 while todo or running:
     while todo and len(running) < PAR:
         i, c = todo.pop(0)
@@ -59,10 +60,11 @@ while todo or running:
     for i in list(running):
         pr, fo, t0 = running[i]
         if pr.poll() is not None:
-            fo.close(); del running[i]
+            fo.close(); del running[i]; failed += pr.returncode != 0
             log(f"[{i+1}/{len(CMDS)}] exit {pr.returncode} after {time.time()-t0:.0f}s")
 import shutil; shutil.rmtree(W, ignore_errors=True)   # keep only out/ + progress.log in the kernel output
-log("ALL DONE")
+# The kernel still exits 0 so that Kaggle keeps the outputs; read this line, not only the kernel status.
+log(f"ALL DONE: {failed} of {len(CMDS)} commands failed" if failed else "ALL DONE")
 '''
 
 
@@ -85,17 +87,20 @@ def build(name, job, user):
     mode = job.get("mode", "cmds")
     fn = name.replace("-", "_") + ".py"
     if mode == "script":
-        src = open(os.path.join(ROOT, job["script"])).read()
-        code = src.replace(PLACEHOLDER, "JOB = json.loads(" + repr(json.dumps(job["job"])) + ")")
+        src = open(os.path.join(ROOT, job["script"]), encoding="utf-8").read()
+        # __import__ needs no "import json" line, which could not be inserted before a __future__ import.
+        code = src.replace(PLACEHOLDER, "JOB = __import__('json').loads(" + repr(json.dumps(job["job"])) + ")")
         if code == src:
             raise SystemExit(f"{job['script']} lacks the line: {PLACEHOLDER}")
-        if "import json" not in code:
-            code = "import json\n" + code
         n = len(job["job"].get("runs", [])) or 1
     elif mode == "cmds":
         tar = tarball(job.get("include", []), job.get("data", []))
-        code = (f"TAR = {tar!r}\nCMDS = {json.dumps(job['cmds'])}\nPAR = {int(job.get('par', 1))}\n"
-                f"PIP = {json.dumps(job.get('pip', []))}\nENV = {json.dumps(job.get('env', {}))}\n" + RUNNER)
+        par = int(job.get("par", 1))
+        if par < 1:
+            raise SystemExit("par must be at least 1")
+        env = {k: str(v) for k, v in job.get("env", {}).items()}
+        # Python literals, not JSON: JSON writes true/null and splits characters outside the BMP.
+        code = f"TAR = {tar!r}\nCMDS = {list(job['cmds'])!r}\nPAR = {par}\nPIP = {list(job.get('pip', []))!r}\nENV = {env!r}\n" + RUNNER
         n = len(job["cmds"])
     else:
         raise SystemExit(f"unknown mode {mode}")
@@ -115,10 +120,11 @@ def main():
         fn, code, n = build(name, job, a.user)
         d = os.path.join(a.outdir, name)
         os.makedirs(d, exist_ok=True)
-        open(os.path.join(d, fn), "w").write(code)
+        with open(os.path.join(d, fn), "w", encoding="utf-8") as f:
+            f.write(code)
         acc = job.get("accelerator", "t4" if job.get("gpu") else "cpu")  # cpu | t4 (T4 x2) | rtx (RTX PRO 6000)
         assert acc in ("cpu", "t4", "rtx"), acc
-        shape = {"cpu": "", "t4": "NvidiaTeslaT4"}.get(acc) or job.get("machine_shape") or os.environ.get("RTX_MACHINE_SHAPE", "")
+        shape = {"cpu": "", "t4": "NvidiaTeslaT4", "rtx": job.get("machine_shape") or os.environ.get("RTX_MACHINE_SHAPE", "")}[acc]
         if acc == "rtx" and not shape:
             sys.exit(f"{name}: rtx needs machine_shape (job key or RTX_MACHINE_SHAPE); read it once with "
                      "'kaggle kernels pull <kernel-that-ran-on-RTX> -m' (docs/resource-allocation.md §4)")
@@ -132,9 +138,9 @@ def main():
                     competition_sources=job.get("competition_sources", []), model_sources=job.get("model_sources", []))
         if shape:
             meta["machine_shape"] = shape
-        json.dump(meta, open(os.path.join(d, "kernel-metadata.json"), "w"), indent=1)
-        print(f"{d}: {n} {'runs' if job.get('mode') == 'script' else 'commands'} [{acc}]"
-              f" -> tools/kaggle/queue_guard.sh {acc} {d} ACC1 ACC2 ...")
+        with open(os.path.join(d, "kernel-metadata.json"), "w") as f:
+            json.dump(meta, f, indent=1)
+        print(f"{d}: {n} {'runs' if job.get('mode') == 'script' else 'commands'} [{acc}]")
 
 
 if __name__ == "__main__":

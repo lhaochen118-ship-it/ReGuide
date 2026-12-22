@@ -6,4 +6,5 @@
 - Nguyên nhân: admission và accounting tách rời, không giữ slot trước push, không đối chiếu trạng thái server; file cục bộ không phải ledger chung giữa container.
 - Khắc phục tức thời: coordinator duy nhất/ledger chia sẻ, kiểm tất cả commit không terminal, giữ slot trước push, không chạy nếu không xác minh được. Chỉ giải phóng khi terminal xác nhận. Quy định tại [resource allocation](../docs/resource-allocation.md) và [master prompt](../docs/autonomous-research-agent.md).
 - Tổng quát hóa: mọi quota scheduler phải kiểm và giữ chỗ atomically trước hành động; không suy trạng thái remote từ một file stale; failure/timeout không chứng minh job chưa chạy. Áp dụng cho API jobs, GPU, distributed workers.
+- Cập nhật 22/12/2026: `ledger.py add` giữ chỗ trước push, có khóa file và kiểm giới hạn (test 8 tiến trình tranh 3 slot trong `tests/test_tools.py`). Vẫn OPEN phần đối chiếu server và nhiều container; pool dùng ReImple.
 - Kiểm chứng cần làm: mock 4 CPU / 2 GPU, hai process tranh slot, queued/unknown, push failure, terminal release, retry; kiểm provider khi được phép. Chưa có thử nghiệm Kaggle thật trong nhiệm vụ này.

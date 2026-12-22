@@ -81,9 +81,9 @@ Nguồn: `[QM-G] docs/HANDOFF.md` §12 (quan sát kernel của một dự án kh
 ## 5. Sổ theo dõi tài khoản và kernel
 
 - Sổ đặt **ngoài repo**: `/root/.kaggle_ledger.tsv`, chmod 600, có tên tài khoản. Công cụ: `tools/kaggle/ledger.py`.
-  - `ledger.py add <acc> <kernel> <cpu|t4|rtx> <est_h>` khi push.
-  - `ledger.py done <kernel> <giờ_thật>` khi kernel dừng.
-  - `ledger.py status` in giờ GPU đã dùng trong tuần (tính từ thứ Hai, UTC) và số phiên đang chạy của từng tài khoản.
+  - `ledger.py add <acc> <kernel> <cpu|t4|rtx> <est_h>` **trước** khi push: giữ chỗ có khóa file, trả mã 2 nếu tài khoản đã đủ phiên.
+  - `ledger.py done [<acc>/]<kernel> <giờ_thật>` khi kernel dừng; cần `<acc>/` nếu nhiều tài khoản có cùng tên kernel.
+  - `ledger.py status` in giờ GPU đã dùng trong tuần (tính từ **thứ Bảy 00:00 UTC**, theo `refreshAt` mà `kaggle quota` trả về ngày 22/12/2026) và số phiên đang chạy của từng tài khoản.
   - `ledger.py pick <cpu|t4|rtx> <est_h>` chọn tài khoản còn chỗ (≤ 3 CPU, ≤ 1 GPU đang chạy) và còn nhiều giờ GPU nhất (hạn mức T4 ~30 giờ/tuần/tài khoản).
 - Trong repo chỉ ghi **tên kernel**, loại máy và kết quả (HANDOFF / NEXT_RUNS), không ghi tên tài khoản. Phiên sau cần tải output thì xin người dùng token của đúng tài khoản. Người dùng biết tài khoản nào chạy kernel nào.
 - Đầu mỗi lượt chạy `ledger.py status`. Một tài khoản đã dùng ≥ 27 giờ GPU trong tuần thì không đẩy kernel GPU dài vào đó nữa.

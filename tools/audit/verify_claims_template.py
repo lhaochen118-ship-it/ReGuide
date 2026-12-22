@@ -13,14 +13,18 @@ import json
 import os
 import statistics as st
 import sys
+from pathlib import Path
 
-ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+# The repository root, wherever this file was copied to (tools/audit/ here, experiments/ in a project repo).
+ROOT = next((str(d) for d in Path(__file__).resolve().parents if (d / ".git").exists()), None)
+if ROOT is None:
+    raise SystemExit("verify_claims: run this inside a git repository")
 RES = os.path.join(ROOT, "results")          # raw *.jsonl files live here (recursive)
 
 
 def rows(rel):
     p = os.path.join(RES, rel)
-    return [json.loads(l) for l in open(p) if l.strip()] if os.path.exists(p) else None
+    return [json.loads(l) for l in open(p, encoding="utf-8") if l.strip()] if os.path.exists(p) else None
 
 
 def pick(rel, key, **match):
@@ -33,11 +37,18 @@ def pick(rel, key, **match):
 
 
 def count_wins(rel, key, new, base, lower_is_better=True, by=("model", "bits", "group", "ncal", "seed")):
-    """'x/y' paired wins of method `new` over `base` (strict inequality; ties are not wins)."""
-    rs = rows(rel) or []
+    """'x/y' paired wins of method `new` over `base` (strict inequality; ties are not wins).
+
+    Two rows with the same `by` fields and method but different values are an error: `by` misses a field, or a rerun
+    was appended. Keeping either one silently would change x/y."""
+    rs = rows(rel)
+    if rs is None:
+        return None
     idx = {}
     for r in rs:
-        idx.setdefault(tuple(r.get(k) for k in by), {})[r.get("method")] = r.get(key)
+        d, m = idx.setdefault(tuple(r.get(k) for k in by), {}), r.get("method")
+        if m in (new, base) and d.setdefault(m, r.get(key)) != r.get(key):
+            raise ValueError(f"conflicting rows for {m} {dict(zip(by, (r.get(k) for k in by)))}")
     pairs = [(d[new], d[base]) for d in idx.values() if d.get(new) is not None and d.get(base) is not None]
     wins = sum((a < b) if lower_is_better else (a > b) for a, b in pairs)
     return f"{wins}/{len(pairs)}"
@@ -57,8 +68,13 @@ CLAIMS = [
 def main():
     bad = 0
     for where, desc, quoted, rtol, fn in CLAIMS:
-        got = fn()
-        if got is None:
+        try:
+            got, error = fn(), None
+        except Exception as e:   # one broken claim must not hide the others
+            got, error = f"{type(e).__name__}: {e}", True
+        if error:
+            status, bad = "ERROR", bad + 1
+        elif got is None:
             status, bad = "MISSING", bad + 1
         elif isinstance(quoted, str):
             status = "OK" if str(got) == quoted else "MISMATCH"
