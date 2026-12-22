@@ -19,3 +19,4 @@ Nguồn chuẩn: Research-Experience main. Đọc đầu mỗi phiên và trư�
 | [RE-20261221-FS09](RE-20261221-FS09.md) | Thư mục đóng gói bị giữ từ job trước | VERIFIED | Dùng một biến thư mục cho cả sinh và gửi. Đối chiếu slug, phiên bản và hash mã khi thu output. |
 
 | [RE-20261222-001](RE-20261222-001-kaggle-cli-dependency.md) | Kaggle CLI import failure after successful pip install | VERIFIED — dependency fix and CLI help regression | Pin missing dependency and isolated Python; test actual CLI imports/options before live use |
+| [RE-20261222-002](RE-20261222-002-coordinator-recovery.md) | Coordinator success vs external execution; ambiguous state writes and independent planning | VERIFIED guard/recovery; hardware not inferred | Independent stages, exact read-back, reason codes, immutable receipts; no blind retry |
