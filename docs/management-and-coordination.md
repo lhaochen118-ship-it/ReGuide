@@ -4,6 +4,11 @@ Cách tổ chức công việc đã được người dùng kiểm nghiệm tron
 
 ---
 
+**Chế độ điều phối tập trung ReImple (áp dụng cho mọi tài khoản trong pool):** [ReImple](https://github.com/lhaochen118-ship-it/ReImple) là đường duy nhất cấp lease/submit/poll/collect; [ReImple-Lab](https://github.com/lhaochen118-ship-it/ReImple-Lab) lưu kết quả theo branch TOPIC / folder DIRECTION / runs/PROCESS_ID. Đọc [hướng dẫn worker](https://github.com/lhaochen118-ship-it/ReImple/blob/main/docs/WORKERS.md) và [resource model](https://github.com/lhaochen118-ship-it/ReImple/blob/main/docs/RESOURCE_MODEL.md). Không xin/đọc token pool trong Agent, không tự push Kaggle, không dùng ledger/queue_guard cục bộ để cấp slot hoặc đổi tài khoản. Khi hệ thống chưa nghiệm thu, làm offline/local và lưu job chờ; không bypass. Mọi hướng dẫn push trực tiếp trong tài liệu cũ chỉ là kinh nghiệm lịch sử hoặc áp dụng cho môi trường cô lập ngoài pool, có quyền riêng và được xác nhận không tranh chấp.
+
+## 0. Điều phối nhiều Claude Web/CLI
+Mỗi phiên có process_id bền vững. Đăng ký topic/direction, dùng lease do coordinator cấp, lưu kết quả tại folder riêng của process. Một topic là một branch, một direction là một folder; nếu hai process cùng hướng, không ghi đè đường dẫn của nhau. Đọc receipt/status thay vì tự chỉnh resource state. Chỉ coordinator giữ Kaggle Secret và launch job. Khi phiên khôi phục, giữ process_id, đối chiếu checkpoint, job ID, lease rồi tiếp tục. Không hứa tự kích hoạt lại chat nếu runtime không hỗ trợ. Quy tắc WIP tối đa 3 hướng không đổi, không giới hạn số Agent hỗ trợ các hướng đó.
+
 ## 1. Nguyên tắc nền
 
 - **Repo là bộ nhớ duy nhất giữa các phiên.** Container là tạm thời: token, cache mô hình, scratchpad đều mất. Mọi thứ cần cho phiên sau (giả thuyết, suy luận, kết quả âm, lỗi, hàng đợi) phải nằm trên GitHub, không nén ZIP (`[QM-R] docs/RULES.md` #26).

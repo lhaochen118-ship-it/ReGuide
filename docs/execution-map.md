@@ -1,6 +1,8 @@
 # Bản đồ thực thi Research-Experience
 Nguồn: yêu cầu sắp xếp lại quy trình ngày 21/12/2026. Đây là bản đồ điều hướng của bộ chỉ thị hiện hành trên main, không phải một bộ quy tắc song song.
 
+**Chế độ điều phối tập trung ReImple (áp dụng cho mọi tài khoản trong pool):** [ReImple](https://github.com/lhaochen118-ship-it/ReImple) là đường duy nhất cấp lease/submit/poll/collect; [ReImple-Lab](https://github.com/lhaochen118-ship-it/ReImple-Lab) lưu kết quả theo branch TOPIC / folder DIRECTION / runs/PROCESS_ID. Đọc [hướng dẫn worker](https://github.com/lhaochen118-ship-it/ReImple/blob/main/docs/WORKERS.md) và [resource model](https://github.com/lhaochen118-ship-it/ReImple/blob/main/docs/RESOURCE_MODEL.md). Không xin/đọc token pool trong Agent, không tự push Kaggle, không dùng ledger/queue_guard cục bộ để cấp slot hoặc đổi tài khoản. Khi hệ thống chưa nghiệm thu, làm offline/local và lưu job chờ; không bypass. Mọi hướng dẫn push trực tiếp trong tài liệu cũ chỉ là kinh nghiệm lịch sử hoặc áp dụng cho môi trường cô lập ngoài pool, có quyền riêng và được xác nhận không tranh chấp.
+
 ## 1. Thứ bậc và chủ sở hữu nội dung
 1. Chỉ thị mới nhất của người dùng và ràng buộc dự án, trong giới hạn khoa học trung thực, bảo mật, quyền và điều khoản.
 2. [Master prompt](autonomous-research-agent.md): nguồn chuẩn chiến lược nghiên cứu, WIP 2–3, mục tiêu ít nhất 20 bài báo A* và hướng tới khả năng accept NeurIPS 70–90% (khát vọng, không bảo đảm).

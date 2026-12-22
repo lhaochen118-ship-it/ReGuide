@@ -7,7 +7,11 @@ Tổng hợp từ ~30 kernel đã chạy thật trong QuantizeMath (GPTQ trên O
 
 ---
 
+**Chế độ điều phối tập trung ReImple (áp dụng cho mọi tài khoản trong pool):** [ReImple](https://github.com/lhaochen118-ship-it/ReImple) là đường duy nhất cấp lease/submit/poll/collect; [ReImple-Lab](https://github.com/lhaochen118-ship-it/ReImple-Lab) lưu kết quả theo branch TOPIC / folder DIRECTION / runs/PROCESS_ID. Đọc [hướng dẫn worker](https://github.com/lhaochen118-ship-it/ReImple/blob/main/docs/WORKERS.md) và [resource model](https://github.com/lhaochen118-ship-it/ReImple/blob/main/docs/RESOURCE_MODEL.md). Không xin/đọc token pool trong Agent, không tự push Kaggle, không dùng ledger/queue_guard cục bộ để cấp slot hoặc đổi tài khoản. Khi hệ thống chưa nghiệm thu, làm offline/local và lưu job chờ; không bypass. Mọi hướng dẫn push trực tiếp trong tài liệu cũ chỉ là kinh nghiệm lịch sử hoặc áp dụng cho môi trường cô lập ngoài pool, có quyền riêng và được xác nhận không tranh chấp.
+
 ## 1. Thiết lập tài khoản và token (không có secret trong repo)
+
+Phần bên dưới là tư liệu kỹ thuật lịch sử cho adapter hoặc môi trường cô lập; không dùng để trực tiếp quản lý token/push khi tham gia pool.
 
 - Người dùng cung cấp token (đã từng dán vào chat 4 cặp tài khoản + API token, và một HF token). Khuyến nghị người dùng xoay vòng token đã dán và lần sau cung cấp qua kênh an toàn.
 - Lưu **mỗi tài khoản một file, quyền 600**, chỉ trong container:

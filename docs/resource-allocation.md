@@ -5,6 +5,16 @@ Phạm vi: chỉ kinh nghiệm thực thi, cấu hình kỹ thuật, giới hạ
 
 Quy định của người dùng (21/12/2026) cộng với kinh nghiệm đo được ở QuantizeMath. Áp dụng cho **mọi repo nghiên cứu**. Phần nào là quy định của người dùng thì ghi "(quy định)". Phần nào chưa đo thì ghi "chưa đo", không đoán.
 
+**Chế độ điều phối tập trung ReImple (áp dụng cho mọi tài khoản trong pool):** [ReImple](https://github.com/lhaochen118-ship-it/ReImple) là đường duy nhất cấp lease/submit/poll/collect; [ReImple-Lab](https://github.com/lhaochen118-ship-it/ReImple-Lab) lưu kết quả theo branch TOPIC / folder DIRECTION / runs/PROCESS_ID. Đọc [hướng dẫn worker](https://github.com/lhaochen118-ship-it/ReImple/blob/main/docs/WORKERS.md) và [resource model](https://github.com/lhaochen118-ship-it/ReImple/blob/main/docs/RESOURCE_MODEL.md). Không xin/đọc token pool trong Agent, không tự push Kaggle, không dùng ledger/queue_guard cục bộ để cấp slot hoặc đổi tài khoản. Khi hệ thống chưa nghiệm thu, làm offline/local và lưu job chờ; không bypass. Mọi hướng dẫn push trực tiếp trong tài liệu cũ chỉ là kinh nghiệm lịch sử hoặc áp dụng cho môi trường cô lập ngoài pool, có quyền riêng và được xác nhận không tranh chấp.
+
+## 0. Hợp đồng điều phối đa tiến trình (2026-12-22)
+- Một account identity thực tế chỉ được giữ bởi một process trong hệ thống tại cùng thời điểm. Alias là khóa nối Secret, không phải mặc định một tài khoản độc lập. Nếu nhiều token cùng user_id, dùng chung lease và quota. Không dùng thêm tài khoản để vượt giới hạn của provider.
+- Coordinator dùng nhánh reimple-state với RESOURCE_STATE.json làm nguồn chuẩn; ACCOUNTS.csv chỉ là view, không sửa trực tiếp. Cấp phát nguyên tử, giữ reservation trước push, cập nhật trạng thái theo các chuyển tiếp và poll provider. Agent dùng mailbox và heartbeat, trả lease khi không dùng.
+- Giới hạn 3 CPU + 1 GPU Commit/tài khoản không đổi. Số phiên trong bảng có thể lớn hơn nếu quan sát thật; không mở thêm vượt ngưỡng. Xếp GPU trước theo số phiên GPU, rồi CPU, quota đủ và quyền; CPU theo tải CPU. Unknown không phải 0; large-scale cần quota đã kiểm cùng dự phòng. Smoke vẫn tôn trọng quota và grant.
+- Tài khoản dùng chung chỉ được cấp khi có phối hợp với bên ngoài và kiểm kê provider đủ; không thể bảo đảm khóa toàn provider chỉ bằng GitHub. Trạng thái bên ngoài chưa rõ => không cấp. Lease hết hạn/Agent hết token không đồng nghĩa job kết thúc; drain và xác minh terminal/output trước trả.
+- Mọi push/cancel/retry trong hệ thống phải qua coordinator. Không sử dụng ngưỡng queue cũ như lệnh tự động xóa, không retry unknown. Điều kiện giới hạn theo ngày và grant RTX phải được thực thi; nếu không chứng minh được hard cutoff thì hoãn.
+- Chưa nghiệm thu live: chạy mock/test theo tài liệu ReImple, chỉ mở live khi có evidence. Giữ tối đa 3 hướng ACTIVE, nhiều process có thể phục vụ cùng một hướng. Giữ checkpoint và job ID ổn định qua gián đoạn.
+
 ## 1. Thứ tự chọn nơi chạy
 
 1. **CPU local** (container của phiên, 4 vCPU / 15 GB): unit test, Monte Carlo nhỏ, audit, tổng hợp số, kiểm toán tài liệu, mô hình tí hon. Mỗi lúc một job nặng; `OPENBLAS_NUM_THREADS=1` khi chạy nhiều tiến trình.

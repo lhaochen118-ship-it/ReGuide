@@ -4,6 +4,8 @@ Nguồn chuẩn duy nhất là Research-Experience main. Áp dụng [bản đồ
 
 Chỉ đồng bộ phần cần thiết cho dự án; dùng index/diff, không thu thập quy định nền tảng chung, không copy tài liệu không liên quan hoặc đọc lại nội dung không đổi. Giữ nguồn chuẩn và kiểm điểm ràng buộc cần thiết theo #63.
 
+**Chế độ điều phối tập trung ReImple (áp dụng cho mọi tài khoản trong pool):** [ReImple](https://github.com/lhaochen118-ship-it/ReImple) là đường duy nhất cấp lease/submit/poll/collect; [ReImple-Lab](https://github.com/lhaochen118-ship-it/ReImple-Lab) lưu kết quả theo branch TOPIC / folder DIRECTION / runs/PROCESS_ID. Đọc [hướng dẫn worker](https://github.com/lhaochen118-ship-it/ReImple/blob/main/docs/WORKERS.md) và [resource model](https://github.com/lhaochen118-ship-it/ReImple/blob/main/docs/RESOURCE_MODEL.md). Không xin/đọc token pool trong Agent, không tự push Kaggle, không dùng ledger/queue_guard cục bộ để cấp slot hoặc đổi tài khoản. Khi hệ thống chưa nghiệm thu, làm offline/local và lưu job chờ; không bypass. Mọi hướng dẫn push trực tiếp trong tài liệu cũ chỉ là kinh nghiệm lịch sử hoặc áp dụng cho môi trường cô lập ngoài pool, có quyền riêng và được xác nhận không tranh chấp.
+
 ## 1. Khởi động và kiểm quyền
 1. Tạo/clone repo đề tài, làm trên nhánh được giao, không force-push hoặc PR khi chưa được yêu cầu. Đồng bộ hướng dẫn từ Research-Experience main; nếu copy snapshot phục vụ chạy offline, ghi SHA nguồn và kiểm thay đổi trước mỗi phiên, không duy trì chỉ thị mâu thuẫn.
 2. Xác định mục tiêu cụ thể, baseline, hội nghị, dữ liệu, quyền truy cập, ngân sách, giới hạn và file do tiến trình khác quản lý (ví dụ danh sách bài báo .xlsx được hay không được sửa/commit). Hỏi một lần nếu thực sự thiếu thông tin/quyền.
@@ -18,7 +20,7 @@ Chỉ đồng bộ phần cần thiết cho dự án; dùng index/diff, không t
 - Với repo cũ, ánh xạ cấu trúc tương đương thay vì nhân bản; backfill từ artifact/commit/log thật, ghi cursor và nguồn chưa đọc, không bịa kết quả.
 
 ## 3. Chuẩn bị compute, kiểm thử và bắt đầu
-1. Thiết lập Kaggle khi cần theo [resource allocation](resource-allocation.md): token chmod 600 ngoài repo, ledger riêng, smoke test CPU/T4/RTX có grant, ghi machine_shape và quyền thực tế. Kiểm slot đã giữ/queued/running/unknown tối đa 3 CPU Commit + 1 GPU Commit/tài khoản trước push; ledger cũ không phải khóa admission chung.
+1. Nếu dùng pool ReImple, đăng ký process, cấp lease và submit qua coordinator; đối chiếu trạng thái, quota, grant và smoke test theo [resource allocation](resource-allocation.md). Không yêu cầu token riêng hoặc chạy ledger local để admission. Chỉ môi trường cô lập ngoài pool đã được xác nhận mới dùng quy trình CLI lịch sử.
 2. Rà code từng chi tiết, profile và kiểm reference/regression, pilot batch/dual GPU; kiểm số và prior art theo [playbook](research-playbook.md). Khóa giao thức FREEZE trước data; chỉ chạy phần còn thiếu.
 3. Chạy `python tools/ideas_check.py`, `bash tools/audit/secret_scan.sh` và test/compile phù hợp trước commit. Khi có số liệu, chép tools/audit/verify_claims_template.py thành experiments/verify_claims.py và khai báo claim để đối chiếu raw data.
 4. Ghi ngay insight/sự cố; checkpoint sau tối đa 3 bước có ý nghĩa hoặc ranh giới an toàn sau 30 phút, sau batch/trước gate/handoff. Lỗi tổng quát đã sanitize commit Research-Experience main; findings/CP/paper plans commit repo đề tài. Kiểm read-back, ghi receipt/pending. Tiếp tục công việc trong giới hạn 3 ACTIVE; chỉ viết paper/REPRO cuối hướng sau G6.
