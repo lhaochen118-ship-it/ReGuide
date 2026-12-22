@@ -42,7 +42,8 @@ class SecretScan(Case):
         return self.run_cmd("bash", ROOT / "tools/audit/secret_scan.sh", **env)
 
     def test_clean_repo_and_regex_text_pass(self):
-        self.write("docs/rules.md", "grep `KGAT_|hf_[A-Za-z0-9]{20,}` before commit\n")
+        self.write("docs/rules.md", "grep `KGAT_|hf_[A-Za-z0-9]{20,}` before commit\np-task-quantization-experiment-01 "
+                                    "mask-rcnn-resnet50-fpn-coco task-mixtral_8x7b_quantized_eval\n")
         r = self.scan()
         self.assertEqual(r.returncode, 0, r.stdout)
 
@@ -59,7 +60,8 @@ class SecretScan(Case):
         self.assertEqual(self.scan().returncode, 1)
 
     def test_other_token_families_and_account_names(self):
-        for text in ("ghp_" + "a" * 36, "github_pat_" + "a" * 40, "hf_" + "a" * 30, "sk-ant-" + "a" * 30):
+        for text in ("ghp_" + "a" * 36, "github_pat_" + "a" * 40, "hf_" + "a" * 30, "sk-ant-" + "a" * 30,
+                     "x\\nsk-" + "a1-" * 9, "k%3Dghp_" + "a" * 36):
             p = self.write("t.txt", text)
             self.assertEqual(self.scan().returncode, 1, text[:6])
             p.unlink()

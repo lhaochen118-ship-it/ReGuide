@@ -6,8 +6,10 @@
 # Exit codes: 0 clean, 1 finding, 2 the scan could not run. Text that only quotes these patterns does not match them.
 root=$(git rev-parse --show-toplevel 2>/dev/null)
 [ -n "$root" ] && cd "$root" || { echo "secret scan: NOT RUN (not a git repository)" >&2; exit 2; }
-B='(^|[^A-Za-z0-9])'   # token prefixes must start a word: "task-..." is not an "sk-..." key
-TOKENS="KGAT_[A-Za-z0-9_-]{16,}|KGRT_[A-Za-z0-9_-]{16,}|${B}hf_[A-Za-z0-9]{20,}|${B}gh[pousr]_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|${B}sk-[A-Za-z0-9_-]{20,}|\"key\"[[:space:]]*:[[:space:]]*\"[0-9a-f]{32}\""
+# "sk-" also occurs inside ordinary names ("task-...", "mask-..."), so it must start a word (after punctuation or a
+# JSON/URL escape) or be followed by one long unbroken run.
+SK='(^|[^A-Za-z0-9]|\\[nrtbf]|\\u[0-9A-Fa-f]{4}|%[0-9A-Fa-f]{2}|\[[0-9;]*m)sk-[A-Za-z0-9_-]{20,}|sk-([A-Za-z0-9]+-){0,3}[A-Za-z0-9]{24,}'
+TOKENS="KGAT_[A-Za-z0-9_-]{16,}|KGRT_[A-Za-z0-9_-]{16,}|hf_[A-Za-z0-9]{20,}|gh[pousr]_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|${SK}|\"key\"[[:space:]]*:[[:space:]]*\"[0-9a-f]{32}\""
 bad=0
 scan() {  # scan LABEL GREP_ARGS...   git grep handles any file name and reads the index with --cached
   local label=$1 where hits rc; shift
