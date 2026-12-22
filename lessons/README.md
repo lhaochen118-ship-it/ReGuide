@@ -17,3 +17,5 @@ Nguồn chuẩn: Research-Experience main. Đọc đầu mỗi phiên và trư�
 | [RE-20261221-FS07](RE-20261221-FS07.md) | Kiểm tra hàng đợi và phiên bản | OPEN | Không dùng cờ mặc định của danh sách để giải phóng GPU. Không xóa phiên đang chạy, có đầu ra hoặc chứa phiên bản khác. |
 | [RE-20261221-FS08](RE-20261221-FS08.md) | Đối chứng vô hướng và chiều dữ liệu | VERIFIED | Kiểm ndim trước phép giảm chiều, chạy cả baseline hằng số trong test. |
 | [RE-20261221-FS09](RE-20261221-FS09.md) | Thư mục đóng gói bị giữ từ job trước | VERIFIED | Dùng một biến thư mục cho cả sinh và gửi. Đối chiếu slug, phiên bản và hash mã khi thu output. |
+
+| [RE-20261222-001](RE-20261222-001-kaggle-cli-dependency.md) | Kaggle CLI import failure after successful pip install | VERIFIED — dependency fix and CLI help regression | Pin missing dependency and isolated Python; test actual CLI imports/options before live use |
