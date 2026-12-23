@@ -1,7 +1,7 @@
 # RE-20261222-003 · Checks that report success without knowing
 
 - Category: tooling / coordinator / verification; 2026-12-22; found by code audit.
-- State: VERIFIED for the listed code by offline regression tests. Live provider behaviour is not inferred.
+- State: VERIFIED for the listed code by offline regression tests; items marked "seen live" were observed in real coordinator runs.
 
 ## Symptoms
 
@@ -21,6 +21,11 @@ Each of these reported a good result although it had not checked, or could not t
 - **One bad item:** one oversized request stopped every later cycle. Reject the item, keep the loop.
 - **Provider enums:** two cancel states were missing. Compare parsers with the enum of the pinned SDK, not with observed values only.
 - **Local time assumptions:** the GPU week was assumed to start on Monday; the provider's own reset field says Saturday 00:00 UTC. Read such facts from the provider.
+
+- **Read after write (seen live, 23/12/2026):** a read directly after a successful Git ref update returned the old value, and the job stopped as if it had lost a race. Use the write response as proof; read back only when that response was lost, and repeat the read.
+- **Short outages (seen live, 23/12/2026):** one lost request ended a whole cycle. Repeat requests that have no second effect; leave the others to the caller.
+- **Tests as a gate:** a test that reads live configuration can stop production when someone edits that configuration. Give it a frozen copy.
+- **Sandbox differences:** a client that writes through an API failed in a sandbox that only allows `git push`, and hid the reason. Report the reason and offer the allowed path explicitly.
 
 ## Prevention
 
