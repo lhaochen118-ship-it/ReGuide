@@ -1,5 +1,5 @@
 # Research Portfolio · ≥20 independent A* manuscripts (aspirational)
-Source: [Autonomous Mathematical AI Research Agent](../docs/autonomous-research-agent.md). Copy into research/PORTFOLIO.md in a project. Keep one canonical portfolio per coordinated project; link related repos/commits where allowed. Rows below are blank placeholders, not research results.
+Source: [Autonomous Mathematical AI Research Agent](https://github.com/lhaochen118-ship-it/ReGuide/blob/main/docs/autonomous-research-agent.md). Copy into research/PORTFOLIO.md in a project. Keep one canonical portfolio per coordinated project; link related repos/commits where allowed. Rows below are blank placeholders, not research results.
 
 ## Session and budget
 - Mission: at least 20 independent A* papers; aim for 70–90% NeurIPS acceptance prospect when justified, not a guarantee. Track G6-ready / 20.

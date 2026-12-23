@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Kaggle account ledger, kept OUTSIDE the repo (it holds account names).
 
+Historical helper: ReImple pool accounts are admitted only by the coordinator, never by this file.
+
 File: $KAGGLE_LEDGER (default /root/.kaggle_ledger.tsv), chmod 600.
 Columns: push_utc  account  kernel  kind(cpu|t4|rtx)  est_h  state(running|done)  real_h
 
@@ -64,9 +66,11 @@ def summary(accs=None):
         g = "cpu" if kind == "cpu" else "gpu"
         if st == "running":
             s[g] += 1
-        # A kernel that is still running uses this week's hours even if it was pushed last week.
-        if g == "gpu" and (st == "running" or dt.datetime.fromisoformat(t) >= ws):
-            s["gpu_h"] += float(real) if real else float(est)  # running kernels count at their estimate
+        if g == "gpu":
+            h = float(real) if real else float(est)  # running kernels count in full, at their estimate
+            if st != "running":  # a finished kernel pushed last week keeps the hours that fall inside this week
+                h = max(0.0, h - max(0.0, (ws - dt.datetime.fromisoformat(t)).total_seconds() / 3600))
+            s["gpu_h"] += h
     for a in accs or []:
         out.setdefault(a, {"cpu": 0, "gpu": 0, "gpu_h": 0.0})
     return out
@@ -113,7 +117,7 @@ def main(a):
         cand = [(acc, s) for acc, s in summary(a[3:]).items() if (not allowed or acc in allowed) and s[g] < MAX[g]
                 and (g == "cpu" or s["gpu_h"] + est <= QUOTA_H or kind == "rtx")]
         if not cand:
-            print("NONE (all accounts full: wait, or ask the user for another account)"); return 2
+            print("NONE (no listed account has a free slot; this ledger does not admit pool jobs)"); return 2
         key = (lambda x: (x[1]["cpu"], x[1]["gpu_h"])) if g == "cpu" else (lambda x: x[1]["gpu_h"])
         print(min(cand, key=key)[0])
     else:

@@ -54,4 +54,4 @@ Viết và **commit trước khi xem bất kỳ kết quả nào** của lượt
 - Phân biệt exploratory / confirmatory; split/holdout chưa dùng; đơn vị độc lập và phương pháp paired/uncertainty/multiple testing phù hợp:
 - Giao thức tuning đối chứng, ngân sách công bằng, cách ghi endpoint âm và lỗi kỹ thuật:
 - Giả thuyết đối nghịch và kết quả phân biệt; điều kiện dừng/pivot; id biến thể nếu mở test mới:
-- Mục tiêu ngang/vượt chỉ số là milestone kỹ thuật, không phải bằng chứng đủ để submit A*. Giữ mọi kết quả và freeze gốc; dùng [master prompt](../docs/autonomous-research-agent.md).
+- Mục tiêu ngang/vượt chỉ số là milestone kỹ thuật, không phải bằng chứng đủ để submit A*. Giữ mọi kết quả và freeze gốc; dùng [master prompt](https://github.com/lhaochen118-ship-it/ReGuide/blob/main/docs/autonomous-research-agent.md).

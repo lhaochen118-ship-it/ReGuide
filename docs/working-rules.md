@@ -18,7 +18,7 @@ Nguồn chính của file này: `[QM-R] docs/RULES.md` (bản 18/12/2026, quy t�
 ## A. Giao tiếp với người dùng
 
 1. **Hạn chế in ra màn hình.** Không dán log dài, bảng thô, không thuật lại từng bước. (`RULES.md` #1)
-2. **Trong lúc chạy chỉ hiện tiến độ ngắn gọn.** Nếu dùng thanh % theo thời gian từ `tools/kaggle/progress.sh`, ghi rõ là ước lượng, không bịa tiến độ; xem log khi có thể.
+2. **Trong lúc chạy chỉ hiện tiến độ ngắn gọn.** Lấy trạng thái từ status/receipt của coordinator; nếu hiện % theo thời gian thì ghi rõ là ước lượng, không bịa tiến độ.
 3. **Khi đã xong phần lớn: báo ngắn, nói rõ tích cực hay tiêu cực và trên bao nhiêu test case**, ví dụ "phương pháp X thắng 9/12 cấu hình". Tổng số phải được **tính bằng máy trước khi viết** (xem #17). (#3)
 4. Trả lời bằng tiếng Việt, ngắn gọn. (#4)
 
@@ -100,7 +100,7 @@ Chi tiết: [master prompt](autonomous-research-agent.md).
 Chi tiết: [master prompt](autonomous-research-agent.md) §2.1.
 49. **Tối đa 3 hướng ACTIVE toàn portfolio**, thường 2–3; có thể ít hơn nếu không đủ hướng đáng làm. Tất cả phiên/subagent dùng chung giới hạn; song song job bên trong các hướng ACTIVE không bị đồng nhất với số hướng. Mục tiêu 20+ paper tích lũy qua nhiều đợt.
 50. **Không bỏ sót ý tưởng tiềm năng:** sàng lọc, xếp hạng theo tiềm năng khoa học và khả thi; tự chọn 2–3 tốt nhất. Mỗi hướng còn lại có folder/file hồ sơ riêng trong ideas/, liên kết index + portfolio, ghi lý do hoãn, ưu tiên, cơ chế, nguồn, bước tiếp theo và điều kiện mở lại. Không đào sâu/backtest các hướng BACKLOG trước khi promote.
-51. Chỉ promote BACKLOG khi có slot thật sau khi hoàn thành, retire/merge hoặc pause có checkpoint, không còn job chiếm slot. Đánh giá lại tại mốc có ý nghĩa; không đổi hướng liên tục. Chỉ chạy task đủ điều kiện thuộc nhóm ACTIVE.
+51. Chỉ promote BACKLOG khi có slot thật sau khi hoàn thành, retire/merge hoặc pause có checkpoint, không còn job chiếm slot. Đánh giá lại tại mốc có ý nghĩa; không đổi hướng liên tục. Chỉ chạy task đủ điều kiện thuộc nhóm ACTIVE. Với process ReImple, PAUSED/DRAINING vẫn giữ slot; chỉ FINISHED mới trống slot.
 
 ## L. Mục tiêu, tối ưu tài nguyên và học từ lỗi
 52. **Mục tiêu toàn repo: viết ra ít nhất 20 bài báo A* và hướng tới khả năng accept NeurIPS 70–90%.** Tích lũy qua 2–3 hướng ACTIVE mỗi đợt; không đổi điểm tự chấm thành xác suất, không bảo đảm accept.

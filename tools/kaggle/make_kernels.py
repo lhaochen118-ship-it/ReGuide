@@ -87,6 +87,9 @@ def tarball(include, data):
 
 def build(name, job, user):
     mode = job.get("mode", "cmds")
+    for key in ("cmds", "pip", "include", "data"):
+        if not isinstance(job.get(key, []), (list, tuple)):
+            raise SystemExit(f"{key} must be a list")   # a string would be split into characters
     fn = name.replace("-", "_") + ".py"
     if mode == "script":
         src = open(os.path.join(ROOT, job["script"]), encoding="utf-8").read()
@@ -123,16 +126,14 @@ def main():
     for name in a.names or list(jobs):
         job = jobs[name]
         fn, code, n = build(name, job, a.user)
-        d = os.path.join(a.outdir, name)
-        os.makedirs(d, exist_ok=True)
-        with open(os.path.join(d, fn), "w", encoding="utf-8") as f:
-            f.write(code)
         acc = job.get("accelerator", "t4" if job.get("gpu") else "cpu")  # cpu | t4 (T4 x2) | rtx (RTX PRO 6000)
-        assert acc in ("cpu", "t4", "rtx"), acc
+        # Every check comes before the first write: new code must never sit beside older metadata.
+        if acc not in ("cpu", "t4", "rtx"):
+            sys.exit(f"{name}: unknown accelerator {acc}")
         shape = {"cpu": "", "t4": "NvidiaTeslaT4", "rtx": job.get("machine_shape") or os.environ.get("RTX_MACHINE_SHAPE", "")}[acc]
         if acc == "rtx" and not shape:
-            sys.exit(f"{name}: rtx needs machine_shape (job key or RTX_MACHINE_SHAPE); read it once with "
-                     "'kaggle kernels pull <kernel-that-ran-on-RTX> -m' (docs/resource-allocation.md §4)")
+            sys.exit(f"{name}: rtx needs machine_shape from the approved grant; pool RTX jobs go through the ReImple "
+                     "coordinator (docs/resource-allocation.md §4)")
         if acc == "rtx" and not job.get("competition_sources"):
             sys.exit(f"{name}: rtx (competition grant) needs competition_sources=[<slug>] (ask the user)")
         meta = dict(id=f"{a.user}/{name}", title=name, code_file=fn, language="python", kernel_type="script",
@@ -143,6 +144,10 @@ def main():
                     competition_sources=job.get("competition_sources", []), model_sources=job.get("model_sources", []))
         if shape:
             meta["machine_shape"] = shape
+        d = os.path.join(a.outdir, name)
+        os.makedirs(d, exist_ok=True)
+        with open(os.path.join(d, fn), "w", encoding="utf-8") as f:
+            f.write(code)
         with open(os.path.join(d, "kernel-metadata.json"), "w") as f:
             json.dump(meta, f, indent=1)
         print(f"{d}: {n} {'runs' if job.get('mode') == 'script' else 'commands'} [{acc}]")

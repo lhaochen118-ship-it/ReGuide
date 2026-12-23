@@ -1,5 +1,5 @@
 # Internal adversarial review · <candidate ID> · <revision>
-Source: [Autonomous Mathematical AI Research Agent](../docs/autonomous-research-agent.md). This is an internal simulation, not an actual conference review. Check the current scientific review criteria relevant to the target venue/year/track and contribution type. Give each reviewer the same evidence packet without the desired acceptance rate or author assessment.
+Source: [Autonomous Mathematical AI Research Agent](https://github.com/lhaochen118-ship-it/ReGuide/blob/main/docs/autonomous-research-agent.md). This is an internal simulation, not an actual conference review. Check the current scientific review criteria relevant to the target venue/year/track and contribution type. Give each reviewer the same evidence packet without the desired acceptance rate or author assessment.
 
 ## Review metadata
 - Manuscript / commit / evidence snapshot:

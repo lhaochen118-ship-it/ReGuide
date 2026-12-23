@@ -34,7 +34,7 @@ Bài học còn áp dụng: parse JSON thành dữ liệu thay vì chép literal
 | Ngân sách thời gian đặt trong code | 11.3 h mỗi kernel (chừa biên dưới giới hạn phiên); kernel dài nhất chạy 10.8 h | `make_kernels.py`, `HANDOFF.md` §6 |
 | `mamba_ssm`, `causal_conv1d` | không có trên CPU/Kaggle image ⇒ fallback PyTorch (đúng nhưng chậm) | `[QM-C] REPRODUCE.md` §11 |
 
-Đây là quan sát lịch sử, không thay registry/image hiện tại. Dùng evidence của probe hiện có; chỉ thêm probe qua coordinator khi môi trường đổi hoặc còn thiếu thông số thiết bị/phiên bản. [smoke_test.py](../tools/kaggle/smoke_test.py) là mẫu kỹ thuật kế thừa.
+Đây là quan sát lịch sử, không thay registry/image hiện tại. Dùng evidence của probe hiện có; chỉ thêm probe qua coordinator khi môi trường đổi hoặc còn thiếu thông số thiết bị/phiên bản. [smoke_test.py](../tools/kaggle/smoke_test.py) là mẫu kỹ thuật kế thừa: file này tải dữ liệu qua mạng và chỉ in ra màn hình, nên muốn chạy qua coordinator phải bỏ phần tải và ghi kết quả vào một file khai báo trong `outputs`.
 
 ## 5. Hàng đợi, theo dõi và tiến độ
 
@@ -45,7 +45,7 @@ Runner ghi `progress.log` theo từng lượt (`start/exit`, `DONE`, `SKIP (time
 ## 6. Sống sót qua giới hạn phiên và lỗi
 
 - **Kiểm ngân sách trước mỗi lượt**: `if elapsed + est_min > budget: log("SKIP (time budget)")` — mất 2 lượt Qwen thay vì mất cả kernel.
-- **Ghi kết quả từng lượt ngay khi xong** (append `results.jsonl`, file damping/diag riêng mỗi lượt) — kernel chết giữa chừng vẫn còn phần đã xong.
+- **Ghi kết quả từng lượt ngay khi xong** (append `results.jsonl`, file damping/diag riêng mỗi lượt) — để giữ được phần đã xong. Qua coordinator, chỉ job COMPLETE có **đủ mọi** file trong `outputs` mới được thu (1–8 file phẳng trong `/kaggle/working/`, UTF-8, ≤ 500 KB mỗi file); kernel ERROR hoặc hết `minutes` không trả file nào. Vì vậy tạo mọi file output từ đầu, bắt lỗi từng lượt và ghi lỗi vào output, dừng trước `minutes` và thoát 0.
 - **Tái dùng tính toán đắt giữa các kernel**: damping CV (~150 phút trên Qwen) lưu ra JSON, kernel sau nạp qua `rel_init`. Chia kernel dài (> 11 h) thành nhiều kernel nhỏ ngay từ đầu.
 - **Chỉ chạy phần thiếu**: `--win_start`, `--layers`; seed theo chỉ số tuyệt đối để gộp nhất quán.
 - Lượt hỏng: giữ log gốc trong route Lab của process/job và dẫn output/manifest tương ứng; không thay bằng bảng tóm tắt.

@@ -69,6 +69,22 @@ class SecretScan(Case):
         self.assertEqual(self.scan(QQ_ACCOUNT_NAMES="some-account").returncode, 1)
         self.assertEqual(self.scan(QQ_ACCOUNT_NAMES="other").returncode, 0)
 
+    def test_binary_looking_files_file_names_and_letter_case_are_scanned(self):
+        p = self.write("run.log", "")
+        p.write_bytes(b"start\0\n" + FAKE_TOKEN.encode() + b"\n")
+        self.assertEqual(self.scan().returncode, 1, "file with a NUL byte")
+        p.unlink()
+        self.write(".gitattributes", "*.dat binary\n")
+        p = self.write("x.dat", FAKE_TOKEN)
+        self.assertEqual(self.scan().returncode, 1, "file marked binary")
+        p.unlink()
+        p = self.write("docs/some-account kết quả.json", "{}")
+        self.assertEqual(self.scan(QQ_ACCOUNT_NAMES="some-account").returncode, 1, "file name")
+        self.assertEqual(self.scan(QQ_ACCOUNT_NAMES="other").returncode, 0)
+        p.unlink()
+        self.write("log.txt", "owner Some-Account here")
+        self.assertEqual(self.scan(QQ_ACCOUNT_NAMES="some-account").returncode, 1, "letter case")
+
     def test_outside_a_repository_is_not_clean(self):
         with tempfile.TemporaryDirectory() as d:
             r = self.run_cmd("bash", ROOT / "tools/audit/secret_scan.sh", cwd=d)
@@ -93,6 +109,11 @@ class VerifyClaims(Case):
                         '("d", "w", "1/2", 0, lambda: count_wins("a/r.jsonl", "ppl", "new", "base")),', self.ROWS)
         self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
         self.assertIn("2/2 claims OK; 1 raw jsonl", r.stdout)
+
+    def test_an_audit_without_claims_is_not_a_pass(self):
+        r = self.claims("", self.ROWS)
+        self.assertEqual(r.returncode, 1, r.stdout)
+        self.assertIn("NOT RUN", r.stdout)
 
     def test_missing_file_is_not_a_zero_of_zero_match(self):
         r = self.claims('("d", "w", "0/0", 0, lambda: count_wins("a/none.jsonl", "ppl", "new", "base")),', self.ROWS)
@@ -169,6 +190,19 @@ class IdeasCheck(Case):
         self.assertEqual(self.check(self.GOOD, "[t](missing.md)\n").returncode, 1)
 
 
+    def test_reference_links_are_checked_and_code_is_not(self):
+        self.write("a_(b).md", "x")
+        self.assertEqual(self.check(self.GOOD, "[q](a_(b).md) `[t](missing.md)`\n\n```\n[t](missing.md)\n```\n\n[^1]: footnote\n[note]: plain text\n").returncode, 0)
+        r = self.check(self.GOOD, "[r][z]\n\n[z]: missing.md\n")
+        self.assertEqual(r.returncode, 1)
+        self.assertIn("missing.md", r.stderr)
+
+    def test_templates_can_be_copied_into_a_project_without_broken_links(self):
+        for name in ("IDEA", "FREEZE", "PORTFOLIO", "REVIEW"):
+            text = (ROOT / f"templates/{name}_TEMPLATE.md").read_text(encoding="utf-8")
+            self.assertNotIn("](../", text, name)
+
+
 class KaggleWatchers(Case):
     def setUp(self):
         super().setUp()
@@ -178,7 +212,8 @@ class KaggleWatchers(Case):
                           'echo "$3 has status \\"KernelWorkerStatus.$s\\""\n')
         stub.chmod(0o755)
         self.write("bin/sleep", "#!/bin/bash\nexit 0\n").chmod(0o755)
-        self.write("home/.kaggle/access_token", "stub")
+        self.write("home/.kaggle/access_token", "another account")
+        self.write("home/.kaggle_u/access_token", "stub")
         self.env = dict(PATH=f"{self.dir}/bin:{os.environ['PATH']}", HOME=self.dir / "home", STATES=self.dir / "s",
                         KAGGLE_TOKEN_DIR=self.dir / "home")
 
@@ -199,6 +234,11 @@ class KaggleWatchers(Case):
         unreachable = self.progress("u/a", "u/unreachable")
         self.assertIn(" 10%", unreachable)
         self.assertIn("unreachable:UNKNOWN", unreachable)
+
+    def test_a_missing_account_token_never_falls_back_to_another_identity(self):
+        self.state(a="COMPLETE")
+        self.assertIn("UNKNOWN", self.tool("watch.sh", "other", "a", 1).stdout)
+        self.assertIn("a:UNKNOWN", self.progress("other/a"))
 
     def test_progress_rejects_missing_arguments(self):
         self.assertNotEqual(self.tool("progress.sh", 0, 0, "u/a").returncode, 0)
@@ -273,7 +313,10 @@ class Ledger(Case):
         self.assertEqual(ledger.week_start(datetime(2026, 12, 26, tzinfo=timezone.utc)).day, 26)
         old = (ledger.week_start() - timedelta(hours=2)).isoformat()
         self.write("l.tsv", f"{old}\ta\tk\tt4\t9\trunning\t\n{old}\ta\tj\tt4\t5\tdone\t5\n")
-        self.assertIn("gpu_h_week 9.0", self.led("status").stdout)
+        # The finished kernel ran 2 h before the week started and 3 h inside it.
+        self.assertIn("gpu_h_week 12.0", self.led("status").stdout)
+        self.write("l.tsv", f"{old}\ta\tj\tt4\t1\tdone\t1\n")
+        self.assertIn("gpu_h_week 0.0", self.led("status").stdout)
 
 
 class MakeKernels(Case):
@@ -290,6 +333,17 @@ class MakeKernels(Case):
         self.assertNotIn("machine_shape", self.meta("cpu-job"))
         self.assertEqual(self.meta("t4-job")["machine_shape"], "NvidiaTeslaT4")
         self.assertNotIn("queue_guard", r.stdout)
+
+    def test_a_rejected_job_leaves_the_previous_package_untouched(self):
+        self.assertEqual(self.build({"j": dict(cmds=["true"], gpu=True)}).returncode, 0)
+        before = {p.name: p.read_bytes() for p in (self.dir / "out/j").iterdir()}
+        for bad in (dict(accelerator="rtx"), dict(accelerator="tpu"), dict(accelerator="rtx", machine_shape="X")):
+            self.assertNotEqual(self.build({"j": dict(cmds=["echo new"], **bad)}).returncode, 0)
+            self.assertEqual({p.name: p.read_bytes() for p in (self.dir / "out/j").iterdir()}, before)
+
+    def test_a_string_is_not_split_into_one_character_commands(self):
+        for bad in (dict(cmds="python a.py"), dict(cmds=["true"], pip="numpy")):
+            self.assertNotEqual(self.build({"j": bad}).returncode, 0)
 
     def test_generated_runner_executes_non_ascii_commands_and_reports_failures(self):
         r = self.build({"job": dict(cmds=["echo 'xin chào 😀'", "exit 3"], par=2, env={"A": "1"})})

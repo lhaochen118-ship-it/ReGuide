@@ -113,7 +113,9 @@ def main():
         bad += status != "OK"
         print(f"{status:8s} {where} | {desc} | quoted {quoted} | recomputed {got}")
     print(f"{len(CLAIMS) - bad}/{len(CLAIMS)} claims OK; {total_jsonl_files()} raw jsonl files under results/")
-    sys.exit(1 if bad else 0)
+    if not CLAIMS:
+        print("NOT RUN: CLAIMS is empty, so nothing was audited")
+    sys.exit(1 if bad or not CLAIMS else 0)
 
 
 if __name__ == "__main__":

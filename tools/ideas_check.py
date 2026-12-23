@@ -46,7 +46,11 @@ def check():
     for p in ROOT.rglob("*.md"):
         if {".git", "node_modules", ".venv", "venv"} & set(p.relative_to(ROOT).parts):
             continue
-        for href in re.findall(r"\[[^\]\n]+\]\(([^)\n]+)\)", p.read_text(encoding="utf-8")):
+        # Links shown as code are examples. Reference definitions ([id]: path) are links too.
+        text = re.sub(r"^ {0,3}(`{3,}|~{3,}).*?^ {0,3}\1[`~]*[ \t]*$", "", p.read_text(encoding="utf-8"), flags=re.M | re.S)
+        text = re.sub(r"(`+)(?!`)[^\n]*?(?<!`)\1(?!`)", "``", text)
+        for href in (re.findall(r"\[[^\]\n]+\]\(((?:[^()\n]|\([^()\n]*\))+)\)", text)
+                     + re.findall(r"^ {0,3}\[(?!\^)[^\]\n]+\]:[ \t]*(\S+)[ \t]*(?:[\"'(].*)?$", text, re.M)):
             href = re.sub(r"\s+[\"'].*$", "", href.strip()).strip("<>")   # [text](<path> "title")
             if href.startswith(("http://", "https://", "#", "mailto:")):
                 continue
@@ -56,7 +60,7 @@ def check():
             links += 1
     if errors:
         raise SystemExit("\n".join(errors))
-    print(f"{len(primary)} directions, {len(folders) - len(primary)} subtopics, {links} local links OK")
+    print(f"{len(primary)} directions, {len(folders) - len(primary)} subtopics, {links} local links OK (anchors not checked)")
 
 
 if __name__ == "__main__":

@@ -1,12 +1,10 @@
 #!/bin/bash
 # Sourced by the other scripts. Resolves the token file of a Kaggle account without storing anything in the repo.
 # Layout (inside the container only, chmod 600):  $KAGGLE_TOKEN_DIR/.kaggle_<account>/access_token
-# fallback: ~/.kaggle/access_token (default account). Override the base dir with KAGGLE_TOKEN_DIR (default /root).
+# Override the base dir with KAGGLE_TOKEN_DIR (default /root). There is no fallback to ~/.kaggle/access_token: a mistyped
+# account name would then contact the provider as another identity.
 kaggle_token_file() {
-  local acc=$1 base=${KAGGLE_TOKEN_DIR:-/root}
-  local f="$base/.kaggle_$acc/access_token"
-  [ -f "$f" ] || f="$HOME/.kaggle/access_token"
-  echo "$f"
+  echo "${KAGGLE_TOKEN_DIR:-/root}/.kaggle_$1/access_token"
 }
 # kaggle_state ACC/KERNEL -> QUEUED, RUNNING, COMPLETE, ... or UNKNOWN after 3 failed reads.
 # UNKNOWN (network, permission, missing token) never means that the kernel stopped.

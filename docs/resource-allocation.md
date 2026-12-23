@@ -37,7 +37,7 @@ Pilot batch size theo throughput thực, headroom và reference equivalence. Bat
 
 ## 4. RTX grant, metadata và asset offline
 
-Gửi job spec cho coordinator với scope, competition sources, runtime và machine shape đã được xác minh. Thiếu grant thì BLOCKED, không thử account khác hoặc suy ra từ quota T4. Trạng thái `enable_internet=false` của profile được bảo toàn.
+Job spec RTX chỉ gồm các trường trong [WORKERS](https://github.com/lhaochen118-ship-it/ReImple/blob/main/docs/WORKERS.md) (`device: "rtx"`, `minutes`, commit, script, FREEZE, outputs, datasets). Scope, competition/kernel sources và machine shape lấy từ grant do operator cấu hình, không khai trong spec. Thiếu grant thì BLOCKED, không thử account khác hoặc suy ra từ quota T4. Trạng thái `enable_internet=false` của profile được bảo toàn.
 
 Asset offline cần file thật (không phụ thuộc symlink cache), revision và SHA-256; runner kiểm đúng bytes trước khi dùng `/kaggle/input/...`. Khi asset hoặc runtime còn thiếu, ghi dependency cho coordinator; không dựng/publish asset hoặc chạy probe trực tiếp từ worker. Probe hiện có được tái sử dụng nếu đúng scope, source và môi trường.
 
@@ -65,7 +65,7 @@ Mỗi process giữ đường dẫn kết quả riêng; dùng ID ổn định đ
 
 - FREEZE, code/reference checks và các kết quả cần chạy bổ sung đã rõ.
 - Canonical admission xác nhận identity, Friday window, inventory, quota, lease/reservation và grant.
-- Job spec có source/config hash, budget, dependency, thiết bị và output cần kiểm chứng.
+- Job spec có commit, runtime, thiết bị và output cần kiểm chứng; config hash và dependency ghi trong FREEZE/NEXT_RUNS.
 - Runner ghi incremental results, exit code và peak memory; đã có kế hoạch collect/reconcile sau gián đoạn.
 
 ## 10. Preflight và UNKNOWN

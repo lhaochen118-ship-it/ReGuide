@@ -36,7 +36,7 @@ Tiêu chí định lượng cho PASS, PARTIAL, NOT YET và khi nào kết quả 
 
 ## Claim-evidence audit
 - Claim ID → giả thiết/phạm vi → proof hoặc frozen run → independent check → status → limitations. Ghi rõ KNOWN/CONJECTURE/PROVED/DISPROVED/CONDITIONAL; test số không phải proof.
-- Ngang vài chỉ số bài gốc chỉ là milestone kỹ thuật. Điều kiện G6 theo [master prompt](../docs/autonomous-research-agent.md); không tự chấm probability từ score.
+- Ngang vài chỉ số bài gốc chỉ là milestone kỹ thuật. Điều kiện G6 theo [master prompt](https://github.com/lhaochen118-ship-it/ReGuide/blob/main/docs/autonomous-research-agent.md); không tự chấm probability từ score.
 
 ## Sổ phát hiện và tổ hợp paper
 - Finding IDs: link tới các card chuẩn ở research/contributions/ của repo đề tài; không copy proof hoặc số liệu. Mỗi insight nhỏ/lớn có status, importance, novelty, evidence, dependencies.

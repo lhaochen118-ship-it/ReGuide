@@ -1,7 +1,8 @@
 #!/bin/bash
 # usage: watch.sh ACCOUNT KERNEL RUN_MINUTES
-# Waits up to 10 min in QUEUED (then prints STILL_QUEUED_10MIN and exits: rule "queued > 10 min -> delete and push
-# again, or switch account"); once RUNNING, waits RUN_MINUTES (or until it stops) and prints the last progress lines.
+# Historical helper, not for ReImple pool accounts: read status/PROCESS_ID.json from the coordinator instead.
+# Waits up to 10 min in QUEUED (then prints STILL_QUEUED_10MIN and exits: diagnostic only: never delete,
+# push again or switch account because of it); once RUNNING, waits RUN_MINUTES (or until it stops) and prints the last progress lines.
 # Prints UNKNOWN and exits 1 if the state cannot be read: that is not evidence that the kernel stopped.
 # Source: QuantizeMath research/minimax-rotation-feedback experiments/kaggle/tools/watch.sh
 . "$(dirname "$0")/_token.sh"

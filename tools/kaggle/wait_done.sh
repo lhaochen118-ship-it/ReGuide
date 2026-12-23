@@ -1,5 +1,6 @@
 #!/bin/bash
 # usage: wait_done.sh MAX_MIN ACC1/KERNEL1 [ACC2/KERNEL2 ...]
+# Historical helper, not for ReImple pool accounts: read status/PROCESS_ID.json from the coordinator instead.
 # Exits as soon as any kernel is known to have stopped, or after MAX_MIN. An unreadable state (UNKNOWN) keeps waiting.
 # Background watchers in the Claude container are capped (about 2 h per call), so re-launch this repeatedly for
 # 10-11 h kernels.
