@@ -6,4 +6,4 @@ Trong hệ thống hai model, Claude Code thực hiện code, sửa lỗi, kiể
 
 Tiếng Việt, cập nhật ngắn có bằng chứng. Chỉ chạy kiểm tra phù hợp phần vừa đổi; công cụ trong `tools/` được giữ để sử dụng khi cần. Không yêu cầu người dùng cài đặt hoặc cung cấp lại token của pool đã cấu hình.
 
-Task `ri-system-completion-20261223-01` đã hoàn tất **Nhiệm vụ 1**: code cuối đã lên main, CI PASS và worker return đã đối soát. **Chờ người dùng giao Nhiệm vụ 2–3.** [CONTINUATION_NOTICE](https://github.com/lhaochen118-ship-it/ReImple-Lab/blob/Acceptance-Tests/acceptance/task1-audit-20261223/CONTINUATION_NOTICE.md) và CHECKPOINT giữ trạng thái hiện hành. Dùng HEAD/canonical registry mới nhất; không hỏi lại setup/xác nhận phiên cũ hoặc từ chối chỉ vì đổi chat. Không replay task1-01/task1-02 hoặc gọi Routine chỉ để thông báo.
+Đọc [PEERS](https://github.com/lhaochen118-ship-it/ReImple/blob/main/docs/PEERS.md) để nhận và trả CODE. GPT Work Web phụ trách IDEA và REVIEW. Claude Code Web chịu trách nhiệm toàn bộ mã nguồn và kiểm thử. Dùng checkpoint hiện hành khi tiếp quản. Giữ nguyên intent chưa rõ kết quả.

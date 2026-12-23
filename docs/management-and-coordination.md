@@ -131,4 +131,6 @@ Mỗi agent ghi insight/sự cố ngay, tự tổng hợp sau tối đa 3 bướ
 
 
 ### Chế độ sinh ý tưởng tùy chọn của người dùng
-Mỗi process trong ReImple có thể được người dùng chọn `gpt-work-web` hoặc `gpt-chat-web`. Khi GPT Work hết hạn mức, người dùng có thể đổi sang GPT Chat cho cùng task; giữ process ID, brief, ReGuide SHA và checkpoint đã xác minh, tăng attempt/revision để chặn phản hồi cũ. Khi Work khả dụng, chọn lại Work. Agent code/compute tiếp tục độc lập; không thay lease/Kaggle job, không vượt WIP cap. Tuân thủ [giao thức IDEA_MODES của ReImple](https://github.com/lhaochen118-ship-it/ReImple/blob/main/docs/IDEA_MODES.md). Không tự đổi model nếu người dùng chưa chọn; không yêu cầu API key GPT/Claude hoặc giả định khả năng kích hoạt lại phiên web hay reset quota tự động.
+Với [PEERS](https://github.com/lhaochen118-ship-it/ReImple/blob/main/docs/PEERS.md), GPT Work Web phụ trách ý tưởng và đánh giá. Claude Code Web phụ trách code, kiểm thử và thực nghiệm. Vai trò đã ghim trong OPEN được giữ suốt process. Khi hết quota, giữ checkpoint, chờ phiên khả dụng và đối chiếu revision trước khi tiếp tục. Không tự chuyển sang GPT Chat Web hoặc API.
+
+Chỉ các process cũ dùng [IDEA_MODES](https://github.com/lhaochen118-ship-it/ReImple/blob/main/docs/IDEA_MODES.md) mới dùng cơ chế đổi model của giao thức đó. Giữ nguyên process ID, brief, ReGuide SHA, checkpoint, lease và job đã xác minh.
