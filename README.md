@@ -35,13 +35,7 @@ Sau tối đa 3 bước nghiên cứu có ý nghĩa hoặc ranh giới an toàn 
 **Mất kết nối:** thử 2–3 lần rồi tiếp tục offline/local; lưu các thí nghiệm cần GPU/remote trong NEXT_RUNS.md để tự gom chạy khi kết nối phục hồi, theo dependency và slot (#68).
 
 ## Mẫu và công cụ
-| Nhiệm vụ | Biểu mẫu |
-|---|---|
-| Chọn hướng, quản lý portfolio | [IDEA](templates/IDEA_TEMPLATE.md) · [PORTFOLIO](templates/PORTFOLIO_TEMPLATE.md) |
-| Khóa thí nghiệm, lập lịch | [FREEZE](templates/FREEZE_TEMPLATE.md) · [NEXT_RUNS](templates/NEXT_RUNS_TEMPLATE.md) |
-| Sổ phát hiện và paper plans | [FINDING](templates/FINDING_TEMPLATE.md) · [CONTRIBUTIONS_INDEX](templates/CONTRIBUTIONS_INDEX_TEMPLATE.md) · [PAPER_PLAN](templates/PAPER_PLAN_TEMPLATE.md) |
-| Checkpoint, lỗi, bàn giao | [RESEARCH_CHECKPOINT](templates/RESEARCH_CHECKPOINT_TEMPLATE.md) · [CHECKPOINTS_INDEX](templates/CHECKPOINTS_INDEX_TEMPLATE.md) · [INCIDENT](templates/INCIDENT_TEMPLATE.md) · [HANDOFF](templates/HANDOFF_TEMPLATE.md) |
-| Phản biện | [REVIEW](templates/REVIEW_TEMPLATE.md) · [NEURIPS_ASSESSMENT](templates/NEURIPS_ASSESSMENT_TEMPLATE.md) |
+Chọn trong [13 mẫu theo bước nghiên cứu](templates/README.md), từ hồ sơ ý tưởng và FREEZE đến checkpoint, review và kế hoạch bài báo.
 
 - `tools/kaggle/`: giữ các công cụ kỹ thuật kế thừa để tham khảo/phát triển adapter; mọi thao tác với pool thực hiện qua ReImple. Xem [Kaggle guide](docs/kaggle-compute-guide.md).
 - `tools/audit/`: secret scan, kiểm claim từ dữ liệu thô; `tools/ideas_check.py`: kiểm cấu trúc idea và link nội bộ. Khi sửa `tools/`: `python -m unittest discover -s tests` (offline).
