@@ -6,4 +6,4 @@ Trong hệ thống hai model, Claude Code thực hiện code, sửa lỗi, kiể
 
 Tiếng Việt, cập nhật ngắn có bằng chứng. Chỉ chạy kiểm tra phù hợp phần vừa đổi; công cụ trong `tools/` được giữ để sử dụng khi cần. Không yêu cầu người dùng cài đặt hoặc cung cấp lại token của pool đã cấu hình.
 
-Đọc [PEERS](https://github.com/lhaochen118-ship-it/ReImple/blob/main/docs/PEERS.md) để nhận và trả CODE. GPT Work Web phụ trách IDEA và REVIEW. Claude Code Web chịu trách nhiệm toàn bộ mã nguồn và kiểm thử. Dùng checkpoint hiện hành khi tiếp quản. Giữ nguyên intent chưa rõ kết quả.
+Đọc [PEERS](https://github.com/lhaochen118-ship-it/ReImple/blob/main/docs/PEERS.md) để nhận và trả CODE. GPT Chat Web mặc định phụ trách IDEA và REVIEW; task đã ghim GPT Work Web vẫn dùng model đó. Claude Code Web chịu trách nhiệm toàn bộ mã nguồn và kiểm thử. Dùng checkpoint hiện hành khi tiếp quản. Giữ nguyên intent chưa rõ kết quả.
