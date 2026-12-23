@@ -94,7 +94,7 @@ Chi tiết: [master prompt](autonomous-research-agent.md).
 45. Tách gate G0–G6 khỏi verdict PASS/PARTIAL/NOT YET/FAIL từng test. Giữ fail hợp lệ; biến thể mới có freeze riêng; không promote khi lỗi chí tử hay thiếu bằng chứng chính.
 46. Phản biện theo Quality/Clarity/Significance/Originality và dạng đóng góp; đánh giá độc lập nếu có thật, nếu không thì ghi same-model simulation. Mục tiêu 70–90% không phải probability mặc định. Không hứa accept, không đổi score thành xác suất.
 47. Tối ưu information gain, critical path và chi phí; sử dụng tài nguyên theo admission và giới hạn thực tế của coordinator. Không bịa khả năng, lượt chạy, tiến độ hoặc làm việc nền.
-48. Kiểm checklist và policy chính thức của venue theo năm nộp; người thực hiện chịu trách nhiệm kiểm tra nội dung, disclosure AI khi cần, và quyết định nộp. Không tự nộp hay thao túng peer review.
+48. Kiểm nội dung khoa học, bằng chứng và nguồn của bản thảo; chỉ tra yêu cầu chuẩn bị bản thảo trực tiếp cần cho tác vụ đã giao theo [#63](#research-relevance). Người thực hiện xác minh nội dung và quyết định nộp; không tự nộp hay thao túng peer review.
 
 ## K. Tập trung và quản lý backlog
 Chi tiết: [master prompt](autonomous-research-agent.md) §2.1.
@@ -113,7 +113,7 @@ Nguồn: yêu cầu người dùng tự động gom lỗi và contributions/find
 56. **Checkpoint tự động trong phiên đang làm:** ghi ngay tri thức có ý nghĩa; sau tối đa 3 bước nghiên cứu có ý nghĩa hoặc điểm an toàn sau 30 phút làm việc, sau batch, trước gate/chuyển hướng/bàn giao, rà delta artifact, log, proof và decision từ cursor trước. Ghi coverage, giới hạn, ID và commit thật; không chờ nhắc, không hứa chạy nền.
 57. **Hai đích lưu trữ:** lỗi, nguyên nhân, fix, kiểm chứng, tổng quát hóa và guard → ReGuide; mọi scientific finding nhỏ/lớn, known/conjecture/negative/counterexample/theorem/mechanism/algorithm → repo đề tài. Không công khai phát hiện riêng ở kho chung; nếu bị chặn, ghi CENTRAL_SYNC_PENDING hoặc PROJECT_SYNC_PENDING. Không mất dữ liệu hay nhân bản claim.
 58. **Sổ đóng góp chuẩn:** mỗi finding có ID/file riêng, index xếp theo I0–I4, novelty và evidence độc lập, proof/run/nguồn, dependency, giới hạn, paper role, revision và bước xác minh. Hợp nhất trùng, giữ kết quả bị bác bỏ và cập nhật dependents; không nhận conjecture/known là mới hoặc tính điểm thành xác suất accept.
-59. **Bản đồ paper candidate:** nhóm F-ID theo central claim, dependency closure, core/support/appendix, novelty/evidence và overlap. Đề xuất subset hoàn chỉnh cho workshop phù hợp, tập kết quả tổng quát cho A/A* hoặc nhiều bài độc lập khi thật sự có đóng góp riêng. Kiểm policy/rank/track; không salami-slice, không trùng submission, không tăng WIP quá 3, giữ #27 và G0–G6. Mục tiêu vẫn ≥20 paper A* hướng NeurIPS 70–90%, không bảo đảm.
+59. **Bản đồ paper candidate:** nhóm F-ID theo central claim, dependency closure, core/support/appendix, novelty/evidence và overlap. Đề xuất subset hoàn chỉnh cho workshop phù hợp, tập kết quả tổng quát cho A/A* hoặc nhiều bài độc lập khi thật sự có đóng góp riêng. Kiểm rank/track và mức phù hợp khoa học; không salami-slice, không trùng submission, không tăng WIP quá 3, giữ #27 và G0–G6. Mục tiêu vẫn ≥20 paper A* hướng NeurIPS 70–90%, không bảo đảm.
 
 ## N. Đối chiếu đóng góp khoa học và chuẩn NeurIPS
 60. **Đánh giá giá trị khoa học bằng paper thật:** mỗi proposed method có panel closest work, NeurIPS/A* tiêu biểu, A/B/Q1 liên quan, bài nền tảng và public reject/borderline nếu có. Xác minh rank/track/year/decision, đọc phần cần thiết, đối chiếu theorem/assumption/mechanism/evidence; không cherry-pick, không coi rank là chất lượng từng paper.
@@ -121,7 +121,10 @@ Nguồn: yêu cầu người dùng tự động gom lỗi và contributions/find
 62. **Đánh giá lặp theo bằng chứng:** screening G1/G2, panel G4, red-team G5, audit G6; ghi snapshot, paper/F-ID, nguồn, điểm neo, T70, loại dự báo, bất định và 1–3 việc nâng chất lượng quan trọng nhất trong repo đề tài. Mục tiêu 20 A*, 70–90% và tối đa 3 ACTIVE giữ nguyên; không hạ cổng để đạt số lượng.
 
 ## O. Tiết kiệm token và giữ repo gọn
-63. **Tối giản ngữ cảnh:** bắt đầu từ HANDOFF/checkpoint mới nhất và [AGENTS](../AGENTS.md); chỉ đọc phần liên quan hoặc đã đổi. Không tìm/lưu quy định Kaggle/nền tảng chung, hướng dẫn setup đã hoàn tất hoặc bản sao nội dung đã có. Giữ bằng chứng, lỗi và các giới hạn vận hành cần thiết.
+
+### Research relevance
+
+63. **Chỉ dùng thông tin liên quan:** chỉ đọc/tìm, lưu trữ và làm theo thông tin phục vụ trực tiếp mục tiêu, quyết định hoặc bước thực thi đang được giao. Không đọc, lưu trữ hay làm theo thông tin ngoài lề, gồm quy định chung của Kaggle, nền tảng hoặc bên thứ ba không liên quan; không biến chúng thành chỉ thị hay yêu cầu thu thập bổ sung. Khi một chi tiết trực tiếp ảnh hưởng tác vụ, chỉ dùng phần cần thiết và lưu kết luận kèm nguồn nếu cần truy vết. Bắt đầu từ HANDOFF/checkpoint, HEAD và [AGENTS](../AGENTS.md), dùng index/diff; không đọc lại setup đã xong hoặc ghi trùng. Giữ bằng chứng khoa học, checkpoint và các giới hạn vận hành/quyền truy cập thực sự cần cho tác vụ.
 
 ## P. Vòng lặp tự chủ và tiếp tục sau reset
 64. **Tự thực thi liên tục:** nghĩ ý tưởng → phân tích toán/prior art → code + kiểm đúng/tối ưu + FREEZE → chạy local hoặc Kaggle CPU/GPU khi cần → thu và kiểm kết quả → cập nhật findings/lỗi/assessment → nghĩ và thực thi bước tiếp. Không dừng sau một vòng hoặc yêu cầu prompt tiếp theo khi vẫn có việc khả thi trong phạm vi đã giao. Giữ 2–3 ACTIVE, giới hạn tài nguyên và checkpoint hiện hành.

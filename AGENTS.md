@@ -1,6 +1,6 @@
 # ReGuide · Điểm vào cho agent
 
-ReGuide `main` là nguồn chuẩn về phương pháp và kinh nghiệm nghiên cứu. Tiếp quản từ HANDOFF/checkpoint mới nhất của dự án, HEAD và trạng thái hiện hành; chỉ mở phần tài liệu liên quan hoặc đã đổi. Không nạp toàn bộ kho, tìm quy định Kaggle/nền tảng chung, hay đọc lại setup đã hoàn tất.
+ReGuide `main` là nguồn chuẩn về phương pháp và kinh nghiệm nghiên cứu. Tiếp quản từ HANDOFF/checkpoint mới nhất của dự án, HEAD và trạng thái hiện hành; chỉ mở phần tài liệu liên quan hoặc đã đổi. Áp dụng [quy tắc chỉ dùng thông tin liên quan](docs/working-rules.md#research-relevance) khi quyết định đọc, lưu trữ hoặc làm theo nội dung nào.
 
 ## Đọc theo công việc
 

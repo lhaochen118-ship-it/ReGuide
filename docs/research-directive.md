@@ -70,7 +70,7 @@
 | D32 | Sau tối đa 3 bước nghiên cứu có ý nghĩa hoặc ranh giới an toàn kế tiếp sau 30 phút làm việc, sau batch, trước gate/chuyển hướng/handoff, tự gom delta; ghi insight/sự cố ngay khi có. |
 | D33 | Lỗi, root cause, fix, kiểm chứng, tổng quát hóa và guard/regression → ReGuide main, đã sanitize; findings từ nhỏ đến lớn → repo đề tài. Ghi commit thật hoặc pending nếu không có quyền; không hứa chạy nền. |
 | D34 | Findings có ID/file riêng, index, importance I0–I4, novelty/evidence độc lập, proof/run, dependency, paper role, revision; giữ known, conjecture, negative, counterexample và invalidated đúng nhãn. |
-| D35 | Tổ chức paper plans theo central claim, dependency closure, overlap và evidence; workshop subset hoàn chỉnh, paper A/A* tổng quát hoặc paper độc lập ngang cấp khi thật sự độc lập. Kiểm venue/track/policy; không salami slice, không tự submit, không tăng WIP quá 3. |
+| D35 | Tổ chức paper plans theo central claim, dependency closure, overlap và evidence; workshop subset hoàn chỉnh, paper A/A* tổng quát hoặc paper độc lập ngang cấp khi thật sự độc lập. Kiểm venue/track và mức phù hợp khoa học; không salami slice, không tự submit, không tăng WIP quá 3. |
 | D36 | Chỉ viết paper + REPRO khi qua G0–G6, không viết lại mỗi vòng. Mọi claim, số liệu, trích dẫn và đánh giá khả năng accept phải trung thực, kiểm toán được. |
 
 ### A9. Chuẩn giá trị khoa học và NeurIPS
@@ -82,7 +82,7 @@
 ### A10. Tối giản ngữ cảnh
 | # | Quy định |
 |---|---|
-| D39 | Chỉ đọc/tìm/lưu thông tin cần cho quyết định nghiên cứu; không thu thập hay lưu quy định chung của Kaggle/nền tảng không liên quan. Chỉ kiểm điểm ràng buộc thiết yếu khi trực tiếp ảnh hưởng tác vụ; giữ kinh nghiệm kỹ thuật, bằng chứng, lỗi và cách sửa. Dùng index/diff, tránh đọc lại và ghi trùng (#63). |
+| D39 | Chỉ đọc, lưu trữ và làm theo thông tin liên quan nhiệm vụ theo [quy tắc #63](working-rules.md#research-relevance). |
 
 ### A11. Vòng lặp nghiên cứu tự chủ
 | # | Quy định |
@@ -106,4 +106,4 @@ Ghi rõ từng số là reported (bảng/trang), reproduced from description (m�
 Định lý có giả thiết, chứng minh, trường hợp biên, phản ví dụ, prior art và kiểm độc lập. Kiểm FP64/Monte Carlo nhỏ hỗ trợ tìm lỗi, không thay proof. Claim empirical/engineering cần thực nghiệm đúng loại, baseline mạnh và freeze; xem [playbook](research-playbook.md).
 
 ### C.4 Phản biện, ghi nhớ và xuất bản
-Kiểm novelty, significance, quality, clarity, evidence, reproducibility và chính sách venue; không đổi score thành xác suất accept. Áp dụng [error learning](error-learning-protocol.md) và [research memory](research-memory-protocol.md); ghi nhận pending và nguồn chưa xét. Mục tiêu A* là khát vọng tích lũy, không phải bảo đảm.
+Kiểm novelty, significance, quality, clarity, evidence và reproducibility; không đổi score thành xác suất accept. Áp dụng [error learning](error-learning-protocol.md) và [research memory](research-memory-protocol.md); ghi nhận pending và nguồn chưa xét. Mục tiêu A* là khát vọng tích lũy, không phải bảo đảm.

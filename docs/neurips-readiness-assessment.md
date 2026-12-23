@@ -35,7 +35,7 @@ Với mỗi central claim và F-ID, trả lời có bằng chứng:
 Dùng [assessment template](../templates/NEURIPS_ASSESSMENT_TEMPLATE.md) trong repo đề tài, lưu các references và ma trận đối chiếu có bằng chứng. Chấm theo nội dung trước khi nhìn rank/decision khi khả thi; không để danh tiếng tác giả/venue hoặc mong muốn của người dùng chi phối. Chỉ tái chạy baseline nếu cần dữ kiện quyết định và chưa có số reported tương thích.
 
 ## 4. Rubric có điểm neo
-Đọc [NeurIPS reviewer guidelines](https://neurips.cc/Conferences/2026/ReviewerGuidelines), [main track handbook](https://neurips.cc/Conferences/2026/MainTrackHandbook), [paper checklist](https://neurips.cc/public/guides/PaperChecklist); xác minh lại đúng năm/track. Nguồn đã kiểm tra ngày 21/12/2026. Bốn trục dưới đây theo form 2026; các mô tả neo là hướng dẫn nội bộ, không phải điểm chính thức của venue.
+Khi cần xác minh rubric, chỉ đọc phần tiêu chí khoa học, dạng đóng góp và thang điểm liên quan trong [NeurIPS reviewer guidelines](https://neurips.cc/Conferences/2026/ReviewerGuidelines), đúng năm/track; tái dùng nguồn đã xác minh nếu không đổi theo [quy tắc #63](working-rules.md#research-relevance). Nguồn đã kiểm tra ngày 21/12/2026. Bốn trục dưới đây theo form 2026; các mô tả neo là hướng dẫn nội bộ, không phải điểm chính thức của venue.
 
 | Trục | 1 — Poor | 2 — Fair | 3 — Good | 4 — Excellent |
 |---|---|---|---|---|
@@ -54,7 +54,7 @@ T70_PASS đòi tất cả:
 - Quality và Clarity ít nhất 3, không còn fatal/major unresolved concern làm suy yếu claim chính, không có UNKNOWN trọng yếu. Tất cả claim chính đủ evidence theo dạng đóng góp, phù hợp scope và reproducible.
 - So với các bài NeurIPS/A* điển hình gần nhất: ít nhất tương xứng về giá trị và mức chặt chẽ ở các trục thiết yếu; có lợi thế khoa học riêng được chứng minh hoặc đóng góp khác đủ ý nghĩa. Đối chiếu A/B/Q1 không được chọn yếu để dễ thắng. Mọi điểm yếu thực chất phải được giải thích hoặc sửa; không cần thắng từng paper/metric.
 - Review mô phỏng median overall >=5, không có reject-level (1–3) chưa giải quyết có căn cứ; mọi borderline 4 và bất đồng trọng yếu được tổng hợp, giải quyết hoặc ghi residual risk. Chỉ cùng model thì ghi giới hạn độc lập. Đánh giá human review nếu có quyền và thực tế.
-- Hoàn tất novelty/overlap, evidence, limitations, venue checklist và G6; không chỉ dựa vào so sánh paper gốc hoặc paper rank B. Nếu panel chưa đủ anchor chính thì T70_INSUFFICIENT_EVIDENCE.
+- Hoàn tất novelty/overlap, evidence, limitations và G6, gồm kiểm bản thảo và gói tái lập; không chỉ dựa vào so sánh paper gốc hoặc paper rank B. Nếu panel chưa đủ anchor chính thì T70_INSUFFICIENT_EVIDENCE.
 
 Nhãn: T70_NOT_MET / T70_INSUFFICIENT_EVIDENCE / PROVISIONAL_T70 / T70_PASS. T70_PASS chỉ nói chuẩn chất lượng tham vọng đã đạt, không chứng minh P(accept)>=0.70. Khi chưa đạt, chỉ ra bottleneck và 1–3 việc có khả năng nâng chất lượng cao nhất, expected information gain và điều kiện dừng. Không thêm thí nghiệm/phức tạp toán vô ích để mua điểm. Giữ nguyên 2–3 ACTIVE.
 

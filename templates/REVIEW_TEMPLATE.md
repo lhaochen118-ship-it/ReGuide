@@ -1,5 +1,5 @@
 # Internal adversarial review · <candidate ID> · <revision>
-Source: [Autonomous Mathematical AI Research Agent](../docs/autonomous-research-agent.md). This is an internal simulation, not an actual conference review. Check current official venue rubric and contribution type. Give each reviewer the same evidence packet without the desired acceptance rate or author assessment.
+Source: [Autonomous Mathematical AI Research Agent](../docs/autonomous-research-agent.md). This is an internal simulation, not an actual conference review. Check the current scientific review criteria relevant to the target venue/year/track and contribution type. Give each reviewer the same evidence packet without the desired acceptance rate or author assessment.
 
 ## Review metadata
 - Manuscript / commit / evidence snapshot:
@@ -16,7 +16,7 @@ Source: [Autonomous Mathematical AI Research Agent](../docs/autonomous-research-
 - Theory: assumptions, proof gaps, counterexamples, scope:
 - Empirical: protocol, baselines, leakage, uncertainty, ablations, missing endpoints, resource fairness:
 - Significance: what changes if the result is correct?
-- Clarity / reproducibility / limitations / ethics / policy:
+- Clarity / reproducibility / limitations / ethics relevant to this study:
 - Contribution-specific evaluation (N/A with reason allowed):
 - Fatal issues (block promotion):
 - Major repairable issues:

@@ -14,12 +14,12 @@ Copy to research/paper-plans/README.md in the topic repository. This is planning
 - Excluded F-IDs: why leave out; future work or alternate paper:
 - Alternative package: focused workshop vs broader A/A* main-track work, or genuinely independent parallel paper(s); what changes substantively:
 - Current evidence maturity, novelty, limitations, strongest reject case:
-- Venue/track/year/rank source actually verified; archival/extension/dual-submission/anonymity policy:
+- Venue/track/year/rank source actually verified; archival status only when relevant to novelty or overlap:
 - Work needed, cost, G0–G6 and active/backlog status:
 - Recommendation rationale; not a promise of acceptance:
 
 ## Overlap / independence matrix
-| P-ID pair | Shared F-IDs / claims / proofs / data / figures | Distinct contribution & audience | Dependency / overlap risk / policy | Keep separate / merge / defer and why |
+| P-ID pair | Shared F-IDs / claims / proofs / data / figures | Distinct contribution & audience | Dependency / overlap risk | Keep separate / merge / defer and why |
 |---|---|---|---|---|
 | | | | | |
 
