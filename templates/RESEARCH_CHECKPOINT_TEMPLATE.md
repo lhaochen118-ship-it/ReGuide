@@ -41,8 +41,8 @@ Copy into research/checkpoints/CP-<unique-id>.md; maintain research/checkpoints/
 - Assigned goal, venue/track, quality gate, acceptance target and actual justified forecast separately:
 - Loop state and pause/success reason; remaining context/budget if observable:
 - Last validated step, exact unfinished next action, current job IDs/status/config hash/output manifest, dependencies and pending sync:
-- On actual runtime resume: restore this cursor, reconcile actual remote/local artifacts, reuse validated results and continue without routine confirmation. No automatic reactivation assumed.
+- On actual runtime resume: restore this cursor, reconcile artifacts and reuse validated results. Continue within the assigned scope and stopping point; preserve WAITING when the user requested a new prompt before the next task. No automatic reactivation assumed.
 
-- Before ending the session: verify goal satisfaction or actual pause constraint; identify independent/pivot alternatives considered and any feasible next action. If a meaningful action remains, execute it now rather than stop after the checkpoint (#67).
+- Before ending the session: verify goal satisfaction or actual pause constraint; identify independent/pivot alternatives considered and any feasible next action. If a meaningful action remains within the authorized scope and stopping point, execute it rather than stop after the checkpoint (#67).
 
 - Connectivity incident/attempts and last verified state; offline tasks completed; deferred remote run IDs and NEXT_RUNS.md links; UNKNOWN submitted jobs; next sensible reconnect check and pending sync. Resume eligible batch only after verification (#68).

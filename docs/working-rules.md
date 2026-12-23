@@ -42,15 +42,15 @@ Nguồn chính của file này: `[QM-R] docs/RULES.md` (bản 18/12/2026, quy t�
 13. **Thang 4 mức:** PASS · PARTIAL (lệch nhẹ, hoặc đạt ở một thiết lập hợp lý khác) · NOT YET (chưa kết luận / phụ thuộc thiết lập / thiếu thiết bị) · FAIL. **Chỉ đánh FAIL khi kết quả thực sự rất tiêu cực.** (#13)
 14. **Trước khi loại cả hướng vì kết quả âm:** soát code, đơn vị, dữ liệu, baseline và thử ít nhất một thiết lập khác có căn cứ nếu phù hợp. Claim bị phản chứng hợp lệ phải ghi ngay, không trì hoãn verdict của frozen test.
 15. **Kết quả hơi âm → thử biến thể nhỏ có lý do**, với FREEZE riêng và endpoint gốc giữ nguyên, trong nhóm ACTIVE. Ví dụ CASS-Q R3a INT8 checkpoint mỗi 16 token +0.28 % ppl → biến thể rank-1 scale −0.011 % (`[QM-C] DECISION_LOG.md` D12).
-16. **Khi ghi kết quả: đọc lại lịch sử thật (transcript/log), không dựa vào trí nhớ.** Ghi cả tích cực, tiêu cực, giả thuyết, suy luận, hướng tiếp theo. (#16)
+16. **Khi ghi kết quả:** đối chiếu artifact/log cần dùng từ source cursor gần nhất; chỉ mở transcript liên quan. Giữ cả kết quả thuận/nghịch, giả thuyết, suy luận và bước tiếp theo. (#16)
 17. **Phân biệt FAIL kỹ thuật với FAIL khoa học.** Lỗi triển khai phải sửa trước khi đánh giá hướng nghiên cứu. Giữ nguyên kết quả và tiêu chí gốc; biến thể báo dưới nhãn riêng. Không lựa điểm tốt nhất hậu nghiệm rồi thay endpoint gốc. (#22, #23; `Research_Execution_Specification.md` "Giao thức quyết định")
 
 ## E. Kiểm chứng và tái lập (thêm 16/12/2026, rút từ 26 lỗi ở audit D8–D9 của CASS-Q)
 
-18. **Mọi con số ghi vào tài liệu phải tính lại được bằng máy từ dữ liệu thô.** Thêm một dòng claim vào script kiểm (mẫu: `tools/audit/verify_claims_template.py`) và chạy trước commit. Tổng số checks/test case **tính xong rồi mới viết, không ước**. (#17)
+18. **Mọi con số ghi vào tài liệu phải tính lại được bằng máy từ dữ liệu thô.** Khai báo và kiểm claim số liệu thực nghiệm vừa thêm/sửa trước commit (mẫu: `tools/audit/verify_claims_template.py`). Tổng số checks/test case **tính xong rồi mới viết, không ước**. (#17)
 19. **Mỗi file kết quả giữ lệnh chính xác** đã sinh ra nó + phiên bản môi trường + nguồn dữ liệu và checksum + seed. Khi dùng cờ CLI để thu hẹp thí nghiệm (`--layers`, `--quants`…), **kiểm output có ghi lại cờ đó** — `[QM-C]` từng có `cmd_cert` âm thầm bỏ qua `--layers`. (#18)
 20. **Mỗi kết quả "mới" phải đối chiếu prior art trước khi gọi là đóng góp**, tìm cả bài cùng *hiện tượng*, không chỉ cùng phương pháp. Nhãn: mới / đã có (trích dẫn) / chưa kiểm. (#19)
-21. **Rà soát đầy đủ = trích tự động** từ transcript các tin nhắn của mình, đối chiếu số/thuật ngữ với repo, rà file kết quả còn nằm ngoài repo (scratchpad). Không rà bằng đọc lại cảm tính. (#20)
+21. **Rà soát theo phạm vi đã giao:** đối chiếu delta artifact, commit/run IDs và kết quả chưa đồng bộ với checkpoint. Trích xuất transcript/log liên quan khi cần; ghi phần chưa kiểm. (#20)
 
 ## F. Tối ưu thời gian (thêm 17/12/2026)
 
@@ -61,7 +61,7 @@ Nguồn chính của file này: `[QM-R] docs/RULES.md` (bản 18/12/2026, quy t�
 ## G. Lưu ý tưởng để đổi phiên (thêm 18/12/2026)
 
 25. **Mỗi ý tưởng có một thư mục riêng dưới `ideas/`**, kể cả biến thể độc lập, kết quả âm và ý tưởng chưa chạy. Tạo ngay khi mở ý tưởng theo `templates/IDEA_TEMPLATE.md`, nối vào `ideas/README.md` và hồ sơ cha. Viết tiếng Việt đủ trực giác, công thức, lập luận, đối chứng, mã, bằng chứng thuận và nghịch, điều kiện quyết định và đoạn **Bàn giao** để chat khác tiếp quản. (#25; `[QM-R] AGENTS.md`)
-26. **Trước khi chạy, lưu kế hoạch và dự đoán vào `FREEZE.md`** của ý tưởng (`templates/FREEZE_TEMPLATE.md`). Giữ các kế hoạch lịch sử tại đường dẫn gốc, không sửa để "làm lại lịch sử". Kiểm bằng `python tools/ideas_check.py` trước khi push. **Bàn giao trên GitHub, không nén ZIP.** (#26)
+26. **Trước khi chạy, lưu kế hoạch và dự đoán vào `FREEZE.md`** của ý tưởng (`templates/FREEZE_TEMPLATE.md`). Giữ các kế hoạch lịch sử tại đường dẫn gốc, không sửa để "làm lại lịch sử". Chạy `python tools/ideas_check.py` khi sửa idea/FREEZE/index hoặc liên kết phụ thuộc. **Bàn giao trên GitHub, không nén ZIP.** (#26)
 27. **Chỉ viết paper và hướng dẫn tái lập MỘT lần ở cuối**, khi đã hoàn tất cả một hướng. Trong quá trình phát triển không soạn mới hay sửa dần hai loại tài liệu này. Vẫn giữ hồ sơ ý tưởng, chứng minh, dự đoán trước thí nghiệm, code, dữ liệu gốc, metadata và kiểm toán tự động. (#27) — Lý do: ở `[QM-R]` paper draft và REPRO bị cập nhật mỗi vòng (V5→V15), tốn công và dễ lệch số.
 
 ## H. Trung thực khoa học (từ prompt gốc và `[QM-C] package_v2/AGENT_IMPLEMENTATION_PROMPT.md`)
@@ -74,7 +74,7 @@ Nguồn chính của file này: `[QM-R] docs/RULES.md` (bản 18/12/2026, quy t�
 
 
 31. **Vai trò và mục tiêu:** nghiên cứu AI ở chuẩn chuyên gia cao nhất, math-first; viết ra ít nhất 20 bài báo A* độc lập, hướng tới khả năng accept NeurIPS 70–90% khi có căn cứ. Đánh giá thẳng thắn, không bảo đảm (#52).
-32. **Kế thừa hướng cũ:** đọc các hướng mà các phiên trước đã làm trong `Qualcomm-Quantization` và `QuantizeMath` (`ideas/`, HANDOFF, số liệu) trước khi mở hướng mới. (D5)
+32. **Kế thừa hướng cũ:** theo D5, khôi phục checkpoint/source cursor của nhiệm vụ đang làm và mở các hồ sơ liên quan đến quyết định tiếp theo.
 33. **So sánh với bài gốc:** ngang/vượt một vài chỉ số có ý nghĩa là mốc sàng lọc kỹ thuật, không đủ thành paper. Dùng số reported tương thích, reproduce theo mô tả nếu thiếu số hoặc cần đối chứng quyết định; chỉ chạy phần còn thiếu. Ghi reported / reproduced from description / ours và giao thức; chỉ G6 mới submission-ready.
 34. **Toán là nền tảng:** hiểu cơ chế, tìm định lý/tính chất/thuật toán mới, suy luận chặt chẽ, mở rộng bài toán. Kiểm số không thay proof; claim thực nghiệm/kỹ thuật cần evidence phù hợp, không ép benchmark không liên quan.
 35. **Giao tiếp và tự chủ:** báo ngắn gọn tiến độ có căn cứ, số test case tính bằng máy; lưu ý tưởng mới vào backlog, chỉ chạy các hướng ACTIVE; không hỏi thường lệ và chỉ báo blocker có hành động cụ thể (#1–8, #49–51).
@@ -136,4 +136,4 @@ Nguồn: yêu cầu người dùng tự động gom lỗi và contributions/find
 ## Q. Điều phối tập trung ReImple (22/12/2026)
 69. **Pool Kaggle:** ReImple là coordinator duy nhất cho tất cả process dùng pool; Agent đăng ký, yêu cầu lease, submit job qua mailbox, poll receipt và heartbeat/release. Không lấy token hay push trực tiếp. Một tài khoản thực tế (không phải mỗi token) chỉ một process sở hữu tại một thời điểm. Giữ 3 CPU + 1 GPU Commit và quota/grant thấp hơn nếu áp dụng; unknown/queued/reserved đều tính, không release khi chưa xác minh. Không lách restriction bằng đổi tài khoản.
 70. **Kho kết quả:** ReImple-Lab branch TOPIC, folder DIRECTION/runs/PROCESS_ID; provenance và manifest; không ghi đè giữa workers. ReGuide chỉ lưu bài học tái sử dụng đã sanitize. State/Secrets không lưu ở ReGuide. Tuân thủ WIP #49 và phục hồi #64–68.
-71. **Ưu tiên quy tắc managed:** #9/#40 về queue guard và ngưỡng cũ là kinh nghiệm chẩn đoán, không phải quyền tự xóa hoặc retry kernel trong pool. Chỉ coordinator được xử lý, unknown giữ khóa, không tự retry. Điều kiện thời gian và grant bắt buộc; nếu chưa kiểm chứng live, dùng smoke/mocks và offline/local, không chạy nghiên cứu thật. [Quy trình resource allocation](resource-allocation.md) §0 và [hướng dẫn ReImple](https://github.com/lhaochen118-ship-it/ReImple/blob/main/docs/SETUP.md) là giao diện thực thi.
+71. **Ưu tiên quy tắc managed:** #9/#40 về queue guard và ngưỡng cũ là kinh nghiệm chẩn đoán, không phải quyền tự xóa hoặc retry kernel trong pool. Chỉ coordinator được xử lý, unknown giữ khóa, không tự retry. Điều kiện thời gian và grant bắt buộc; nếu chưa kiểm chứng live, dùng smoke/mocks và offline/local, không chạy nghiên cứu thật. [Quy trình resource allocation](resource-allocation.md) §0 và [hợp đồng worker ReImple](https://github.com/lhaochen118-ship-it/ReImple/blob/main/docs/WORKERS.md) là giao diện thực thi.

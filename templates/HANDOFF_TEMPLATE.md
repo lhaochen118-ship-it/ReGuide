@@ -6,7 +6,7 @@ Ghi trạng thái hiện hành, bằng chứng và bước tiếp theo để phi
 Bảng TL;DR: thư viện + test · tính hợp lệ · kết quả dương mạnh nhất · kết quả âm mạnh nhất · tiêu chí đã chốt và điểm · batch Kaggle · xác suất accept trung thực.
 
 ## 1. Chỉ thị hiện hành và ràng buộc
-Đánh số từng yêu cầu hiện hành (trích ý chính), tham chiếu ReGuide main và commit nguồn; lịch sử thay đổi giữ trong Git. Nhánh làm việc và nguồn quy tắc vận hành; credential của pool do coordinator giữ.
+Đánh số từng yêu cầu hiện hành (trích ý chính), tham chiếu ReGuide main và commit nguồn; lịch sử thay đổi giữ trong Git. Nhánh làm việc, nguồn quy tắc vận hành và điểm dừng do người dùng giao.
 
 ## 2. Bảng trạng thái một trang
 | Kết quả | Toán học | Kiểm tổng hợp | Kiểm trên mô hình thật | Ghi chú (mới / đã có) |
@@ -37,7 +37,7 @@ Mới nhất ở trên. Chỉ task đủ điều kiện thuộc 2–3 hướng A
 | Đường dẫn | Nội dung |
 
 ## 11. Nhật ký prior art
-Nguyên văn mọi truy vấn web theo thứ tự; tài liệu đã đọc toàn văn / chỉ abstract; lượt đọc thất bại; mối liên hệ reviewer có thể chỉ ra.
+Liên kết hồ sơ prior art đã có; ghi nguồn mới thực sự dùng, độ sâu đọc, kết luận và khoảng trống. Giữ truy vấn/log cần cho tái lập tại nguồn, không chép lại toàn bộ vào handoff.
 
 ## 12. Môi trường, dữ liệu và những gì cố ý không đưa vào repo (kèm lý do)
 
@@ -60,17 +60,17 @@ Nguyên văn mọi truy vấn web theo thứ tự; tài liệu đã đọc toàn
 ## 16. Audit kỹ thuật và bộ nhớ lỗi
 - Tiến độ paper-ready G6 / 20, mục tiêu NeurIPS 70–90% là khát vọng; không tự gán xác suất.
 - Commit ReGuide main đã đọc, incident liên quan đã áp dụng, lỗi mới và root cause/fix/verification/guard.
-- Central main incident path + SHA thật hoặc CENTRAL_SYNC_PENDING và lý do; không ghi secret/tên tài khoản.
+- Central main incident path + SHA thật hoặc CENTRAL_SYNC_PENDING và lý do.
 - Code audit từng chi tiết, reference/regression, tối ưu batch/dual T4, peak memory và throughput; chỗ chưa đo ghi rõ.
-- Slot Kaggle: mỗi tài khoản được phép tối đa 3 CPU Commit + 1 GPU Commit, tính queued/unknown; đối chiếu server/ledger, không ghi tên tài khoản.
+- Slot Kaggle: tối đa 3 CPU Commit + 1 GPU Commit mỗi identity, tính cả reserved/queued/unknown; đối chiếu canonical state/receipt của coordinator, ghi process/job/lease IDs.
 
 ## 17. Checkpoint bộ nhớ khoa học
 - CP-ID mới nhất, phạm vi nguồn thực sự đã xét (commit/run/log/proof), nguồn chưa xét và cursor kế tiếp:
 - Sổ contributions: F-ID mới, updated/merged/invalidated, importance I0–I4, novelty/evidence, dependents và proof/run links:
 - Sổ paper plans: P-ID, central claim, CORE/SUPPORT/APPENDIX, dependency closure, overlap/venue caveats, quyết định và next action:
 - Central incident IDs và SHA thật hoặc CENTRAL_SYNC_PENDING; topic finding/checkpoint commit SHA thật hoặc PROJECT_SYNC_PENDING; read-back/receipt:
-- Kiểm source coverage, IDs, links, số liệu, privacy; delta rỗng nếu không có tri thức mới. Không đoán số, không copy raw findings sang central repo.
-- Lượt sau đọc CP/indices rồi tiếp tục nhóm ACTIVE; checkpoint sau tối đa 3 bước có ý nghĩa hoặc ranh giới an toàn sau 30 phút, sau batch/trước gate/handoff.
+- Kiểm source coverage, IDs, links và số liệu; delta rỗng nếu không có tri thức mới. Findings/raw evidence ở repo đề tài; ReGuide giữ bài học tái sử dụng.
+- Lượt sau đọc checkpoint/source cursor mới nhất và pending receipts; chỉ mở index/hồ sơ đổi hoặc liên quan. Giữ cadence checkpoint 3 bước/30 phút và các mốc batch/gate/handoff.
 
 ## 18. Đánh giá giá trị khoa học và NeurIPS
 - Assessment record, verified reference panel, anchors, significance/originality và evidence; T70 verdict riêng với loại/khoảng forecast hoặc NOT_ESTIMABLE; nguồn chưa đọc và giới hạn. 1–3 hành động nâng chất lượng, chi phí, trigger đánh giá lại.
@@ -80,8 +80,8 @@ Nguyên văn mọi truy vấn web theo thứ tự; tài liệu đã đọc toàn
 - Loop state: RUNNING / PAUSED_CONTEXT / PAUSED_RESOURCE / BLOCKED / QUALITY_READY_TARGET_UNVERIFIED / TARGET_NOT_MET / DONE / USER_STOP; lý do thực tế, điều kiện mở lại.
 - Last completed validated step, exact next unfinished action/command/proof, source cursor, branch/commit, active/backlog IDs, pending sync.
 - Jobs đã submit: ID/tham chiếu không nhạy cảm, trạng thái xác minh, config hash, output/manifest, dependency, slot; không launch lại khi chưa đối chiếu.
-- Khi phiên thực thi tiếp nối, tự khôi phục và chạy bước khả thi tiếp theo không hỏi thường lệ; nếu không có runtime resume, lưu trạng thái và báo giới hạn, không tuyên bố chạy nền.
+- Khi phiên thực thi tiếp nối, khôi phục trong phạm vi và lịch dừng người dùng giao; nếu đã đến điểm chờ prompt thì giữ trạng thái chờ. Khi được phép tiếp tục, chạy bước khả thi tiếp theo không hỏi thường lệ; không giả định runtime tự kích hoạt.
 
-- Kiểm trước khi kết thúc: mục tiêu đã đạt có căn cứ chưa? Còn việc hữu ích khả thi không? Nếu còn, tiếp tục ngay; nếu tạm dừng, ghi giới hạn thật, bằng chứng và các phương án độc lập/pivot đã xét. Không dùng báo cáo hoặc hoàn thành batch làm lý do dừng (#67).
+- Kiểm trước khi kết thúc: mục tiêu đã đạt có căn cứ chưa, còn bước khả thi thuộc phạm vi đang được phép không? Tiếp tục nếu chưa đến điểm dừng người dùng giao; khi tạm dừng ghi lý do, bằng chứng và next action. Không dùng báo cáo hoặc xong batch làm lý do dừng sớm (#67).
 
 - Nếu mất kết nối: số lần thử, lỗi đã ghi, công việc offline tiếp tục, NEXT_RUNS.md với toàn bộ DEFERRED_CONNECTIVITY jobs và UNKNOWN jobs đã submit; trigger kiểm kết nối và batch chạy sau phục hồi (#68).

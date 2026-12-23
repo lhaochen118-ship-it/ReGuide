@@ -52,7 +52,7 @@ Khởi tạo ở **repo nghiên cứu**, không tạo các kết quả giả tro
         README.md
         P-<unique-id>-<slug>.md (khi cần hồ sơ chi tiết)
 
-Tạo ID ổn định, duy nhất trong project (dùng project namespace/ngày/owner hoặc ID đã có để tránh va chạm giữa phiên, không đưa tên tài khoản bí mật). Tên file dùng slug ngắn, không chứa secret. Một finding = một claim hoặc insight có thể tham chiếu độc lập; không chia từng phép biến đổi tầm thường để tăng số lượng. Nhiều biến thể của cùng claim là revision hoặc ID có quan hệ rõ; không ghi đè kết quả cũ. Sổ index xếp hạng theo tầm quan trọng, có tóm tắt một dòng và đường dẫn; proof/experiment đầy đủ nằm ở file gốc.
+Tạo ID ổn định, duy nhất trong project (dùng project namespace/ngày/owner hoặc ID đã có để tránh va chạm giữa phiên). Tên file dùng slug ngắn. Một finding = một claim hoặc insight có thể tham chiếu độc lập; không chia từng phép biến đổi tầm thường để tăng số lượng. Nhiều biến thể của cùng claim là revision hoặc ID có quan hệ rõ; không ghi đè kết quả cũ. Sổ index xếp hạng theo tầm quan trọng, có tóm tắt một dòng và đường dẫn; proof/experiment đầy đủ nằm ở file gốc.
 
 Mẫu: [CHECKPOINTS_INDEX_TEMPLATE](../templates/CHECKPOINTS_INDEX_TEMPLATE.md), [CONTRIBUTIONS_INDEX_TEMPLATE](../templates/CONTRIBUTIONS_INDEX_TEMPLATE.md), [FINDING_TEMPLATE](../templates/FINDING_TEMPLATE.md), [PAPER_PLAN_TEMPLATE](../templates/PAPER_PLAN_TEMPLATE.md). Mỗi dự án có một index chuẩn (hoặc phân vùng rõ và roll-up chung); khi nhiều agent, phân công file/ID, đồng bộ trước commit và hợp nhất có kiểm toán.
 

@@ -31,8 +31,8 @@ Quy trình nghiên cứu đã dùng thật trong QuantizeMath (3 hướng lớn:
 
 ## 2. Rà prior art (quy trình bắt buộc)
 
-1. **Ghi nguyên văn mọi truy vấn web** theo thứ tự (ví dụ 11 truy vấn ở `[QM-G] HANDOFF.md` §11; 16 truy vấn + 6 lượt đọc của subagent ở `[QM-C] research/cassq/PRIOR_ART_AUDIT.md` §8), kể cả lượt đọc thất bại (403, 404, PDF sai bài).
-2. **Đọc toàn văn bài gần nhất**, không dừng ở abstract (dùng subagent + `pdftotext`). Bài chỉ đọc abstract phải ghi "chưa đọc toàn văn". Không đưa PDF vào repo (bản quyền), chỉ trích dẫn.
+1. **Ghi delta prior art:** câu hỏi tìm kiếm, nguồn thực sự dùng, kết luận/độ sâu đọc và khoảng trống chưa kiểm chứng. Lưu truy vấn chính xác khi cần tái lập hoặc chẩn đoán kết quả tìm kiếm; dẫn link log đã có, không chép mọi truy vấn vào mỗi handoff.
+2. **Đọc toàn văn bài gần nhất**, không dừng ở abstract (dùng subagent + `pdftotext`). Bài chỉ đọc abstract phải ghi "chưa đọc toàn văn"; giữ DOI/URL, version và trích dẫn đúng phần đã dùng.
    - **Ghi mức xác minh của từng nguồn** ngay trong bảng prior art: "đọc toàn văn" / "chỉ abstract" / "chỉ trang tổng hợp (không vào được trang arXiv)" / "biết từ trước, chưa kiểm lại trong phiên này". Có mục "Độ sâu đọc (nói thật)" ở đầu báo cáo (`[QM-C] research/cassq/PRIOR_ART_AUDIT.md`).
    - **Lượt tải thất bại cũng ghi lại** (ví dụ SIAM trả HTTP 403; bản PDF eScholarship hoá ra là bài khác) và giữ tiêu chí loại bỏ phụ thuộc vào nguồn đó ở trạng thái **còn mở**, không coi là đã qua (`PRIOR_ART_AUDIT.md`, mục Mathias 1995).
 3. **Tìm theo hiện tượng, không chỉ theo phương pháp** (quy tắc #20). Hai lần bỏ sót có thật:

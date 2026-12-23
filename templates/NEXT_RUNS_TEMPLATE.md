@@ -1,6 +1,6 @@
 # Hàng đợi task ACTIVE và nhật ký quyết định · <hướng>
 
-Lượt chạy tiếp theo tự chạy các mục OPEN đủ điều kiện **chỉ thuộc tối đa 3 hướng ACTIVE đã chọn**, theo dependency và ngân sách; không launch BACKLOG, không dừng hỏi (quy tắc #5, #49–51). Mục đã có kết quả hợp lệ không chạy lại (quy tắc #6, #22).
+Trong phạm vi được phép tiếp tục, tự chạy các mục OPEN đủ điều kiện **chỉ thuộc tối đa 3 hướng ACTIVE đã chọn**, theo dependency và ngân sách; không launch BACKLOG (quy tắc #5, #49–51). Giữ điểm dừng/chờ prompt người dùng giao. Mục đã có kết quả hợp lệ không chạy lại (quy tắc #6, #22).
 
 - Candidate ID / scheduling status: ACTIVE / BACKLOG / PAUSED / BLOCKED:
 - Active IDs của portfolio (tối đa 3) / slot / owner / milestone:
@@ -14,9 +14,9 @@ Lượt chạy tiếp theo tự chạy các mục OPEN đủ điều kiện **ch
 ### A1. <tên>
 - Giả thuyết:
 - Vì sao đáng thử (quan sát nào dẫn tới):
-- Quy trình chính xác (lệnh, job trong generator, cấu hình chỉ phần còn thiếu):
+- Quy trình chính xác (job spec/mailbox, source commit, cấu hình chỉ phần còn thiếu):
 - Tiêu chí kill / success:
-- Chi phí (phút × thiết bị) và tài khoản/kernel dự kiến:
+- Chi phí (phút × thiết bị), process/job ID và dependency cần coordinator cấp:
 - Dự đoán (viết trước):
 
 ---

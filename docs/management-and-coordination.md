@@ -40,7 +40,7 @@ Cấu trúc đã dùng ở `[QM-G] docs/HANDOFF.md` (72 KB) và `[QM-C] research
 8. Hướng tiếp theo xếp theo lợi ích/chi phí + "Hàng đợi task đủ điều kiện thuộc ACTIVE" (mới nhất ở trên, cũ giữ làm lịch sử).
 9. Câu hỏi mở cho người đánh giá.
 10. Bản đồ file.
-11. Nhật ký prior art đầy đủ.
+11. Liên kết hồ sơ prior art, nguồn đã dùng, độ sâu đọc và khoảng trống cần xác minh.
 12. Môi trường, dữ liệu, **những gì cố ý không đưa vào repo và lý do**.
 13. Kiểm toán tính đầy đủ (quy trình cơ học, mục 5 dưới).
 
@@ -60,10 +60,11 @@ Tài liệu handoff **không lặp lại chứng minh**; nó ghi ngữ cảnh, l
 ## 3. Chia việc và điều phối song song
 
 ### 3.1 Theo hướng nghiên cứu / nhánh
-- Mỗi hướng lớn một nhánh riêng: `claude/<topic>` (do phiên tạo) hoặc `research/<line>-v1`. Hai nhánh tham chiếu chéo nhau bằng ghi chú, quy tắc chung dẫn tới cùng nguồn chuẩn (`[QM-C] docs/RULES.md` #5, #12).
+- Theo route hiện hành của ReImple-Lab: một topic là một branch, direction là folder và mỗi process lưu tại `DIRECTION/runs/PROCESS_ID/`. Các nhánh `claude/...` / `research/...` trong ví dụ QuantizeMath là cấu trúc lịch sử, không thay route đã cấp.
 - Đừng để một nhánh chứa dữ liệu không liên quan: 35 bộ dữ liệu tabular từng bị đẩy vào QuantizeMath, sau đó phải chuyển sang repo khác (`claude/elegant-sagan-r990hq`, commit `f8c7e04`).
 
 ### 3.2 Theo tài nguyên
+Các số account/kernel và ngân sách trong ví dụ dưới đây là kết quả lịch sử; capacity và runtime hiện tại lấy từ coordinator/grant.
 - **4 tài khoản Kaggle chạy song song, mỗi kernel dài một tài khoản**; 12 kernel Wave 5 rải trên 4 tài khoản (`[QM-C] DECISION_LOG.md` D12 #6).
 - **Ví dụ đo được (CASS‑Q Wave 5):** 11 + 2 kernel Kaggle CPU/GPU rải trên 4 tài khoản theo **3 + 3 + 3 + 2** (Wave 5) và **1 + 1** (Wave 5b), mỗi kernel 2–4 tiến trình (`par`); hai việc A4 và E2 chạy local cùng lúc. Cả batch mất **92 phút** thời gian thực (từ lần push đầu tới kernel cuối xong), trong khi tổng thời gian từng lệnh trong các `progress.log` là **8.7 giờ** ⇒ tiết kiệm ~**5.7×** thời gian chờ. (Mỗi tiến trình ít luồng hơn, nên đây không phải tăng tốc thuần của một lệnh.) Cách đo: lấy giờ push đầu và giờ kernel cuối dừng, rồi cộng thời gian từng lệnh trong `progress.log` (`[QM-C] reports/WAVE5_REPORT.md`; `REPRODUCE.md` §Wave 5).
 - **Ai chạy job nào:** mapping process/job/identity và lease do coordinator giữ; checkpoint ghi stable IDs để tiếp quản, không xin lại token.
@@ -89,8 +90,7 @@ Tài liệu handoff **không lặp lại chứng minh**; nó ghi ngữ cảnh, l
 
 - Trong lúc chạy: **một dòng** `[#######             ]  35% | kernel-a:RUNNING kernel-b:QUEUED`.
 - Khi xong phần lớn: tích cực/tiêu cực **trên N test case**, ví dụ thật: "Wave 5: 19 test case, 12 PASS, 6 hơi âm, 1 âm, 0 FAIL" (`[QM-C] HANDOFF.md` §0).
-- Chỉ hỏi khi vướng môi trường hoặc cần tài khoản.
-- Chỉ báo blocker có hành động cụ thể; không lặp nhắc setup hoặc cảnh báo chung.
+- Chỉ báo blocker có hành động cụ thể; yêu cầu operator khi thật sự thiếu quyền, không yêu cầu lại tài khoản/setup đã cấu hình.
 
 ---
 
@@ -98,14 +98,14 @@ Tài liệu handoff **không lặp lại chứng minh**; nó ghi ngữ cảnh, l
 
 Người dùng hỏi câu này nhiều lần và **mỗi lần kiểm lại theo trí nhớ đều lộ thêm lỗi** (audit D8: 13 lỗi; D9: 13 lỗi). Từ đó chuyển sang quy trình **cơ học** (`[QM-G] HANDOFF.md` §13, `[QM-C] DECISION_LOG.md` D9–D11, `HANDOFF.md` §10):
 
-1. **Số liệu:** trích tự động mọi số thập phân 3–4 chữ số trong các tài liệu, so với mọi số trong `results/**` (làm tròn 1–4 chữ số). Duy trì `verify_claims.py` (167 claim ở CASS-Q), exit 1 nếu lệch. Thêm claim mỗi khi viết số mới.
+1. **Số liệu:** đối chiếu claim mới/đã đổi với raw results và provenance trong phạm vi kiểm tra. Mở rộng sang kết quả cũ khi lỗi có thể ảnh hưởng chúng; kiểm toán toàn bộ khi được giao. `verify_claims.py` của CASS-Q là ví dụ kiểm cơ học, không phải yêu cầu quét lại mọi số ở mỗi checkpoint.
 2. **File:** đối chiếu inventory và các entrypoint/artifact mới với chỉ mục; handoff dẫn tới nguồn chuẩn, không liệt kê lại từng file đã được chỉ mục.
-3. **Scratchpad:** liệt kê mọi file ngoài repo, phân loại: đã có bản trong repo / cố ý không đưa (lý do) — ví dụ activation 579 MB, cache mô hình 6.1 GB, PDF, thư mục kernel có tên tài khoản, smoke test.
+3. **Scratchpad:** kiểm artifact mới hoặc chưa đồng bộ thuộc nhiệm vụ hiện tại bằng inventory metadata; ghi path/hash, nơi lưu bền vững hoặc lý do chưa lưu. Chỉ mở nội dung khi cần kiểm chứng, không quét lại file ngoài phạm vi.
 4. **Delta từ checkpoint:** đối chiếu yêu cầu mới, quyết định, truy vấn/báo cáo có liên quan và lỗi mới với hồ sơ đã lưu. Chỉ đọc transcript cũ khi source cursor hoặc bằng chứng còn thiếu; không thu thập lại toàn bộ mỗi lượt.
 5. **Phạm vi lưu trữ:** kinh nghiệm tái sử dụng vào ReGuide; raw evidence và kết quả riêng vào repo đề tài.
 6. **Tính cũ (staleness):** TL;DR, bảng trạng thái, NEXT_RUNS có còn đúng không.
-7. **Kết quả Kaggle:** mọi kernel đã tải output về chưa; progress.log có exit 0 cho mọi lệnh.
-8. Kiểm chạy: compile mọi `.py`, `bash -n` mọi `.sh`, chạy test, generator sinh đúng số lượt.
+7. **Kết quả Kaggle:** đối chiếu các job thuộc phạm vi kiểm tra với coordinator receipts, manifest/output và exit codes; giữ jobs UNKNOWN để reconcile.
+8. **Kiểm chạy:** syntax/test cho phần thay đổi và dependency bị ảnh hưởng; kiểm generator khi tác vụ đụng tới nó. Khi được giao audit toàn bộ, mở rộng kiểm tra theo inventory đầy đủ.
 
 ---
 
@@ -115,8 +115,8 @@ Người dùng hỏi câu này nhiều lần và **mỗi lần kiểm lại theo
 - Commit message mô tả *kết quả* chứ không chỉ "update": ví dụ `Fixed-damping baseline (OLMoE, Qwen; 41 test cases) with pre-registered predictions; working rules (docs/RULES.md); batch queue of next runs; progress bar tool` (`[QM-G] d87e18d`), `RULES 21-23: time optimisation, no reruns inside a benchmark, pre-run code review` (`aa0054c`).
 - Kết thúc commit bằng các dòng attribution theo hướng dẫn của phiên.
 - Mỗi kết quả commit kèm **dữ liệu thô** (`.jsonl`, progress log, stdout tail), không chỉ bảng tóm tắt. Lượt hỏng giữ ở `results/.../failed_runs/<mô tả>/`.
-- **Không commit**: token/tên tài khoản, PDF bài báo, activation/cache mô hình (`.gitignore`: `__pycache__/ *.pyc *.npy *.pt act/`), thư mục kernel sinh tự động (có tên tài khoản trong metadata), mã nguồn bị kernel chép vào output.
-- File > 100 MB không lên được GitHub: tách thành `*.part00…` và ghi lệnh ghép + SHA‑256 (PR #1 của QuantizeMath). Tốt hơn: không để dữ liệu lớn trong repo nghiên cứu.
+- Artifact nghiên cứu theo route Lab; tài liệu tái sử dụng ở ReGuide. Cache/scratch tái tạo được chỉ cần dependency, revision và hash liên quan để khôi phục.
+- Artifact lớn dùng kho artifact phù hợp và manifest/hash; cách tách file thành parts từng dùng trong QuantizeMath là lịch sử, không phải quy trình upload mặc định của coordinator.
 - Trước push: kiểm diff, link và các kiểm tra liên quan phần vừa đổi; dùng `python tools/ideas_check.py` khi đổi cấu trúc idea.
 - Không sửa lịch sử tài liệu theo thời điểm (`ROTATION_PREDICTIONS.md`, FREEZE cũ): chỉ thêm mới.
 
@@ -127,7 +127,7 @@ Nguồn: yêu cầu mới của người dùng. Điều phối chung portfolio v
 Mục tiêu ≥20 bài A* hướng NeurIPS 70–90% (không bảo đảm), theo wave 2–3 hướng. Bàn giao có commit chuẩn ReGuide, incident IDs mới, nguyên nhân/fix/test/guard, SHA write-back hoặc CENTRAL_SYNC_PENDING; tra incident liên quan khi thao tác/thông tin thay đổi; tái dùng bài học đã xác minh. Coordinator xác minh slot thực tế 3 CPU Commit + 1 GPU Commit/tài khoản và giữ slot trước push; kiểm từng dòng code và reference trước batch, ghi hiệu năng và độ chính xác. Xem [execution map](execution-map.md), [error learning](error-learning-protocol.md).
 
 ## 9. Checkpoint hai kho và bàn giao
-Mỗi agent ghi insight/sự cố ngay, tự tổng hợp sau tối đa 3 bước có ý nghĩa hoặc ranh giới an toàn sau 30 phút, sau batch/trước gate/chuyển hướng/bàn giao. Coordinator đối chiếu nguồn thực sự đã đọc với F-ID/incident ID, hợp nhất trùng, cập nhật index và dependency/overlap. Ghi lỗi đã sanitize về ReGuide main, findings chỉ về repo chủ đề, cập nhật paper plan. Phân quyền file/ID để nhiều phiên không ghi đè; đọc lại head và reconcile khi có conflict, không force push. Commit từng repo riêng (ReGuide main, repo đề tài trên nhánh được giao), ghi receipt thật sau commit hoặc pending; không giả định transaction xuyên repo. Đọc [research-memory protocol](research-memory-protocol.md) và [checkpoint template](../templates/RESEARCH_CHECKPOINT_TEMPLATE.md). Giữ tối đa 3 ACTIVE, lưu hướng khác cho sau.
+Mỗi agent ghi insight/sự cố ngay, tự tổng hợp sau tối đa 3 bước có ý nghĩa hoặc ranh giới an toàn sau 30 phút, sau batch/trước gate/chuyển hướng/bàn giao. Agent phụ trách hồ sơ đối chiếu nguồn thực sự đã đọc với F-ID/incident ID, hợp nhất trùng, cập nhật index và dependency/overlap. Ghi lỗi đã sanitize về ReGuide main, findings chỉ về repo chủ đề, cập nhật paper plan. Phân quyền file/ID để nhiều phiên không ghi đè; đọc lại head và reconcile khi có conflict, không force push. Commit từng repo riêng (ReGuide main, repo đề tài trên nhánh được giao), ghi receipt thật sau commit hoặc pending; không giả định transaction xuyên repo. Đọc [research-memory protocol](research-memory-protocol.md) và [checkpoint template](../templates/RESEARCH_CHECKPOINT_TEMPLATE.md). Giữ tối đa 3 ACTIVE, lưu hướng khác cho sau.
 
 
 ### Chế độ sinh ý tưởng tùy chọn của người dùng

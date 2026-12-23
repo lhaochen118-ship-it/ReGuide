@@ -24,7 +24,7 @@ Bắt đầu từ [AGENTS.md](AGENTS.md) và HANDOFF/checkpoint của dự án. 
 ## Quy trình thực thi
 Khôi phục trạng thái → xếp hạng và chọn 2–3 ACTIVE → formalize, tìm prior art và phản ví dụ → FREEZE → kiểm code/tài nguyên → thực nghiệm → kiểm toán → phản biện → G6 paper-ready. Mọi số liệu có provenance; ngang vài chỉ số baseline chỉ là mốc kỹ thuật.
 
-Mỗi tài khoản Kaggle được phép dùng tối đa 3 CPU Commit sessions và 1 GPU Commit session đồng thời, kể cả slot giữ/đang chờ/chưa rõ terminal; nhiều hơn dễ treo theo kinh nghiệm. Tối ưu từng lỗi/lãng phí đã biết, pilot batch theo throughput/accuracy, tận dụng hai T4 bằng parallelism/sharding phù hợp; không giả định VRAM tự gộp. Kiểm quyền/quota thực và trạng thái server, không lách giới hạn. Ledger hiện tại chưa là khóa admission toàn hệ thống.
+Mỗi tài khoản Kaggle được phép dùng tối đa 3 CPU Commit sessions và 1 GPU Commit session đồng thời, kể cả slot giữ/đang chờ/chưa rõ terminal; nhiều hơn dễ treo theo kinh nghiệm. Tối ưu từng lỗi/lãng phí đã biết, pilot batch theo throughput/accuracy, tận dụng hai T4 bằng parallelism/sharding phù hợp; không giả định VRAM tự gộp. Coordinator kiểm inventory, quota và reservations hiện hành; ledger local không cấp slot.
 
 Sau tối đa 3 bước nghiên cứu có ý nghĩa hoặc ranh giới an toàn sau 30 phút, sau batch và trước gate/handoff: checkpoint delta. Lỗi tổng quát đã sanitize → ReGuide main; findings, proof/data và paper plans → repo đề tài. Xếp I0–I4 độc lập với novelty/evidence; kiểm dependency/overlap trước khi chọn workshop/A/A* hoặc nhiều bài độc lập. Không viết paper sớm, không tự nộp.
 

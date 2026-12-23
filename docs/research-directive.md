@@ -11,7 +11,7 @@
 | D2 | Chọn **vấn đề giàu tiềm năng**, có thể viết thành paper **vượt bài báo gốc**. |
 | D3 | **Viết ra ít nhất 20 bài báo A* độc lập và hướng tới khả năng accept NeurIPS 70–90%.** Tích lũy qua nhiều đợt; xác suất chỉ ước lượng khi có căn cứ, không bảo đảm. |
 | D4 | **Đánh giá thẳng thắn**, không khiêm tốn hay thận trọng quá mức, để người dùng chọn hội nghị nộp. |
-| D5 | **Kế thừa** các hướng nghiên cứu mà các phiên chat trước đã làm trong `Qualcomm-Quantization` và `QuantizeMath`. Đọc hồ sơ `ideas/`, HANDOFF và số liệu của chúng trước khi mở hướng mới. |
+| D5 | **Kế thừa hướng có liên quan đến nhiệm vụ được giao.** Với hướng tiếp nối `Qualcomm-Quantization`/`QuantizeMath`, dùng HANDOFF/checkpoint và chỉ mở hồ sơ `ideas/` hoặc số liệu cần cho quyết định hiện tại. |
 
 ### A2. Tiêu chí đánh giá kết quả so với bài gốc
 | # | Quy định |
