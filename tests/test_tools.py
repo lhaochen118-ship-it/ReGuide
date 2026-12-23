@@ -266,6 +266,52 @@ class IdeasCheck(Case):
                 result = self.check(self.GOOD, text)
                 self.assertEqual(result.returncode, 0, result.stderr)
 
+    def test_code_spans_reset_after_list_block_boundaries(self):
+        for block in ("# Heading", "***", "---", "<!-- comment -->"):
+            with self.subTest(block=block, outside=True):
+                text = "- item\n" + block + "\n`example\n2. [example](missing.md) `\n"
+                result = self.check(self.GOOD, text)
+                self.assertEqual(result.returncode, 0, result.stderr)
+            with self.subTest(block=block, outside=False):
+                text = "- item\n  " + block + "\n  `example\n2. [real link](missing.md) `\n"
+                result = self.check(self.GOOD, text)
+                self.assertEqual(result.returncode, 1, result.stdout)
+                self.assertIn("missing.md", result.stderr)
+
+    def test_code_spans_close_empty_items_after_blank_lines(self):
+        for marker in ("+", "1."):
+            with self.subTest(empty=marker):
+                text = marker + "\n\n" + " " * (len(marker) + 1) + "`example\n2. [example](missing.md) `\n"
+                result = self.check(self.GOOD, text)
+                self.assertEqual(result.returncode, 0, result.stderr)
+        for text in (
+            "+\n  `example\n2. [real link](missing.md) `\n",
+            "+ item\n\n  `example\n2. [real link](missing.md) `\n",
+            "- parent\n  +\n\n    `example\n2. [real link](missing.md) `\n",
+        ):
+            with self.subTest(retained_parent=text):
+                result = self.check(self.GOOD, text)
+                self.assertEqual(result.returncode, 1, result.stdout)
+                self.assertIn("missing.md", result.stderr)
+
+    def test_code_spans_track_nested_markers_on_one_line(self):
+        for text in (
+            "  1.\n3)   lazy\n3) 2. text `\n   2.   [real link](missing.md) `\n",
+            "3) 2. text `\n   2. [real link](missing.md) `\n",
+            "- - `example\n  2. [real link](missing.md) `\n",
+        ):
+            with self.subTest(broken=text):
+                result = self.check(self.GOOD, text)
+                self.assertEqual(result.returncode, 1, result.stdout)
+                self.assertIn("missing.md", result.stderr)
+        for text in (
+            "- - `example\n    2. [example](missing.md)\n    `\n",
+            "text `\n2. - [example](missing.md) `\n",
+        ):
+            with self.subTest(code=text):
+                result = self.check(self.GOOD, text)
+                self.assertEqual(result.returncode, 0, result.stderr)
+
 
 class KaggleWatchers(Case):
     def setUp(self):

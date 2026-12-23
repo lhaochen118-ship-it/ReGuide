@@ -17,47 +17,77 @@ HEADINGS = ("Trực giác", "Công thức", "Bằng chứng", "Thực thi", "Đi
 
 
 def without_code_spans(text):
-    """Mask spans within paragraphs/list items, not across separate list items.
+    """Mask spans within paragraphs/list items, not across separate blocks.
 
-    This bounded pass handles ordinary unquoted list markers and indentation;
-    it is not a full CommonMark container/block parser.
+    Handle ordinary unquoted list markers, including markers nested on one
+    line, and reset their context at ATX headings, thematic breaks and complete
+    one-line HTML comments. This is not a full CommonMark block parser.
     """
     span = re.compile(r"(?<!`)(`+)(?!`)(?:(?!\n[ \t]*\n)[\s\S])*?(?<!`)\1(?!`)")
-    output, paragraph, items = [], [], []  # items: content column of each open list item
+    marker_re = re.compile(r"^( *)([-+*]|[0-9]{1,9}[.)])(?:( +)(.*)|$)")
+    output, paragraph, items = [], [], []  # content column of each open item
+    empty_item = False
 
     def flush():
         output.append(span.sub("``", "".join(paragraph)))
         paragraph.clear()
 
+    def block_boundary(content):
+        return (re.match(r"#{1,6}(?:[ \t]|$)", content)
+                or re.fullmatch(r"(?:\*[ \t]*){3,}|(?:-[ \t]*){3,}|(?:_[ \t]*){3,}", content)
+                or (content.startswith("<!--") and "-->" in content))
+
     for line in text.splitlines(keepends=True):
         if not line.strip():
             flush()
+            if empty_item:
+                # A blank line closes an item with no blocks; keep its parents.
+                items.pop()
+            empty_item = False
             output.append(line)
             continue
+        empty_item = False
         expanded = line.rstrip("\r\n").expandtabs(4)
         indent = len(expanded) - len(expanded.lstrip(" "))
-        marker = re.match(r"^( *)([-+*]|[0-9]{1,9}[.)])(?:( +)(.*)|$)", expanded)
+        parents = [end for end in items if end <= indent]
+        base = parents[-1] if parents else 0
+        if indent - base <= 3 and block_boundary(expanded[indent:]):
+            flush()
+            items = parents
+            output.append(span.sub("``", line))
+            continue
+        marker = marker_re.match(expanded)
         if marker:
             token = marker[2]
             ordered = token[0].isdigit()
-            parents = [end for end in items if end <= indent]
-            base = parents[-1] if parents else 0
-            # Outside an open item, any marker starts a new item, even one of another list type.
-            # Within the same item, an empty or non-1 ordered marker cannot interrupt a paragraph.
             leaves_item = len(parents) < len(items)
             interrupts = bool(marker[4]) and (not ordered or int(token[:-1]) == 1)
             if indent - base <= 3 and (not paragraph or leaves_item or interrupts):
                 flush()
-                padding = len(marker[3]) if marker[4] else 1
-                content = indent + len(token) + (padding if padding <= 4 else 1)
-                items = parents + [content]
-                if not marker[4]:
-                    # An empty item opens no paragraph, so an unindented next line is outside it.
-                    output.append(line)
-                    continue
-        elif not paragraph:
-            # An unindented paragraph after a blank line leaves the old list.
-            items = [end for end in items if end <= indent]
+                items = parents
+                offset = 0
+                while marker:
+                    padding = len(marker[3]) if marker[4] else 1
+                    content = offset + len(marker[1]) + len(marker[2]) + (padding if padding <= 4 else 1)
+                    items.append(content)
+                    if not marker[4]:
+                        output.append(line)
+                        empty_item = True
+                        break
+                    tail = expanded[content:]
+                    nested_indent = len(tail) - len(tail.lstrip(" "))
+                    if nested_indent <= 3 and block_boundary(tail[nested_indent:]):
+                        output.append(span.sub("``", line))
+                        break
+                    marker = marker_re.match(tail) if nested_indent <= 3 else None
+                    if marker:
+                        # A new item's first block may itself be another list.
+                        offset = content
+                        continue
+                    paragraph.append(line)
+                continue
+        if not paragraph:
+            items = parents
         paragraph.append(line)
     flush()
     return "".join(output)
