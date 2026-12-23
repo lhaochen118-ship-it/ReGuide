@@ -244,6 +244,8 @@ class IdeasCheck(Case):
             "   1. first stray `\n2. [real link](missing.md) `\n",
             " * first stray `\n2. [real link](missing.md) `\n",
             "- parent\n    - first stray `\n   +\n     [real link](missing.md) `\n",
+            # Spaces after an empty marker do not widen its item.
+            "+   \n   first `\n2.   [real link](missing.md) `\n",
         ):
             with self.subTest(broken=text):
                 result = self.check(self.GOOD, text)
