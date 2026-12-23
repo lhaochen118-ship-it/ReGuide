@@ -85,28 +85,45 @@ def tarball(include, data):
     return base64.b64encode(buf.getvalue()).decode()
 
 
+def strings(job, key):
+    values = job.get(key, [])
+    if not isinstance(values, (list, tuple)) or any(not isinstance(value, str) for value in values):
+        raise SystemExit(f"{key} must be a list of strings")
+    return list(values)
+
+
 def build(name, job, user):
+    if not isinstance(job, dict):
+        raise SystemExit(f"{name}: job must be a dictionary")
     mode = job.get("mode", "cmds")
     for key in ("cmds", "pip", "include", "data"):
-        if not isinstance(job.get(key) or [], (list, tuple)):
-            raise SystemExit(f"{key} must be a list")   # a string would be split into characters
+        strings(job, key)   # neither a string nor non-string entries are valid command/path lists
     fn = name.replace("-", "_") + ".py"
     if mode == "script":
+        if not isinstance(job.get("script"), str) or not isinstance(job.get("job"), dict):
+            raise SystemExit("script mode needs a script path and a job dictionary")
         src = open(os.path.join(ROOT, job["script"]), encoding="utf-8").read()
         # __import__ needs no "import json" line, which could not be inserted before a __future__ import.
-        code = src.replace(PLACEHOLDER, "JOB = __import__('json').loads(" + repr(json.dumps(job["job"])) + ")")
+        code = src.replace(PLACEHOLDER, "JOB = __import__('json').loads(" + repr(json.dumps(job["job"], allow_nan=False)) + ")")
         if code == src:
             raise SystemExit(f"{job['script']} lacks the line: {PLACEHOLDER}")
         n = len(job["job"].get("runs", [])) or 1
     elif mode == "cmds":
-        tar = tarball(job.get("include", []), job.get("data", []))
+        if "cmds" not in job:
+            raise SystemExit("cmds mode needs a command list")
         par = job.get("par", 1)
         if not isinstance(par, int) or isinstance(par, bool) or par < 1:
             raise SystemExit("par must be an integer at least 1")
-        env = {k: str(v) for k, v in job.get("env", {}).items()}
+        raw_env = job.get("env", {})
+        if not isinstance(raw_env, dict) or any(not isinstance(k, str) or not k or "=" in k or "\0" in k for k in raw_env):
+            raise SystemExit("env must be a dictionary of valid environment variable names")
+        env = {k: str(v) for k, v in raw_env.items()}
+        if any("\0" in value for value in env.values()):
+            raise SystemExit("env values cannot contain NUL")
         reserved = {"QQ_DATA", "OUT", "PYTHONUNBUFFERED", "QQ_THREADS"} & env.keys()
         if reserved:
             raise SystemExit("env cannot override runner keys: " + ", ".join(sorted(reserved)))
+        tar = tarball(job.get("include", []), job.get("data", []))
         # Python literals, not JSON: JSON writes true/null and splits characters outside the BMP.
         code = f"TAR = {tar!r}\nCMDS = {list(job['cmds'])!r}\nPAR = {par}\nPIP = {list(job.get('pip', []))!r}\nENV = {env!r}\n" + RUNNER
         n = len(job["cmds"])
@@ -123,13 +140,24 @@ def main():
     ap.add_argument("names", nargs="*", help="jobs to build (default: all)")
     a = ap.parse_args()
     jobs = runpy.run_path(a.jobs)["JOBS"]
+    if not isinstance(jobs, dict):
+        sys.exit("JOBS must be a dictionary")
+    prepared = []
     for name in a.names or list(jobs):
+        if not isinstance(name, str) or name in ("", ".", "..") or any(c in name for c in "/\\\0"):
+            sys.exit("job names must be single nonempty folder names")
+        if name not in jobs:
+            sys.exit(f"unknown job: {name}")
         job = jobs[name]
         fn, code, n = build(name, job, a.user)
+        for key in ("gpu", "internet"):
+            if key in job and not isinstance(job[key], bool):
+                sys.exit(f"{name}: {key} must be a boolean")
         acc = job.get("accelerator", "t4" if job.get("gpu") else "cpu")  # cpu | t4 (T4 x2) | rtx (RTX PRO 6000)
-        # Every check comes before the first write: new code must never sit beside older metadata.
         if acc not in ("cpu", "t4", "rtx"):
             sys.exit(f"{name}: unknown accelerator {acc}")
+        if job.get("machine_shape") is not None and not isinstance(job["machine_shape"], str):
+            sys.exit(f"{name}: machine_shape must be a string")
         shape = {"cpu": "", "t4": "NvidiaTeslaT4", "rtx": job.get("machine_shape") or os.environ.get("RTX_MACHINE_SHAPE", "")}[acc]
         if acc == "rtx" and not shape:
             sys.exit(f"{name}: rtx needs machine_shape from the approved grant; pool RTX jobs go through the ReImple "
@@ -140,17 +168,22 @@ def main():
                     is_private=True, enable_gpu=acc != "cpu", enable_tpu=False,
                     # RTX grant kernels run offline: weights/data come from an asset kernel via kernel_sources
                     enable_internet=bool(job.get("internet", acc != "rtx")),
-                    dataset_sources=job.get("dataset_sources", []), kernel_sources=job.get("kernel_sources", []),
-                    competition_sources=job.get("competition_sources", []), model_sources=job.get("model_sources", []))
+                    dataset_sources=strings(job, "dataset_sources"), kernel_sources=strings(job, "kernel_sources"),
+                    competition_sources=strings(job, "competition_sources"), model_sources=strings(job, "model_sources"))
         if shape:
             meta["machine_shape"] = shape
+        metadata = json.dumps(meta, indent=1, allow_nan=False)
+        prepared.append((name, fn, code, metadata, n, acc, job.get("mode") == "script"))
+    # Prepare and serialize the entire selection before changing any generated artifact. Invalid input in a later
+    # job must not replace an earlier job's files. Filesystem failures during writes remain ordinary I/O errors.
+    for name, fn, code, metadata, n, acc, is_script in prepared:
         d = os.path.join(a.outdir, name)
         os.makedirs(d, exist_ok=True)
         with open(os.path.join(d, fn), "w", encoding="utf-8") as f:
             f.write(code)
-        with open(os.path.join(d, "kernel-metadata.json"), "w") as f:
-            json.dump(meta, f, indent=1)
-        print(f"{d}: {n} {'runs' if job.get('mode') == 'script' else 'commands'} [{acc}]")
+        with open(os.path.join(d, "kernel-metadata.json"), "w", encoding="utf-8") as f:
+            f.write(metadata)
+        print(f"{d}: {n} {'runs' if is_script else 'commands'} [{acc}]")
 
 
 if __name__ == "__main__":
