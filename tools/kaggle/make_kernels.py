@@ -88,7 +88,7 @@ def tarball(include, data):
 def build(name, job, user):
     mode = job.get("mode", "cmds")
     for key in ("cmds", "pip", "include", "data"):
-        if not isinstance(job.get(key, []), (list, tuple)):
+        if not isinstance(job.get(key) or [], (list, tuple)):
             raise SystemExit(f"{key} must be a list")   # a string would be split into characters
     fn = name.replace("-", "_") + ".py"
     if mode == "script":

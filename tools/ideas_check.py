@@ -47,7 +47,7 @@ def check():
         if {".git", "node_modules", ".venv", "venv"} & set(p.relative_to(ROOT).parts):
             continue
         # Links shown as code are examples. Reference definitions ([id]: path) are links too.
-        text = re.sub(r"^ {0,3}(`{3,}|~{3,}).*?^ {0,3}\1[`~]*[ \t]*$", "", p.read_text(encoding="utf-8"), flags=re.M | re.S)
+        text = re.sub(r"^ {0,3}(`{3,}(?=[^`\n]*$)|~{3,}).*?^ {0,3}\1[`~]*[ \t]*$", "", p.read_text(encoding="utf-8"), flags=re.M | re.S)
         text = re.sub(r"(`+)(?!`)[^\n]*?(?<!`)\1(?!`)", "``", text)
         for href in (re.findall(r"\[[^\]\n]+\]\(((?:[^()\n]|\([^()\n]*\))+)\)", text)
                      + re.findall(r"^ {0,3}\[(?!\^)[^\]\n]+\]:[ \t]*(\S+)[ \t]*(?:[\"'(].*)?$", text, re.M)):

@@ -193,6 +193,7 @@ class IdeasCheck(Case):
     def test_reference_links_are_checked_and_code_is_not(self):
         self.write("a_(b).md", "x")
         self.assertEqual(self.check(self.GOOD, "[q](a_(b).md) `[t](missing.md)`\n\n```\n[t](missing.md)\n```\n\n[^1]: footnote\n[note]: plain text\n").returncode, 0)
+        self.assertEqual(self.check(self.GOOD, "```a``` [t](missing.md)\n\n```\ncode\n```\n").returncode, 1)
         r = self.check(self.GOOD, "[r][z]\n\n[z]: missing.md\n")
         self.assertEqual(r.returncode, 1)
         self.assertIn("missing.md", r.stderr)
@@ -342,6 +343,7 @@ class MakeKernels(Case):
             self.assertEqual({p.name: p.read_bytes() for p in (self.dir / "out/j").iterdir()}, before)
 
     def test_a_string_is_not_split_into_one_character_commands(self):
+        self.assertEqual(self.build({"ok": dict(cmds=["true"], data=None)}).returncode, 0)
         for bad in (dict(cmds="python a.py"), dict(cmds=["true"], pip="numpy")):
             self.assertNotEqual(self.build({"j": bad}).returncode, 0)
 
