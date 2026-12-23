@@ -80,12 +80,17 @@ def main(a):
         acc, k, kind, est = a[1:5]
         if any(c in acc + k for c in "\t\n/"):
             raise SystemExit("account and kernel are plain names")
-        assert kind in ("cpu", "t4", "rtx"), kind
+        if kind not in ("cpu", "t4", "rtx"):
+            raise SystemExit(f"invalid kind: {kind}")
+        hours(est)
         g = "cpu" if kind == "cpu" else "gpu"
         with lock():
+            rs = rows()
+            if any(r[1:3] == [acc, k] and r[5] == "running" for r in rs):
+                print(f"DUPLICATE: {acc}/{k} is already reserved; reconcile before another push"); return 2
             if summary([acc])[acc][g] >= MAX[g]:
                 print(f"FULL: {acc} already has {MAX[g]} running {g} kernel(s); do not push"); return 2
-            save(rows() + [[dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"), acc, k, kind, hours(est), "running", ""]])
+            save(rs + [[dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"), acc, k, kind, est, "running", ""]])
     elif cmd == "done":
         k, real = a[1:3]
         acc, _, name = k.rpartition("/")
@@ -100,9 +105,12 @@ def main(a):
         for acc, s in sorted(summary().items()):
             print(f"{acc}\tcpu {s['cpu']}/{MAX['cpu']}\tgpu {s['gpu']}/{MAX['gpu']}\tgpu_h_week {s['gpu_h']:.1f}/{QUOTA_H:g}")
     elif cmd == "pick":
-        kind, est = a[1], float(a[2])
+        kind, est = a[1], float(hours(a[2]))
+        if kind not in ("cpu", "t4", "rtx"):
+            raise SystemExit(f"invalid kind: {kind}")
         g = "cpu" if kind == "cpu" else "gpu"
-        cand = [(acc, s) for acc, s in summary(a[3:]).items() if s[g] < MAX[g]
+        allowed = set(a[3:])
+        cand = [(acc, s) for acc, s in summary(a[3:]).items() if (not allowed or acc in allowed) and s[g] < MAX[g]
                 and (g == "cpu" or s["gpu_h"] + est <= QUOTA_H or kind == "rtx")]
         if not cand:
             print("NONE (all accounts full: wait, or ask the user for another account)"); return 2

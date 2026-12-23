@@ -21,8 +21,8 @@ The jobs file is a Python file that defines JOBS = {name: job}. A job is either
       `include` paths are relative to the repo root; `data` files are read from $QQ_DATA (required if data is used)
       and land in data/ inside the kernel; the kernel exports QQ_DATA=<that dir>, QQ_THREADS and OUT=/kaggle/working/out.
 
-Rules learned the hard way (docs/kaggle-compute-guide.md): one long kernel per account; queued > 10 min -> delete and
-push again; keep kernel folders (they contain the account name) out of git; each job writes results incrementally.
+Historical packaging helper, not a pool admission or submit entrypoint. ReImple reconciles queued/unknown jobs;
+do not delete or retry them here. Keep generated kernel folders out of git; each job writes results incrementally.
 """
 import argparse
 import sys
@@ -44,7 +44,9 @@ def log(m):
     LOG.write(time.strftime("%H:%M:%S ") + m + "\n"); LOG.flush(); print(m, flush=True)
 if PIP:
     rc = subprocess.run([sys.executable, "-m", "pip", "install", "-q", *PIP], check=False).returncode
-    if rc: log(f"PIP INSTALL FAILED with exit {rc}: commands run with the image's packages")
+    if rc:
+        log(f"PIP INSTALL FAILED with exit {rc}: commands not run")
+        raise SystemExit(rc)
 W = "/kaggle/working/code"; os.makedirs(W, exist_ok=True)
 tarfile.open(fileobj=io.BytesIO(base64.b64decode(TAR))).extractall(W)
 env = dict(os.environ, QQ_DATA=W + "/data", OUT=OUT, PYTHONUNBUFFERED="1",
@@ -95,10 +97,13 @@ def build(name, job, user):
         n = len(job["job"].get("runs", [])) or 1
     elif mode == "cmds":
         tar = tarball(job.get("include", []), job.get("data", []))
-        par = int(job.get("par", 1))
-        if par < 1:
-            raise SystemExit("par must be at least 1")
+        par = job.get("par", 1)
+        if not isinstance(par, int) or isinstance(par, bool) or par < 1:
+            raise SystemExit("par must be an integer at least 1")
         env = {k: str(v) for k, v in job.get("env", {}).items()}
+        reserved = {"QQ_DATA", "OUT", "PYTHONUNBUFFERED", "QQ_THREADS"} & env.keys()
+        if reserved:
+            raise SystemExit("env cannot override runner keys: " + ", ".join(sorted(reserved)))
         # Python literals, not JSON: JSON writes true/null and splits characters outside the BMP.
         code = f"TAR = {tar!r}\nCMDS = {list(job['cmds'])!r}\nPAR = {par}\nPIP = {list(job.get('pip', []))!r}\nENV = {env!r}\n" + RUNNER
         n = len(job["cmds"])

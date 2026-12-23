@@ -10,6 +10,7 @@ A claim = (where it is quoted, description, quoted value, relative tolerance for
 """
 import glob
 import json
+import math
 import os
 import statistics as st
 import sys
@@ -24,7 +25,16 @@ RES = os.path.join(ROOT, "results")          # raw *.jsonl files live here (recu
 
 def rows(rel):
     p = os.path.join(RES, rel)
-    return [json.loads(l) for l in open(p, encoding="utf-8") if l.strip()] if os.path.exists(p) else None
+    if not os.path.exists(p):
+        return None
+    with open(p, encoding="utf-8") as handle:
+        return [json.loads(l) for l in handle if l.strip()]
+
+
+def finite_number(value, label):
+    if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value):
+        raise ValueError(f"{label} must be a finite number")
+    return value
 
 
 def pick(rel, key, **match):
@@ -33,6 +43,9 @@ def pick(rel, key, **match):
     if rs is None:
         return None
     v = [r[key] for r in rs if all(r.get(k) == x for k, x in match.items()) and r.get(key) is not None]
+    for value in v:
+        if isinstance(value, float) and not math.isfinite(value):
+            raise ValueError(f"non-finite {key} in {rel}")
     return v[0] if len(v) == 1 else (st.median(v) if v else None)
 
 
@@ -47,9 +60,15 @@ def count_wins(rel, key, new, base, lower_is_better=True, by=("model", "bits", "
     idx = {}
     for r in rs:
         d, m = idx.setdefault(tuple(r.get(k) for k in by), {}), r.get("method")
-        if m in (new, base) and d.setdefault(m, r.get(key)) != r.get(key):
-            raise ValueError(f"conflicting rows for {m} {dict(zip(by, (r.get(k) for k in by)))}")
+        if m in (new, base):
+            value = r.get(key)
+            if value is not None:
+                finite_number(value, f"{key} for {m}")
+            if d.setdefault(m, value) != value:
+                raise ValueError(f"conflicting rows for {m} {dict(zip(by, (r.get(k) for k in by)))}")
     pairs = [(d[new], d[base]) for d in idx.values() if d.get(new) is not None and d.get(base) is not None]
+    if not pairs:
+        return None
     wins = sum((a < b) if lower_is_better else (a > b) for a, b in pairs)
     return f"{wins}/{len(pairs)}"
 
@@ -69,18 +88,29 @@ def main():
     bad = 0
     for where, desc, quoted, rtol, fn in CLAIMS:
         try:
-            got, error = fn(), None
+            got = fn()
+            if got is None:
+                status = "MISSING"
+            elif isinstance(quoted, str):
+                if isinstance(got, float) and not math.isfinite(got):
+                    raise ValueError("recomputed value must be finite")
+                status = "OK" if str(got) == quoted else "MISMATCH"
+            elif isinstance(quoted, bool):
+                status = "OK" if type(got) is bool and got == quoted else "MISMATCH"
+            else:
+                finite_number(quoted, "quoted value")
+                finite_number(got, "recomputed value")
+                finite_number(rtol, "relative tolerance")
+                if rtol < 0:
+                    raise ValueError("relative tolerance must be nonnegative")
+                # Finite inputs can still overflow both sides of the unscaled comparison.
+                scale = max(abs(got), abs(quoted), 1e-300)
+                difference = abs(got / scale - quoted / scale)
+                tolerance = rtol * (max(abs(quoted), 1e-300) / scale)
+                status = "OK" if difference <= tolerance else "MISMATCH"
         except Exception as e:   # one broken claim must not hide the others
-            got, error = f"{type(e).__name__}: {e}", True
-        if error:
-            status, bad = "ERROR", bad + 1
-        elif got is None:
-            status, bad = "MISSING", bad + 1
-        elif isinstance(quoted, str):
-            status = "OK" if str(got) == quoted else "MISMATCH"
-        else:
-            status = "OK" if abs(got - quoted) <= rtol * max(abs(quoted), 1e-300) else "MISMATCH"
-        bad += status == "MISMATCH"
+            got, status = f"{type(e).__name__}: {e}", "ERROR"
+        bad += status != "OK"
         print(f"{status:8s} {where} | {desc} | quoted {quoted} | recomputed {got}")
     print(f"{len(CLAIMS) - bad}/{len(CLAIMS)} claims OK; {total_jsonl_files()} raw jsonl files under results/")
     sys.exit(1 if bad else 0)

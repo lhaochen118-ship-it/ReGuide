@@ -107,6 +107,37 @@ class VerifyClaims(Case):
         self.assertIn("ERROR", r.stdout)
         self.assertIn("1/2 claims OK", r.stdout)
 
+    def test_nonfinite_pairs_and_numeric_claims_are_not_valid_evidence(self):
+        r = self.claims('("d", "infinite pair", "0/1", 0, lambda: count_wins("a/r.jsonl", "ppl", "new", "base")),'
+                        '("d", "infinite quote", float("inf"), .001, lambda: 1.0),'
+                        '("d", "infinite tolerance", 1.0, float("inf"), lambda: 2.0),',
+                        [dict(self.ROWS[0], ppl=float("inf")), self.ROWS[1]])
+        self.assertEqual(r.returncode, 1, r.stdout)
+        self.assertIn("0/3 claims OK", r.stdout)
+
+    def test_comparison_errors_do_not_hide_later_claims(self):
+        r = self.claims('("d", "wrong type", 2.0, 0, lambda: "bad"),'
+                        '("d", "later valid claim", 1.0, 0, lambda: 1.0),', self.ROWS)
+        self.assertEqual(r.returncode, 1)
+        self.assertIn("ERROR", r.stdout)
+        self.assertIn("later valid claim", r.stdout)
+        self.assertIn("1/2 claims OK", r.stdout)
+
+    def test_finite_operands_cannot_pass_via_derived_infinity(self):
+        r = self.claims('("d", "overflowing difference", sys.float_info.max, 1.5, lambda: -sys.float_info.max),'
+                        '("d", "valid boundary", sys.float_info.max, 2.0, lambda: -sys.float_info.max),'
+                        '("d", "exact large value", sys.float_info.max, 0, lambda: sys.float_info.max),', self.ROWS)
+        self.assertEqual(r.returncode, 1, r.stdout)
+        self.assertIn("MISMATCH d | overflowing difference", r.stdout)
+        self.assertIn("2/3 claims OK", r.stdout)
+
+    def test_empty_or_unpaired_file_is_missing_evidence(self):
+        for rows in ([], [self.ROWS[0]]):
+            with self.subTest(rows=rows):
+                r = self.claims('("d", "empty pair", "0/0", 0, lambda: count_wins("a/r.jsonl", "ppl", "new", "base")),', rows)
+                self.assertEqual(r.returncode, 1, r.stdout)
+                self.assertIn("MISSING", r.stdout)
+
 
 class IdeasCheck(Case):
     GOOD = "# x\n" + "".join(f"\n## {h}\ntext\n" for h in
@@ -206,6 +237,27 @@ class Ledger(Case):
         self.assertIn("a\tcpu 0/3", s)
         self.assertIn("b\tcpu 1/3", s)
 
+    def test_pick_respects_explicit_candidate_accounts(self):
+        self.assertEqual(self.led("add", "old-account", "old-job", "cpu", "1").returncode, 0)
+        self.assertEqual(self.led("done", "old-account/old-job", "0.5").returncode, 0)
+        self.assertEqual(self.led("add", "chosen-account", "busy", "cpu", "1").returncode, 0)
+        r = self.led("pick", "cpu", "1", "chosen-account")
+        self.assertEqual((r.returncode, r.stdout.strip()), (0, "chosen-account"), r.stderr)
+
+    def test_duplicate_running_kernel_is_refused_without_mutation(self):
+        self.assertEqual(self.led("add", "a", "k", "cpu", "1").returncode, 0)
+        before = (self.dir / "l.tsv").read_bytes()
+        for kind, est in (("cpu", "1"), ("t4", "2")):
+            with self.subTest(kind=kind):
+                self.assertNotEqual(self.led("add", "a", "k", kind, est).returncode, 0)
+                self.assertEqual((self.dir / "l.tsv").read_bytes(), before)
+        self.assertEqual(self.led("done", "a/k", "0.5").returncode, 0)
+
+    def test_pick_rejects_invalid_kind_or_hours(self):
+        for kind, est in (("bogus", "1"), ("cpu", "-1"), ("cpu", "nan"), ("cpu", "inf"), ("t4", "-99")):
+            with self.subTest(kind=kind, hours=est):
+                self.assertNotEqual(self.led("pick", kind, est, "a").returncode, 0)
+
     def test_invalid_hours_are_rejected_before_they_corrupt_the_file(self):
         for h in ("x", "-1", "nan"):
             self.assertNotEqual(self.led("add", "a", "k", "t4", h).returncode, 0, h)
@@ -259,7 +311,31 @@ class MakeKernels(Case):
         self.assertEqual((r.returncode, r.stdout), (0, "None\n"), r.stderr)
 
     def test_invalid_parallelism_is_rejected_at_build_time(self):
-        self.assertNotEqual(self.build({"job": dict(cmds=["true"], par=0)}).returncode, 0)
+        for par in (0, -1, 1.5, True):
+            with self.subTest(par=par):
+                self.assertNotEqual(self.build({"job": dict(cmds=["true"], par=par)}).returncode, 0)
+
+    def test_reserved_environment_keys_fail_at_build_time(self):
+        for key in ("OUT", "QQ_DATA", "QQ_THREADS", "PYTHONUNBUFFERED"):
+            with self.subTest(key=key):
+                r = self.build({"job": dict(cmds=["true"], env={key: "override"})})
+                self.assertNotEqual(r.returncode, 0)
+                self.assertIn(key, r.stderr)
+
+    def test_failed_pinned_install_stops_before_any_command(self):
+        r = self.build({"job": dict(cmds=["echo SHOULD_NOT_RUN"], pip=["fake-pinned-package==1.2.3"])})
+        self.assertEqual(r.returncode, 0, r.stderr)
+        code = (self.dir / "out/job/job.py").read_text(encoding="utf-8").replace("/kaggle/working", str(self.dir / "w")).replace("time.sleep(5)", "time.sleep(0.01)")
+        self.write("run.py", code)
+        self.write("wrapper.py", "import runpy, subprocess\n"
+                   "def failed_install(args, **kwargs):\n"
+                   "    assert args[1:4] == ['-m', 'pip', 'install']\n"
+                   "    return subprocess.CompletedProcess(args, 7)\n"
+                   "subprocess.run = failed_install\nrunpy.run_path('run.py', run_name='__main__')\n")
+        r = self.run_cmd(sys.executable, "wrapper.py")
+        self.assertEqual(r.returncode, 7, r.stdout + r.stderr)
+        self.assertFalse((self.dir / "w/out/cmd1.stdout").exists())
+        self.assertIn("PIP INSTALL FAILED", (self.dir / "w/progress.log").read_text())
 
 
 if __name__ == "__main__":
