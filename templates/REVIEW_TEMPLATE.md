@@ -49,6 +49,6 @@ Source: [Autonomous Mathematical AI Research Agent](https://github.com/lhaochen1
 - Venue fit and why:
 
 ## Scientific merit and T70 assessment
-- Link to completed [NeurIPS assessment](NEURIPS_ASSESSMENT_TEMPLATE.md) instantiated in topic repo: reference panel, verified ranks/decisions, closest-work claim comparison and anchors for each score.
+- Path/evidence snapshot of the completed NeurIPS assessment in the topic repo, using the [assessment template](https://github.com/lhaochen118-ship-it/ReGuide/blob/main/templates/NEURIPS_ASSESSMENT_TEMPLATE.md): reference panel, verified ranks/decisions, closest-work claim comparison and anchors for each score.
 - T70 verdict and each gate condition; separate forecast type/range or NOT_ESTIMABLE; current vs conditional; reviewer dependence and uncertainty. No rank/score/win-count conversion.
 - Top 1–3 scientific improvements, expected evidence and reassessment trigger.

@@ -48,10 +48,12 @@ def check():
             continue
         # Links shown as code are examples. Reference definitions ([id]: path) are links too.
         text = re.sub(r"^ {0,3}(`{3,}|~{3,}).*?^ {0,3}\1[`~]*[ \t]*$", "", p.read_text(encoding="utf-8"), flags=re.M | re.S)
-        text = re.sub(r"(`+)(?!`)[^\n]*?(?<!`)\1(?!`)", "``", text)
+        # Code spans may cross a line, but cannot continue into another paragraph.
+        text = re.sub(r"(?<!`)(`+)(?!`)(?:(?!\n[ \t]*\n)[\s\S])*?(?<!`)\1(?!`)", "``", text)
         for href in (re.findall(r"\[[^\]\n]+\]\(((?:[^()\n]|\([^()\n]*\))+)\)", text)
-                     + re.findall(r"^ {0,3}\[(?!\^)[^\]\n]+\]:[ \t]*(\S+)[ \t]*(?:[\"'(].*)?$", text, re.M)):
-            href = re.sub(r"\s+[\"'].*$", "", href.strip()).strip("<>")   # [text](<path> "title")
+                     + re.findall(r"^ {0,3}\[(?!\^)[^\]\n]+\]:[ \t]*(<[^>\n]*>|\S+)[ \t]*(?:[\"'(].*)?$", text, re.M)):
+            href = href.strip()
+            href = href[1:href.index(">")] if href.startswith("<") and ">" in href else re.sub(r"\s+[\"'].*$", "", href)
             if href.startswith(("http://", "https://", "#", "mailto:")):
                 continue
             target = (p.parent / unquote(href.split("#")[0])).resolve()

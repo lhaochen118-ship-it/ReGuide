@@ -200,7 +200,33 @@ class IdeasCheck(Case):
     def test_templates_can_be_copied_into_a_project_without_broken_links(self):
         for name in ("IDEA", "FREEZE", "PORTFOLIO", "REVIEW"):
             text = (ROOT / f"templates/{name}_TEMPLATE.md").read_text(encoding="utf-8")
-            self.assertNotIn("](../", text, name)
+            result = self.check(self.GOOD, text)
+            self.assertEqual(result.returncode, 0, f"{name}: {result.stderr}")
+
+    def test_angle_reference_paths_and_multiline_code_spans(self):
+        self.write("a b.md", "x")
+        text = "`example\n[not a link](missing.md)\n`\n\n[result][r]\n\n[r]: <a b.md> \"title\"\n"
+        result = self.check(self.GOOD, text)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        result = self.check(self.GOOD, "[result][r]\n\n[r]: <missing result.md>\n")
+        self.assertEqual(result.returncode, 1, result.stdout)
+        self.assertIn("missing result.md", result.stderr)
+
+    def test_code_span_does_not_hide_links_in_another_paragraph(self):
+        text = "`unmatched\n\n[real link](missing.md)\n\n`unmatched\n"
+        result = self.check(self.GOOD, text)
+        self.assertEqual(result.returncode, 1, result.stdout)
+        self.assertIn("missing.md", result.stderr)
+
+    def test_code_spans_require_matching_complete_backtick_runs(self):
+        result = self.check(self.GOOD, "``unmatched\n[real link](missing.md)\n`\n")
+        self.assertEqual(result.returncode, 1, result.stdout)
+        self.assertIn("missing.md", result.stderr)
+        for text in ("`[example](missing.md)`\n", "`example\n[example](missing.md)\n`\n",
+                     "``example `\n[example](missing.md)\n``\n"):
+            with self.subTest(text=text):
+                result = self.check(self.GOOD, text)
+                self.assertEqual(result.returncode, 0, result.stderr)
 
 
 class KaggleWatchers(Case):
@@ -344,6 +370,28 @@ class MakeKernels(Case):
     def test_a_string_is_not_split_into_one_character_commands(self):
         for bad in (dict(cmds="python a.py"), dict(cmds=["true"], pip="numpy")):
             self.assertNotEqual(self.build({"j": bad}).returncode, 0)
+
+    def test_invalid_input_preserves_every_previous_package_in_a_batch(self):
+        jobs = {"first": dict(cmds=["echo old first"]), "second": dict(cmds=["echo old second"])}
+        self.assertEqual(self.build(jobs).returncode, 0)
+        folder = self.dir / "out"
+        snapshot = lambda: {str(p.relative_to(folder)): p.read_bytes() for p in folder.rglob("*") if p.is_file()}
+        before = snapshot()
+        for invalid in (dict(dataset_sources={"owner/data"}), dict(cmds=[None]), dict(pip=[None]),
+                        dict(include=[None]), dict(data=[None]), dict(kernel_sources=[None]),
+                        dict(gpu="false"), dict(internet="false"), dict(env={1: "value"})):
+            with self.subTest(invalid=invalid):
+                bad = {"first": dict(cmds=["echo new first"]), "second": {"cmds": ["echo new second"], **invalid}}
+                result = self.build(bad)
+                self.assertNotEqual(result.returncode, 0, result.stdout)
+                self.assertEqual(snapshot(), before, result.stderr)
+
+    def test_command_package_and_source_lists_contain_strings(self):
+        for key in ("cmds", "pip", "include", "data", "dataset_sources", "competition_sources", "kernel_sources", "model_sources"):
+            with self.subTest(key=key):
+                job = dict(cmds=["true"])
+                job[key] = [None]
+                self.assertNotEqual(self.build({"job": job}).returncode, 0)
 
     def test_generated_runner_executes_non_ascii_commands_and_reports_failures(self):
         r = self.build({"job": dict(cmds=["echo 'xin chào 😀'", "exit 3"], par=2, env={"A": "1"})})
