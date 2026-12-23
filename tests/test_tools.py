@@ -229,6 +229,27 @@ class IdeasCheck(Case):
                 result = self.check(self.GOOD, text)
                 self.assertEqual(result.returncode, 0, result.stderr)
 
+    def test_code_spans_stop_at_list_item_boundaries(self):
+        for text in (
+            "- first stray `\n- [real link](missing.md) `\n",
+            "1. first stray `\n2. [real link](missing.md) `\n",
+            "- parent\n  - first stray `\n  - [real link](missing.md) `\n",
+            "1. parent\n   - first stray `\n2. [real link](missing.md) `\n",
+        ):
+            with self.subTest(broken=text):
+                result = self.check(self.GOOD, text)
+                self.assertEqual(result.returncode, 1, result.stdout)
+                self.assertIn("missing.md", result.stderr)
+        for text in (
+            "- `example\n  [example](missing.md)\n  `\n",
+            "`example\n2. [example](missing.md)\n`\n",
+            "- `example\n  2. [example](missing.md)\n  `\n",
+            "2. `example\n   [example](missing.md)\n   `\n",
+        ):
+            with self.subTest(code=text):
+                result = self.check(self.GOOD, text)
+                self.assertEqual(result.returncode, 0, result.stderr)
+
 
 class KaggleWatchers(Case):
     def setUp(self):
