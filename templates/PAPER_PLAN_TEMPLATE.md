@@ -1,5 +1,5 @@
 # Paper candidate / composition register · project
-Copy to research/paper-plans/README.md in the topic repository. This is planning/inventory, not a manuscript or REPRO. Keep one row per candidate and optional P-ID detail files. Source: docs/research-memory-protocol.md in Research-Experience. No sample claims or papers are asserted.
+Copy to research/paper-plans/README.md in the topic repository. This is planning/inventory, not a manuscript or REPRO. Keep one row per candidate and optional P-ID detail files. Source: docs/research-memory-protocol.md in ReGuide. No sample claims or papers are asserted.
 
 ## Candidate overview
 | P-ID / detail link | Research question + independent central claim | Scope/venue/track to verify | CORE finding IDs | SUPPORT/APPENDIX IDs | Gate G0–G6 | Evidence/novelty gaps | Decision (reserve/merge/split/advance/retire) |

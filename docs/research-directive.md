@@ -1,6 +1,6 @@
 # Chỉ thị nghiên cứu chung của người dùng
 
-Đây là bộ chỉ thị hiện hành duy nhất, áp dụng cho mọi repo nghiên cứu sử dụng Research-Experience. Đọc cùng [master prompt](autonomous-research-agent.md), [68 quy tắc](working-rules.md) và [bản đồ thực thi](execution-map.md). Các mã D1–D31 được giữ nguyên để tra cứu; nội dung đã thống nhất theo toàn bộ yêu cầu của người dùng ngày 21/12/2026. Lịch sử nguyên văn và các lần bổ sung được giữ trong [Git tại commit nguồn](https://github.com/lhaochen118-ship-it/Research-Experience/blob/de382e939510ee75ac827a2405f13e95d70d420a/docs/research-directive.md), không phải chỉ thị song song.
+Đây là bộ chỉ thị hiện hành duy nhất, áp dụng cho mọi repo nghiên cứu sử dụng ReGuide. Tra phần liên quan theo [AGENTS](../AGENTS.md); [master prompt](autonomous-research-agent.md), [quy tắc](working-rules.md) và [bản đồ thực thi](execution-map.md) giữ chi tiết. Các mã D1–D31 được giữ nguyên để tra cứu; nội dung đã thống nhất theo toàn bộ yêu cầu của người dùng ngày 21/12/2026. Lịch sử nguyên văn và các lần bổ sung được giữ trong [Git tại commit nguồn](https://github.com/lhaochen118-ship-it/Research-Experience/blob/de382e939510ee75ac827a2405f13e95d70d420a/docs/research-directive.md), không phải chỉ thị song song.
 
 ## A. Chỉ thị hiện hành
 
@@ -36,7 +36,7 @@
 | D15 | **Hạn chế in nội dung ra màn hình.** |
 | D16 | Trong lúc chạy chỉ hiện tiến độ có căn cứ; khi xong phần lớn báo tích cực/tiêu cực trên bao nhiêu test case, tính từ dữ liệu thật. Phần trăm ước lượng phải ghi rõ. |
 | D17 | Tự chọn 2–3 hướng ACTIVE khả thi nhất, tối đa 3 trên toàn portfolio; mọi hướng tiềm năng khác lưu hồ sơ riêng và BACKLOG, không chạy đồng loạt. Chỉ promote khi có slot thật sự. |
-| D18 | Không hỏi lại các quyết định thường lệ; bảo mật token Kaggle/HF, không in cảnh báo lặp vô ích, báo blocker thật khi cần. |
+| D18 | Không hỏi lại quyết định thường lệ hoặc setup đã hoàn tất; chỉ báo blocker có hành động cụ thể. |
 | D19 | Chỉ hỏi khi cần thông tin/quyền hoặc nguồn lực thiết yếu, ví dụ môi trường, grant/license, hạn mức, tài khoản được phép. |
 
 ### A5. Ngưỡng FAIL
@@ -55,11 +55,11 @@
 ### A7. Kaggle: số phiên, loại GPU, xử lý hàng đợi
 | # | Quy định |
 |---|---|
-| D25 | **Mỗi tài khoản Kaggle được phép tối đa 3 CPU Commit sessions + 1 GPU Commit session đồng thời**, tính reservation, queued, starting, running, unknown. Nhiều hơn dễ treo hàng đợi theo kinh nghiệm; giới hạn thật/điều khoản có thể thấp hơn. |
+| D25 | **Mỗi tài khoản Kaggle được phép tối đa 3 CPU Commit sessions + 1 GPU Commit session đồng thời**, tính reservation, queued, starting, running, unknown. Nhiều hơn dễ treo hàng đợi theo kinh nghiệm; quota/grant/giới hạn thực tế có thể thấp hơn. |
 | D26 | Chọn RTX PRO 6000 96 GB khi có grant hợp lệ hoặc T4 ×2 nếu thực tế có sẵn; dùng số đo thời gian queue/load/run, không bảo đảm queue. |
 | D27 | **T4 ×2 có tổng VRAM lớn hơn một T4 (16 GB) nhưng không tự gộp thành một vùng nhớ thống nhất.** Trước khi chọn phải **kiểm khả năng model parallelism hay data parallelism**. |
-| D28 | RTX PRO 6000 QUEUED >30 phút: xác minh chưa chạy/chưa có output rồi hủy và retry; tối đa 3 lần mỗi tài khoản, chuyển tài khoản được phép nếu phù hợp điều khoản và quota. |
-| D29 | T4 ×2 QUEUED >15 phút (CPU >10 phút): cùng quy trình kiểm terminal, retry và giới hạn 3 lần; không lách hạn mức. |
+| D28 | RTX PRO 6000 QUEUED >30 phút là mốc chẩn đoán lịch sử. Coordinator xác minh trạng thái; không tự hủy/retry, tạo job trùng hoặc đổi account. |
+| D29 | T4 ×2 QUEUED >15 phút (CPU >10 phút) là mốc chẩn đoán lịch sử; giữ job/lease UNKNOWN và reconcile qua coordinator. |
 | D30 | Tối đa throughput batch ổn định có headroom, dùng hai T4 song song hoặc model/tensor/pipeline parallel/sharding nếu nhanh hơn và đúng; không tự gộp VRAM, kiểm accuracy/protocol. |
 | D31 | **Tự ước lượng để chọn giữa 2 loại GPU** cho hợp lý. |
 
@@ -68,7 +68,7 @@
 | # | Quy định |
 |---|---|
 | D32 | Sau tối đa 3 bước nghiên cứu có ý nghĩa hoặc ranh giới an toàn kế tiếp sau 30 phút làm việc, sau batch, trước gate/chuyển hướng/handoff, tự gom delta; ghi insight/sự cố ngay khi có. |
-| D33 | Lỗi, root cause, fix, kiểm chứng, tổng quát hóa và guard/regression → Research-Experience main, đã sanitize; findings từ nhỏ đến lớn → repo đề tài. Ghi commit thật hoặc pending nếu không có quyền; không hứa chạy nền. |
+| D33 | Lỗi, root cause, fix, kiểm chứng, tổng quát hóa và guard/regression → ReGuide main, đã sanitize; findings từ nhỏ đến lớn → repo đề tài. Ghi commit thật hoặc pending nếu không có quyền; không hứa chạy nền. |
 | D34 | Findings có ID/file riêng, index, importance I0–I4, novelty/evidence độc lập, proof/run, dependency, paper role, revision; giữ known, conjecture, negative, counterexample và invalidated đúng nhãn. |
 | D35 | Tổ chức paper plans theo central claim, dependency closure, overlap và evidence; workshop subset hoàn chỉnh, paper A/A* tổng quát hoặc paper độc lập ngang cấp khi thật sự độc lập. Kiểm venue/track/policy; không salami slice, không tự submit, không tăng WIP quá 3. |
 | D36 | Chỉ viết paper + REPRO khi qua G0–G6, không viết lại mỗi vòng. Mọi claim, số liệu, trích dẫn và đánh giá khả năng accept phải trung thực, kiểm toán được. |
@@ -97,7 +97,7 @@
 
 ## C. Cách áp dụng
 ### C.1 Tài nguyên và thực thi
-D25–D31 thực thi theo [resource allocation](resource-allocation.md) và [Kaggle guide](kaggle-compute-guide.md). Sổ ledger hỗ trợ lập lịch nhưng không tự xác minh mọi commit từ server/container khác; giữ slot trước push và kiểm trạng thái thật. Xem [incident về admission](../lessons/RE-20261221-001-kaggle-ledger.md). Dùng CPU local cho kiểm nhỏ; chọn GPU theo tổng thời gian, đúng grant, budget và quy định.
+D25–D31 thực thi qua ReImple coordinator theo [resource allocation](resource-allocation.md); source hiện hành là canonical state. Ledger local không cấp slot cho pool. Xem [incident về admission](../lessons/RE-20261221-001-kaggle-ledger.md). Dùng CPU local cho kiểm nhỏ; chọn GPU theo tổng thời gian, đúng grant, budget và quy định.
 
 ### C.2 So sánh với bài gốc
 Ghi rõ từng số là reported (bảng/trang), reproduced from description (mô tả thực dùng) hay ours (run có log). So cùng model, bit, calibration, dữ liệu, context, metric, ngân sách phù hợp; khác phải ghi rõ hoặc NOT_COMPARABLE. Giữ kết quả âm; không cáo buộc số liệu tác giả thiếu căn cứ. Chỉ chạy phần quyết định còn thiếu.

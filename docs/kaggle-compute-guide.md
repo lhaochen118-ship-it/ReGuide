@@ -1,45 +1,25 @@
 # Hướng dẫn dùng Kaggle CPU/GPU (và CPU local)
 
-Phạm vi: chỉ kinh nghiệm thực thi, cấu hình kỹ thuật, giới hạn lập lịch do người dùng đặt và lỗi/cách sửa có giá trị thực tế. Không chủ động đọc, tìm hay lưu quy định chung của Kaggle; chỉ kiểm điểm tối thiểu cần thiết khi quyền hoặc giới hạn thực tế trực tiếp ảnh hưởng tác vụ (#63).
+Phạm vi: kinh nghiệm thực thi và các giới hạn lập lịch của hệ thống; đọc khi chuẩn bị hoặc chẩn đoán compute.
 
 
-Tổng hợp từ ~30 kernel đã chạy thật trong QuantizeMath (GPTQ trên OLMoE/Qwen bằng T4, CASS-Q trên CPU session, kernel Triton/CUDA Graph trên T4). Ký hiệu nguồn ở [working-rules.md](working-rules.md). **Không bao giờ ghi token hay tên tài khoản Kaggle vào repo.**
+Tổng hợp từ ~30 kernel đã chạy thật trong QuantizeMath (GPTQ trên OLMoE/Qwen bằng T4, CASS-Q trên CPU session, kernel Triton/CUDA Graph trên T4). Ký hiệu nguồn ở [working-rules.md](working-rules.md).
 
 ---
 
-**Chế độ điều phối tập trung ReImple (áp dụng cho mọi tài khoản trong pool):** [ReImple](https://github.com/lhaochen118-ship-it/ReImple) là đường duy nhất cấp lease/submit/poll/collect; [ReImple-Lab](https://github.com/lhaochen118-ship-it/ReImple-Lab) lưu kết quả theo branch TOPIC / folder DIRECTION / runs/PROCESS_ID. Đọc [hướng dẫn worker](https://github.com/lhaochen118-ship-it/ReImple/blob/main/docs/WORKERS.md) và [resource model](https://github.com/lhaochen118-ship-it/ReImple/blob/main/docs/RESOURCE_MODEL.md). Không xin/đọc token pool trong Agent, không tự push Kaggle, không dùng ledger/queue_guard cục bộ để cấp slot hoặc đổi tài khoản. Khi hệ thống chưa nghiệm thu, làm offline/local và lưu job chờ; không bypass. Mọi hướng dẫn push trực tiếp trong tài liệu cũ chỉ là kinh nghiệm lịch sử hoặc áp dụng cho môi trường cô lập ngoài pool, có quyền riêng và được xác nhận không tranh chấp.
+**Pool ReImple:** lease/submit/poll/collect chỉ qua [coordinator](https://github.com/lhaochen118-ship-it/ReImple/blob/main/docs/WORKERS.md); identity, lịch hạn chế, quota và grant theo [resource model](https://github.com/lhaochen118-ship-it/ReImple/blob/main/docs/RESOURCE_MODEL.md).
 
-## 1. Thiết lập tài khoản và token (không có secret trong repo)
+## 1. Cấu hình hiện hành
 
-Phần bên dưới là tư liệu kỹ thuật lịch sử cho adapter hoặc môi trường cô lập; không dùng để trực tiếp quản lý token/push khi tham gia pool.
+Pool đã cấu hình được tiếp quản qua [ReImple HANDOFF](https://github.com/lhaochen118-ship-it/ReImple/blob/main/HANDOFF.md). Worker không nhận token và không cài lại tài khoản. Khôi phục job bằng process/job ID và receipt của coordinator.
 
-- Người dùng cung cấp token (đã từng dán vào chat 4 cặp tài khoản + API token, và một HF token). Khuyến nghị người dùng xoay vòng token đã dán và lần sau cung cấp qua kênh an toàn.
-- Lưu **mỗi tài khoản một file, quyền 600**, chỉ trong container:
-  ```bash
-  mkdir -p ~/.kaggle && umask 077
-  printf '%s' "<TOKEN>" > ~/.kaggle/access_token            # tài khoản mặc định
-  mkdir -p /root/.kaggle_<ten>; printf '%s' "<TOKEN>" > /root/.kaggle_<ten>/access_token
-  chmod 600 ~/.kaggle/access_token /root/.kaggle_*/access_token
-  ```
-- **Chọn tài khoản bằng biến môi trường cho từng lệnh**: `export KAGGLE_API_TOKEN=$(cat /root/.kaggle_<ten>/access_token)`. Với Kaggle CLI 2.2.5, **`KAGGLE_CONFIG_DIR` bị bỏ qua** — đã từng đẩy nhầm kernel sang tài khoản mặc định vì điều này (`[QM-G] docs/HANDOFF.md` §7.1).
-- Container là tạm thời: phiên mới **không có** các file token; phải xin lại người dùng. Kernel đang chạy vẫn tiếp tục trên Kaggle và output được giữ.
-- HF token không cần cho mô hình công khai (tải ẩn danh). Mô hình có license (Llama‑3) cần người dùng chấp nhận license → hỏi người dùng (`HANDOFF.md` §8).
-- Trước commit: `bash tools/audit/secret_scan.sh` + grep danh sách tên tài khoản (chỉ có trong chat) — phải rỗng, kể cả trong log tải về từ Kaggle.
+## 2. Submit và thu kết quả
 
-## 2. Lệnh Kaggle CLI đã dùng
+Gửi job spec qua mailbox theo [WORKERS](https://github.com/lhaochen118-ship-it/ReImple/blob/main/docs/WORKERS.md); coordinator cấp lease, submit, poll và collect. Hướng dẫn token, delete/push và CLI trực tiếp cũ đã rút khỏi luồng hiện hành; [bản lịch sử](https://github.com/lhaochen118-ship-it/ReGuide/blob/a0237f2aa1c3011a619dd9564097d5f05e8f0432/docs/kaggle-compute-guide.md) giữ provenance. Công cụ cũ vẫn giữ nguyên để tham khảo adapter.
 
-```bash
-kaggle kernels push   -p DIR --accelerator NvidiaTeslaT4      # GPU; bỏ --accelerator cho CPU session
-kaggle kernels status ACC/KERNEL                              # KernelWorkerStatus.QUEUED/RUNNING/COMPLETE/ERROR...
-kaggle kernels output ACC/KERNEL -p DIR                       # CHỈ hoạt động sau khi kernel dừng
-kaggle kernels logs   ACC/KERNEL                              # log JSON-stream, cũng chỉ đầy đủ sau khi dừng
-kaggle kernels delete ACC/KERNEL -y                           # KHÔNG có lệnh cancel: huỷ = delete rồi push lại
-```
+## 3. Hai mẫu generator kernel (kinh nghiệm lịch sử)
 
-- `kernel-metadata.json` đã dùng: `id="<user>/<name>"`, `kernel_type="script"`, `language="python"`, `is_private=true`, `enable_gpu` (true cho GPU), `enable_internet=true` (tải HF/C4 trực tiếp), `dataset_sources/kernel_sources/competition_sources/model_sources=[]`.
-- Thư mục kernel sinh ra theo từng tài khoản (chứa tên tài khoản) **không commit**; tái tạo bằng generator.
-
-## 3. Hai mẫu generator kernel (đã kiểm chứng)
+Các mẫu sau mô tả QuantizeMath và công cụ kế thừa. Pool hiện hành dùng môi trường/asset được coordinator chuẩn bị và giữ cấu hình offline; các lệnh cài gói trong mẫu không phải yêu cầu bật internet cho pool.
 
 **(a) Một script + JOB nhúng** (`[QM-R] experiments/kaggle/make_kernels.py`): pipeline tự chứa `qcal_e2e_gpu.py` có dòng `JOB = None  # replaced by make_kernels.py`; generator thay bằng `JOB = json.loads(repr(json.dumps(job)))`. Nhúng thẳng `json.dumps` vào Python gây `NameError: name 'null'` (commit `c1f1ef1`). Mỗi job là danh sách lượt có `est_min`, kernel có `budget_h`.
 
@@ -58,17 +38,13 @@ Bản tổng quát hoá dùng cho repo này: [tools/kaggle/make_kernels.py](../t
 | Ngân sách thời gian đặt trong code | 11.3 h mỗi kernel (chừa biên dưới giới hạn phiên); kernel dài nhất chạy 10.8 h | `make_kernels.py`, `HANDOFF.md` §6 |
 | `mamba_ssm`, `causal_conv1d` | không có trên CPU/Kaggle image ⇒ fallback PyTorch (đúng nhưng chậm) | `[QM-C] REPRODUCE.md` §11 |
 
-Luôn chạy một **kernel thăm dò môi trường** trước job thật (in `nvidia-smi`, phiên bản torch/transformers, `free -g`, dung lượng đĩa, cấu trúc lớp mô hình trên `meta` device, tốc độ tải C4): [tools/kaggle/smoke_test.py](../tools/kaggle/smoke_test.py). Lưu ý: kernel thăm dò của QuantizeMath kẹt hàng đợi > 10 phút và bị xoá, không cho output — nên kiểm thăm dò trên CPU session nếu GPU đang kẹt.
+Đây là quan sát lịch sử, không thay registry/image hiện tại. Dùng evidence của probe hiện có; chỉ thêm probe qua coordinator khi môi trường đổi hoặc còn thiếu thông số thiết bị/phiên bản. [smoke_test.py](../tools/kaggle/smoke_test.py) là mẫu kỹ thuật kế thừa.
 
 ## 5. Hàng đợi, theo dõi và tiến độ
 
-- **CPU QUEUED quá 10 phút**: xác minh chưa chạy/chưa có output trước khi hủy/retry; ngưỡng GPU khác nhau như dưới đây. Không xóa job đang chạy/đã có output.
-- **Quy định hàng đợi:** RTX PRO 6000 treo > 30 phút, T4 ×2 treo > 15 phút → huỷ + đẩy lại; 3 lần vẫn treo → tài khoản khác, lặp lại. CPU giữ 10 phút. Tự động bằng `tools/kaggle/queue_guard.sh KIND DIR ACC1 ACC2 …`. Mỗi tài khoản tối đa 3 phiên CPU + 1 phiên GPU. Quy trình đầy đủ: [resource-allocation.md](resource-allocation.md).
-- [tools/kaggle/watch.sh](../tools/kaggle/watch.sh) `ACC KERNEL RUN_MINUTES`: đợi rời hàng đợi tối đa 10 phút (in `STILL_QUEUED_10MIN`), rồi theo dõi trong RUN_MINUTES và in các dòng tiến độ cuối từ log.
-- [tools/kaggle/wait_done.sh](../tools/kaggle/wait_done.sh) `MAX_MIN ACC/K1 [ACC/K2 ...]`: thoát khi một kernel bất kỳ dừng.
-- [tools/kaggle/progress.sh](../tools/kaggle/progress.sh) `START_EPOCH TONG_PHUT ACC/K1 ...`: **một dòng** thanh % theo thời gian (giới hạn 99 % khi còn chạy) + trạng thái từng kernel — đây là thứ duy nhất hiện cho người dùng trong lúc chạy.
-- Bộ theo dõi nền trong container bị giới hạn ≤ 2 giờ mỗi lần (timeout tối đa 7 200 000 ms) ⇒ với kernel 10–11 giờ phải chạy lại `wait_done.sh` nhiều lần (`HANDOFF.md` §7.1).
-- Kaggle không cho xem log khi đang chạy ⇒ script trong kernel tự ghi `/kaggle/working/progress.log` (dòng `[i/N] start/exit`, `DONE`, `SKIP (time budget)`, `diag layer i`) để đọc sau.
+Đọc receipt/status từ coordinator. QUEUED lâu hoặc mất phản hồi không cho phép tự delete/push; giữ job ID, reservation và lease cho tới khi có kết quả xác minh. Job UNKNOWN được reconcile, không replay.
+
+Runner ghi `progress.log` theo từng lượt (`start/exit`, `DONE`, `SKIP (time budget)`) và xuất cùng kết quả. Báo tiến độ theo trạng thái/đầu ra thực; con số theo thời gian chỉ là ước lượng.
 
 ## 6. Sống sót qua giới hạn phiên và lỗi
 
@@ -77,7 +53,7 @@ Luôn chạy một **kernel thăm dò môi trường** trước job thật (in `
 - **Tái dùng tính toán đắt giữa các kernel**: damping CV (~150 phút trên Qwen) lưu ra JSON, kernel sau nạp qua `rel_init`. Chia kernel dài (> 11 h) thành nhiều kernel nhỏ ngay từ đầu.
 - **Chỉ chạy phần thiếu**: `--win_start`, `--layers`; seed theo chỉ số tuyệt đối để gộp nhất quán.
 - Lượt hỏng: giữ log gốc trong `results/kaggle/failed_runs/<mô_tả>/` (ví dụ `olmoe_cross_gpu_copy_crash`, `olmoe_v1_batched_cholesky_crash`, `qwen7b_v1_oom_and_cholesky_fail`).
-- **Nếu phiên Claude kết thúc khi kernel còn chạy** (`HANDOFF.md` §6): xin lại token của đúng tài khoản → `kaggle kernels status` → `output` → chép vào `results/` theo bảng đổi tên đã ghi sẵn trong handoff (`results.jsonl` → `<job>_results.jsonl`, `damping_*` → `<job>_damping/`, `diag_*` → `<job>_diag/`, `progress.log` → `<job>_progress.log`, stdout → `<job>_kernel_stdout.log`) → chạy script tổng hợp → so với dự đoán đã chốt. Người dùng biết tài khoản nào chạy kernel nào (tên không ghi trong repo).
+- **Phiên bị gián đoạn:** giữ process/job ID và source/config hash trong checkpoint; phiên sau đọc coordinator status, collect output đã có và chạy tổng hợp theo FREEZE. Không xin lại token hoặc tạo job mới để thay job chưa rõ kết quả.
 
 ## 7. Lỗi Kaggle GPU đã gặp
 
@@ -99,16 +75,16 @@ Nguồn: `[QM-G] experiments/kaggle/qcal_e2e_gpu.py` (vòng `for run in job["run
 - Mỗi dòng kết quả ghi `peak_gb` từng GPU (`torch.cuda.max_memory_allocated`), `quant_min`, `total_min` ⇒ có số liệu thật để đặt `est_min` cho lượt sau.
 - Kết quả `DONE … nan` (PPL NaN) **không phải lỗi runner**: vẫn ghi dòng, rồi chẩn đoán lỗi số (fp16) bằng `diag=true` trước khi kết luận.
 - Cảnh báo **vô hại**, không cần sửa: `Token indices sequence length is longer than the specified maximum…` (tokenize toàn văn rồi cắt cửa sổ); `torch_dtype is deprecated! Use dtype` (transformers mới; đổi sang `dtype=` khi pin phiên bản mới); `SyntaxWarning: invalid escape sequence` từ thư viện của image Kaggle.
-- `Warning: You are sending unauthenticated requests to the HF Hub`: tải không token bị giới hạn tốc độ. Mô hình công khai vẫn tải được. Nếu cần token HF thì dùng Kaggle Secrets, **không** nhúng vào mã hay commit.
+- `Warning: You are sending unauthenticated requests to the HF Hub`: tải không token bị giới hạn tốc độ. Mô hình công khai vẫn tải được. Nếu tải bị chặn, ghi dependency còn thiếu cho coordinator/operator.
 
 ## 8. Phân bổ tài nguyên
 
-- **Nhiều tài khoản song song**: 4 tài khoản, mỗi kernel dài một tài khoản; 12 kernel Wave 5 rải trên 4 tài khoản. Chỉ hỏi thêm tài nguyên được phép, đúng điều khoản khi cần (quy tắc #7).
+- Job song song được coordinator xếp theo identity, lease, quota và giới hạn thực tế; số tài khoản từng dùng trong QuantizeMath không phải capacity hiện hành.
 - **Khi nào dùng Kaggle** (quy tắc #24): chỉ khi giảm thời gian thực sau khi tính cả xếp hàng + tải dữ liệu. Unit test, audit, checksum, phân tích dữ liệu đã có: CPU local. Mô hình 1–7B end-to-end, đo tốc độ kernel: Kaggle GPU. Nhiều job CPU nặng RAM (≤ 30 GB): Kaggle CPU session song song.
 - **Chọn GPU**: T4 đủ cho LLM 7–8B theo lớp (2×T4 cho 7B fp16). Mô hình MoE lớn (Qwen‑MoE, Mixtral) hoặc 7B fp32 toàn mô hình cần GPU lớn hơn.
 - **RTX PRO 6000 (96 GB)**: cách chọn, cách lấy `machine_shape` thật, metadata `competition_sources` / `kernel_sources` / `enable_internet=false`, mẫu asset kernel: [resource-allocation.md](resource-allocation.md) §3–§4.
-- **Mẫu "asset kernel" cho GPU mạnh không có internet** (quan sát từ một dự án khác của người dùng, chưa dùng ở QuantizeMath, cần xác minh quyền): một kernel CPU có internet tải trọng số mô hình thành file thật, để công khai; các kernel GPU RTX PRO 6000 (96 GB, cấp qua competition grant, **không có internet**) gắn nó qua `kernel_sources` (`HANDOFF.md` §12).
-- Model/dataset tải trực tiếp trong kernel từ HF (`enable_internet=true`) thay vì upload dataset riêng, trừ khi dữ liệu nhỏ có thể nhúng trong tarball (WikiText‑2 test parquet).
+- RTX offline có thể dùng asset đã được chuẩn bị và gắn đúng scope qua coordinator; xem [resource allocation](resource-allocation.md) §4. Không suy ra grant từ một notebook cũ.
+- Quan sát lịch sử QuantizeMath: kernel có internet từng tải model/dataset từ HF. Với pool hiện hành, dùng asset đã gắn và môi trường offline do coordinator chuẩn bị.
 - Checkpoint công khai được tải và lượng tử hoá **ngay trong phiên Kaggle** thay vì mang cache riêng ra ngoài (`[QM-R] ideas/01-minimax-rotation/real-gemv/PUBLIC.md`).
 
 ## 9. CPU local (container của phiên Claude)
@@ -124,4 +100,4 @@ Nguồn: `[QM-G] experiments/kaggle/qcal_e2e_gpu.py` (vòng `for run in job["run
 QuantizeMath không dùng Colab hay cloud trả phí; mọi GPU đều là Kaggle T4. Nếu cần, áp dụng cùng nguyên tắc: generator tái tạo được, token ngoài repo, progress log, ngân sách giờ, ghi từng lượt.
 
 ## 11. Commit sessions và phòng tái diễn
-Mỗi tài khoản được phép tối đa **3 CPU Commit sessions + 1 GPU Commit session cùng lúc**; nhiều hơn dễ bị treo hàng đợi theo kinh nghiệm. Tính cả reservation và queued/starting/running/unknown; T4 ×2 vẫn là một GPU session. Kiểm quota, quyền, điều khoản và trạng thái thật trước push; dùng coordinator chung, không coi ledger local là trạng thái server. Xem [resource allocation](resource-allocation.md) §10. Tận dụng batch size theo throughput và accuracy; dùng cả hai T4 khi có lợi bằng hai worker/data parallel hoặc sharding/model parallel, không giả định 32 GB VRAM hợp nhất. Mỗi OOM, queue stall, timeout, lỗi CUDA/API/numerics phải ghi root cause hoặc giả thuyết, fix, test, bài học tổng quát và commit về Research-Experience main theo [error-learning protocol](error-learning-protocol.md). Không công bố token hoặc tên tài khoản.
+Mỗi tài khoản được phép tối đa **3 CPU Commit sessions + 1 GPU Commit session cùng lúc**; nhiều hơn dễ bị treo hàng đợi theo kinh nghiệm. Tính cả reservation và queued/starting/running/unknown; T4 ×2 vẫn là một GPU session. Coordinator kiểm identity, lịch hạn chế, quota, grant và trạng thái thật trước submit; ledger local không phải trạng thái server. Xem [resource allocation](resource-allocation.md) §10. Tận dụng batch size theo throughput và accuracy; dùng cả hai T4 khi có lợi bằng hai worker/data parallel hoặc sharding/model parallel, không giả định 32 GB VRAM hợp nhất. Mỗi OOM, queue stall, timeout, lỗi CUDA/API/numerics phải ghi root cause hoặc giả thuyết, fix, test, bài học tổng quát và commit về ReGuide main theo [error-learning protocol](error-learning-protocol.md).

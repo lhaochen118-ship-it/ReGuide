@@ -1,5 +1,5 @@
 # Research memory checkpoint · <CP-ID>
-Copy into research/checkpoints/CP-<unique-id>.md; maintain research/checkpoints/README.md as the checkpoint index. Use every 3 substantive steps or the next safe boundary after 30 minutes active work (whichever earlier), plus mandatory batch/gate/handoff triggers. Source: docs/research-memory-protocol.md in Research-Experience.
+Copy into research/checkpoints/CP-<unique-id>.md; maintain research/checkpoints/README.md as the checkpoint index. Use every 3 substantive steps or the next safe boundary after 30 minutes active work (whichever earlier), plus mandatory batch/gate/handoff triggers. Source: docs/research-memory-protocol.md in ReGuide.
 
 ## 1. Coverage cursor
 - Project, authorized branch, previous CP-ID, date, owner/session:
@@ -11,7 +11,7 @@ Copy into research/checkpoints/CP-<unique-id>.md; maintain research/checkpoints/
 | | | | |
 - Inaccessible/unreviewed sources and limitations (do not claim complete coverage):
 
-## 2. Central incident delta (Research-Experience)
+## 2. Central incident delta (ReGuide)
 | Incident ID | Error / root cause or hypothesis | Fix / verification | Generalized guard / recurrence | Central path + confirmed commit or CENTRAL_SYNC_PENDING |
 |---|---|---|---|---|
 | | | | | |
@@ -28,8 +28,8 @@ Copy into research/checkpoints/CP-<unique-id>.md; maintain research/checkpoints/
 
 ## 5. Audit and persistence
 - Count deltas from actual rows; empty delta allowed:
-- ID/link/dependency check, proof/claim/raw data audit, secret/privacy check; actual results / skipped and reason:
-- Research-Experience main + confirmed commit or pending with reason:
+- ID/link/dependency check, proof/claim/raw data audit; actual results / skipped and reason:
+- ReGuide main + confirmed commit or pending with reason:
 - Topic branch + confirmed commit or PROJECT_SYNC_PENDING with reason:
 - Read-back and cursor for next checkpoint (record commit receipt after commit in next CP or handoff; don't predict its own SHA):
 

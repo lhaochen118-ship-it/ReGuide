@@ -1,12 +1,12 @@
 # HANDOFF · <hướng nghiên cứu> · cập nhật <ngày>
 
-Tài liệu này gom **mọi** thông tin hữu ích để một phiên khác đọc, đánh giá và làm tiếp. Viết bằng cách đọc lại transcript, log và file kết quả, **không** từ trí nhớ. Không lặp lại chứng minh: chỉ ghi ngữ cảnh, lý do và những gì chưa có ở nơi khác.
+Ghi trạng thái hiện hành, bằng chứng và bước tiếp theo để phiên mới tiếp quản. Cập nhật delta từ checkpoint/source cursor; dẫn link tới log, chứng minh và lịch sử thay vì chép lại hoặc đọc lại toàn bộ transcript.
 
 ## 0. Đọc nhanh (10 phút)
 Bảng TL;DR: thư viện + test · tính hợp lệ · kết quả dương mạnh nhất · kết quả âm mạnh nhất · tiêu chí đã chốt và điểm · batch Kaggle · xác suất accept trung thực.
 
 ## 1. Chỉ thị hiện hành và ràng buộc
-Đánh số từng yêu cầu hiện hành (trích ý chính), tham chiếu Research-Experience main và commit nguồn; lịch sử thay đổi giữ trong Git. Ràng buộc bảo mật (token chỉ trong container, chmod 600, không ghi tên tài khoản). Nhánh làm việc, quy tắc PR.
+Đánh số từng yêu cầu hiện hành (trích ý chính), tham chiếu ReGuide main và commit nguồn; lịch sử thay đổi giữ trong Git. Nhánh làm việc và nguồn quy tắc vận hành; credential của pool do coordinator giữ.
 
 ## 2. Bảng trạng thái một trang
 | Kết quả | Toán học | Kiểm tổng hợp | Kiểm trên mô hình thật | Ghi chú (mới / đã có) |
@@ -42,7 +42,7 @@ Nguyên văn mọi truy vấn web theo thứ tự; tài liệu đã đọc toàn
 ## 12. Môi trường, dữ liệu và những gì cố ý không đưa vào repo (kèm lý do)
 
 ## 13. Kiểm toán tính đầy đủ (cơ học)
-Số liệu ↔ dữ liệu thô (script) · file trong git ↔ được nhắc · scratchpad ↔ repo · transcript (tin nhắn người dùng, tin nhắn của mình, truy vấn web, báo cáo subagent, loại lỗi) ↔ repo · quét token và tên tài khoản · test/compile.
+Đối chiếu delta từ checkpoint trước: số liệu ↔ dữ liệu thô · artifact mới ↔ repo · yêu cầu/quyết định mới ↔ trạng thái hiện hành · kiểm tra phù hợp phần vừa đổi. Chỉ truy nguyên lịch sử khi còn thiếu bằng chứng.
 
 ## 14. Bàn giao portfolio
 - Candidate ID / gate G0–G6 / link portfolio và claim-evidence ledger; cập nhật số paper-ready thực tế.
@@ -59,7 +59,7 @@ Số liệu ↔ dữ liệu thô (script) · file trong git ↔ được nhắc 
 
 ## 16. Audit kỹ thuật và bộ nhớ lỗi
 - Tiến độ paper-ready G6 / 20, mục tiêu NeurIPS 70–90% là khát vọng; không tự gán xác suất.
-- Commit Research-Experience main đã đọc, incident liên quan đã áp dụng, lỗi mới và root cause/fix/verification/guard.
+- Commit ReGuide main đã đọc, incident liên quan đã áp dụng, lỗi mới và root cause/fix/verification/guard.
 - Central main incident path + SHA thật hoặc CENTRAL_SYNC_PENDING và lý do; không ghi secret/tên tài khoản.
 - Code audit từng chi tiết, reference/regression, tối ưu batch/dual T4, peak memory và throughput; chỗ chưa đo ghi rõ.
 - Slot Kaggle: mỗi tài khoản được phép tối đa 3 CPU Commit + 1 GPU Commit, tính queued/unknown; đối chiếu server/ledger, không ghi tên tài khoản.

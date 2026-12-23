@@ -1,5 +1,5 @@
-# Sổ lỗi dùng chung · Research-Experience
-Nguồn chuẩn: Research-Experience main. Đọc đầu mỗi phiên và trước khi chạy tác vụ có rủi ro. Theo [quy trình](../docs/error-learning-protocol.md), mỗi loại sự cố có file riêng; cập nhật recurrence nếu gặp lại. Mẫu: [INCIDENT_TEMPLATE](../templates/INCIDENT_TEMPLATE.md). Bài học lịch sử: [lessons-learned](../docs/lessons-learned.md).
+# Sổ lỗi dùng chung · ReGuide
+Nguồn chuẩn: ReGuide main. Dùng index để tìm incident liên quan trước thao tác bị ảnh hưởng; tái dùng bài học đã xác minh nếu không đổi. Mỗi loại sự cố có file riêng theo [quy trình](../docs/error-learning-protocol.md), cập nhật recurrence khi gặp lại. Mẫu: [INCIDENT_TEMPLATE](../templates/INCIDENT_TEMPLATE.md); bài học lịch sử: [lessons-learned](../docs/lessons-learned.md).
 
 | ID | Phân loại / trigger | Trạng thái | Guard / hành động |
 |---|---|---|---|

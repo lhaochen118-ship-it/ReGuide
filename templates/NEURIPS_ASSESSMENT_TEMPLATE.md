@@ -1,5 +1,5 @@
 # NeurIPS scientific merit and acceptance assessment · <P-ID>
-Source: Research-Experience main / docs/neurips-readiness-assessment.md. Copy to topic repo research/paper-plans/ or link an equivalent record. No example rows assert real results.
+Source: ReGuide main / docs/neurips-readiness-assessment.md. Copy to topic repo research/paper-plans/ or link an equivalent record. No example rows assert real results.
 
 ## Snapshot
 - Paper/candidate ID, F-IDs, commit, date, manuscript vs evidence dossier, current gate:

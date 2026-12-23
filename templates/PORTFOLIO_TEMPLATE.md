@@ -3,7 +3,7 @@ Source: [Autonomous Mathematical AI Research Agent](../docs/autonomous-research-
 
 ## Session and budget
 - Mission: at least 20 independent A* papers; aim for 70–90% NeurIPS acceptance prospect when justified, not a guarantee. Track G6-ready / 20.
-- Central Research-Experience main revision, incident checks and pending sync:
+- Central ReGuide main revision, incident checks and pending sync:
 - Date / branch / base commit:
 - Target venue and year (verify official policy):
 - Authorized time, compute, data, agent/tool access and constraints:

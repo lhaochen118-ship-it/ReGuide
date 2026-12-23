@@ -1,6 +1,6 @@
 # Quy tắc làm việc (kế thừa từ QuantizeMath, áp dụng cho mọi dự án dùng repo này)
 
-Bộ 68 quy tắc hiện hành, tổng hợp yêu cầu người dùng và kinh nghiệm thực tế từ QuantizeMath cùng các dự án sau. Các số quy tắc được giữ ổn định để tham chiếu. Đọc [master prompt](autonomous-research-agent.md) và [bản đồ thực thi](execution-map.md) trước khi làm. Nguồn hiện hành là main; lịch sử thay đổi nằm trong Git.
+Bộ quy tắc hiện hành, tổng hợp yêu cầu người dùng và kinh nghiệm thực tế từ QuantizeMath cùng các dự án sau. Các số quy tắc được giữ ổn định để tham chiếu. Tra mục liên quan theo [AGENTS](../AGENTS.md); giữ số quy tắc để liên kết cũ tiếp tục dùng được. Nguồn hiện hành là main; lịch sử thay đổi nằm trong Git.
 
 Ký hiệu nguồn dùng trong toàn bộ `docs/`:
 
@@ -27,14 +27,15 @@ Nguồn chính của file này: `[QM-R] docs/RULES.md` (bản 18/12/2026, quy t�
 5. **Không dừng hỏi về hướng đi thường lệ.** Tự chọn 2–3 hướng ACTIVE (tối đa 3), lưu mọi hướng còn lại thành hồ sơ BACKLOG; chỉ chạy task đủ điều kiện thuộc ACTIVE (xem #49–51).
 6. **Kết quả đã có trong repo/báo cáo thì không chạy lại.** Chỉ chạy cái chưa có. (#6, #21, #22)
 7. **Chỉ hỏi người dùng khi cần thông tin/quyền hoặc nguồn lực thiết yếu:** vướng môi trường, quota/grant/license, cần tài khoản Kaggle được phép hoặc blocker không tự giải quyết.
-8. **Không phát cảnh báo về token Kaggle/HF trong chat.** Việc quét secret trước commit vẫn làm, nhưng làm thầm lặng. (#8)
+8. **Báo blocker có hành động cụ thể; không lặp cảnh báo hoặc yêu cầu setup đã hoàn tất.** (#8)
 
-## C. Kỹ thuật và bảo mật
+## C. Thực thi và lưu kết quả
 
-9. **Ngưỡng QUEUED:** CPU >10 phút, T4 ×2 >15 phút, RTX PRO 6000 >30 phút; xác minh chưa chạy/chưa có output rồi hủy và retry tối đa 3 lần mỗi tài khoản. Chuyển tài khoản được phép khi hợp lệ; không lách quota. Dùng `tools/kaggle/queue_guard.sh` và kiểm server/ledger trước push (#40, #53). Không xóa job đã chạy hoặc đã có output.
-10. **Trước mỗi commit: quét token và tên tài khoản.** `bash tools/audit/secret_scan.sh` (Kaggle, HF, GitHub, `sk-`; quét cả file chưa add và nội dung đã stage; mã thoát 2 nghĩa là chưa quét được, không phải sạch). Tên tài khoản Kaggle không bao giờ ghi vào repo; quét bằng danh sách tên chỉ có trong chat, kết quả phải rỗng. (#10)
+9. **Job QUEUED/UNKNOWN:** đọc trạng thái qua coordinator; timeout không chứng minh job chưa chạy. Giữ reservation/lease cho tới khi xác minh terminal; không tự hủy, đẩy lại hoặc đổi account. Quy trình tại [resource allocation](resource-allocation.md) (§0, §10).
+10. **Kiểm trước commit theo phần vừa đổi.** Kiểm link/claim hoặc test phù hợp; credential của pool do coordinator giữ. Các công cụ audit được giữ tại `tools/audit/` để dùng khi tác vụ cần. (#10)
+
 11. **Mọi kết quả, kể cả âm, đưa lên repo kèm dữ liệu gốc. Dự đoán viết TRƯỚC khi có kết quả. Số trong tài liệu đối chiếu tự động với file kết quả.** (#11)
-12. Research-Experience dùng nhánh `main` làm nguồn hiện hành duy nhất; repo đề tài làm trên nhánh được giao. Không tạo PR khi chưa được yêu cầu, không force-push; giữ lịch sử và không ghi đè thay đổi của phiên khác.
+12. ReGuide dùng nhánh `main` làm nguồn hiện hành duy nhất; repo đề tài làm trên nhánh được giao. Không tạo PR khi chưa được yêu cầu, không force-push; giữ lịch sử và không ghi đè thay đổi của phiên khác.
 
 ## D. Đánh giá kết quả (thêm 16/12/2026)
 
@@ -76,12 +77,12 @@ Nguồn chính của file này: `[QM-R] docs/RULES.md` (bản 18/12/2026, quy t�
 32. **Kế thừa hướng cũ:** đọc các hướng mà các phiên trước đã làm trong `Qualcomm-Quantization` và `QuantizeMath` (`ideas/`, HANDOFF, số liệu) trước khi mở hướng mới. (D5)
 33. **So sánh với bài gốc:** ngang/vượt một vài chỉ số có ý nghĩa là mốc sàng lọc kỹ thuật, không đủ thành paper. Dùng số reported tương thích, reproduce theo mô tả nếu thiếu số hoặc cần đối chứng quyết định; chỉ chạy phần còn thiếu. Ghi reported / reproduced from description / ours và giao thức; chỉ G6 mới submission-ready.
 34. **Toán là nền tảng:** hiểu cơ chế, tìm định lý/tính chất/thuật toán mới, suy luận chặt chẽ, mở rộng bài toán. Kiểm số không thay proof; claim thực nghiệm/kỹ thuật cần evidence phù hợp, không ép benchmark không liên quan.
-35. **Giao tiếp và tự chủ:** báo ngắn gọn tiến độ có căn cứ, số test case tính bằng máy; lưu ý tưởng mới vào backlog, chỉ chạy các hướng ACTIVE; không hỏi thường lệ, bảo mật token và báo blocker thật (#1–8, #49–51).
+35. **Giao tiếp và tự chủ:** báo ngắn gọn tiến độ có căn cứ, số test case tính bằng máy; lưu ý tưởng mới vào backlog, chỉ chạy các hướng ACTIVE; không hỏi thường lệ và chỉ báo blocker có hành động cụ thể (#1–8, #49–51).
 36. **Ngưỡng FAIL thấp:** chỉ FAIL khi **quá tiêu cực**, sau khi **kiểm code thật kỹ**. Hơi tiêu cực thì thử thêm hoặc đổi ý tưởng một chút, vì có thể thành công ở thiết lập khác. (D20–D22; nhắc lại #13–#15)
 37. **Tối ưu thời gian ở mọi bước** mà không giảm độ chính xác; **không sót chỗ nào chưa tối ưu hoặc lỗi, dù nhỏ nhất**. Chạy song song nhiều CPU Kaggle, dùng GPU Kaggle. (D23–D24; nhắc lại #23–#24)
-38. **Số Commit sessions Kaggle:** tối đa 3 CPU + 1 GPU mỗi tài khoản được phép, tính slot giữ/queued/starting/running/unknown; nhiều hơn dễ treo theo kinh nghiệm. Kiểm quota/điều khoản, trạng thái thật và ledger trước push (#53).
+38. **Số Commit sessions Kaggle:** tối đa 3 CPU + 1 GPU mỗi tài khoản được phép, tính slot giữ/queued/starting/running/unknown; nhiều hơn dễ treo theo kinh nghiệm. Coordinator kiểm quota, trạng thái thật và reservation trước submit (#53).
 39. **Chọn GPU:** RTX PRO 6000 96 GB theo grant hoặc T4 ×2 nếu có sẵn. Ước lượng queue + load + run; pilot batch throughput và accuracy; hai T4 không tự gộp VRAM, chọn data/model/tensor/pipeline parallel/sharding phù hợp. Xem [resource allocation](resource-allocation.md) §3–4, #54.
-40. **Xử lý hàng đợi:** RTX >30 phút, T4 ×2 >15 phút, CPU >10 phút; xác minh trạng thái, hủy/retry tối đa 3 lần rồi cân nhắc chuyển tài khoản được phép, không lách giới hạn. Không tự hủy job đã chạy/có output (#9, #53).
+40. **Xử lý hàng đợi:** theo #9 và coordinator receipt. Các ngưỡng RTX 30 phút, T4 ×2 15 phút, CPU 10 phút là mốc chẩn đoán lịch sử, không cấp quyền tự hủy/retry hoặc chuyển account.
 
 
 ## J. Chất lượng nghiên cứu và phản biện
@@ -92,7 +93,7 @@ Chi tiết: [master prompt](autonomous-research-agent.md).
 44. #33 chỉ là ngưỡng sàng lọc kỹ thuật, không đủ thành bài A*. Baseline reported dùng lại khi tương thích; claim nào cần proof/experiment nào thì thực hiện đúng loại bằng chứng đó.
 45. Tách gate G0–G6 khỏi verdict PASS/PARTIAL/NOT YET/FAIL từng test. Giữ fail hợp lệ; biến thể mới có freeze riêng; không promote khi lỗi chí tử hay thiếu bằng chứng chính.
 46. Phản biện theo Quality/Clarity/Significance/Originality và dạng đóng góp; đánh giá độc lập nếu có thật, nếu không thì ghi same-model simulation. Mục tiêu 70–90% không phải probability mặc định. Không hứa accept, không đổi score thành xác suất.
-47. Tối ưu information gain, critical path và chi phí; sử dụng tài nguyên được phép, theo điều khoản và giới hạn thực tế. Không bịa khả năng, lượt chạy, tiến độ hoặc làm việc nền.
+47. Tối ưu information gain, critical path và chi phí; sử dụng tài nguyên theo admission và giới hạn thực tế của coordinator. Không bịa khả năng, lượt chạy, tiến độ hoặc làm việc nền.
 48. Kiểm checklist và policy chính thức của venue theo năm nộp; người thực hiện chịu trách nhiệm kiểm tra nội dung, disclosure AI khi cần, và quyết định nộp. Không tự nộp hay thao túng peer review.
 
 ## K. Tập trung và quản lý backlog
@@ -103,14 +104,14 @@ Chi tiết: [master prompt](autonomous-research-agent.md) §2.1.
 
 ## L. Mục tiêu, tối ưu tài nguyên và học từ lỗi
 52. **Mục tiêu toàn repo: viết ra ít nhất 20 bài báo A* và hướng tới khả năng accept NeurIPS 70–90%.** Tích lũy qua 2–3 hướng ACTIVE mỗi đợt; không đổi điểm tự chấm thành xác suất, không bảo đảm accept.
-53. **Mỗi tài khoản Kaggle: tối đa 3 CPU Commit sessions + 1 GPU Commit session tại một thời điểm.** Dùng nhiều hơn dễ treo hàng đợi theo kinh nghiệm. Tính cả slot đã giữ, QUEUED, STARTING, RUNNING hoặc chưa xác minh terminal; kiểm quota, quyền, điều khoản và trạng thái thật trước push; dùng ledger chung, không vượt trần hoặc lách giới hạn.
+53. **Mỗi tài khoản Kaggle: tối đa 3 CPU Commit sessions + 1 GPU Commit session tại một thời điểm.** Dùng nhiều hơn dễ treo hàng đợi theo kinh nghiệm. Tính cả slot đã giữ, QUEUED, STARTING, RUNNING hoặc chưa xác minh terminal; coordinator kiểm quota, identity, lịch hạn chế, grant và trạng thái thật trước submit; không vượt trần hoặc lách giới hạn.
 54. **Không bỏ qua bất kỳ lỗi hay chỗ code chưa tối ưu đã phát hiện, dù nhỏ nhất.** Rà từng đường chạy; sửa, profile, kiểm chứng với reference/regression, giữ đúng giao thức và độ chính xác; tối đa throughput batch, dùng cả hai T4 song song hoặc model/tensor/pipeline parallel/sharding khi nhanh hơn và hợp lệ; không giả định VRAM hợp nhất. Chưa xác minh thì ghi rõ và chặn job/claim bị ảnh hưởng. Xem [engineering](optimization-and-quantization-engineering.md).
-55. **Mỗi lỗi phải trở thành bài học dùng chung:** ghi triệu chứng, nguyên nhân hoặc giả thuyết, sửa, kiểm chứng, quy tắc tổng quát hóa và regression/preflight; commit vào Research-Experience ngay khi khả thi và dẫn commit trong handoff. Nếu chưa có quyền thì lưu CENTRAL_SYNC_PENDING, đồng bộ ở phiên được phép tiếp theo. Đọc [incident index](../lessons/README.md) trước khi làm; dùng [error-learning protocol](error-learning-protocol.md).
+55. **Mỗi lỗi phải trở thành bài học dùng chung:** ghi triệu chứng, nguyên nhân hoặc giả thuyết, sửa, kiểm chứng, quy tắc tổng quát hóa và regression/preflight; commit vào ReGuide ngay khi khả thi và dẫn commit trong handoff. Nếu chưa có quyền thì lưu CENTRAL_SYNC_PENDING, đồng bộ ở phiên được phép tiếp theo. Tra [incident index](../lessons/README.md) khi xử lý thao tác/lỗi liên quan; dùng [error-learning protocol](error-learning-protocol.md).
 
 ## M. Bộ nhớ khoa học và chọn đóng góp
 Nguồn: yêu cầu người dùng tự động gom lỗi và contributions/findings từ nhỏ tới lớn sau vài bước, sắp xếp để lựa chọn paper. Chi tiết tại [research memory protocol](research-memory-protocol.md).
 56. **Checkpoint tự động trong phiên đang làm:** ghi ngay tri thức có ý nghĩa; sau tối đa 3 bước nghiên cứu có ý nghĩa hoặc điểm an toàn sau 30 phút làm việc, sau batch, trước gate/chuyển hướng/bàn giao, rà delta artifact, log, proof và decision từ cursor trước. Ghi coverage, giới hạn, ID và commit thật; không chờ nhắc, không hứa chạy nền.
-57. **Hai đích lưu trữ:** lỗi, nguyên nhân, fix, kiểm chứng, tổng quát hóa và guard → Research-Experience; mọi scientific finding nhỏ/lớn, known/conjecture/negative/counterexample/theorem/mechanism/algorithm → repo đề tài. Không công khai phát hiện riêng ở kho chung; nếu bị chặn, ghi CENTRAL_SYNC_PENDING hoặc PROJECT_SYNC_PENDING. Không mất dữ liệu hay nhân bản claim.
+57. **Hai đích lưu trữ:** lỗi, nguyên nhân, fix, kiểm chứng, tổng quát hóa và guard → ReGuide; mọi scientific finding nhỏ/lớn, known/conjecture/negative/counterexample/theorem/mechanism/algorithm → repo đề tài. Không công khai phát hiện riêng ở kho chung; nếu bị chặn, ghi CENTRAL_SYNC_PENDING hoặc PROJECT_SYNC_PENDING. Không mất dữ liệu hay nhân bản claim.
 58. **Sổ đóng góp chuẩn:** mỗi finding có ID/file riêng, index xếp theo I0–I4, novelty và evidence độc lập, proof/run/nguồn, dependency, giới hạn, paper role, revision và bước xác minh. Hợp nhất trùng, giữ kết quả bị bác bỏ và cập nhật dependents; không nhận conjecture/known là mới hoặc tính điểm thành xác suất accept.
 59. **Bản đồ paper candidate:** nhóm F-ID theo central claim, dependency closure, core/support/appendix, novelty/evidence và overlap. Đề xuất subset hoàn chỉnh cho workshop phù hợp, tập kết quả tổng quát cho A/A* hoặc nhiều bài độc lập khi thật sự có đóng góp riêng. Kiểm policy/rank/track; không salami-slice, không trùng submission, không tăng WIP quá 3, giữ #27 và G0–G6. Mục tiêu vẫn ≥20 paper A* hướng NeurIPS 70–90%, không bảo đảm.
 
@@ -120,7 +121,7 @@ Nguồn: yêu cầu người dùng tự động gom lỗi và contributions/find
 62. **Đánh giá lặp theo bằng chứng:** screening G1/G2, panel G4, red-team G5, audit G6; ghi snapshot, paper/F-ID, nguồn, điểm neo, T70, loại dự báo, bất định và 1–3 việc nâng chất lượng quan trọng nhất trong repo đề tài. Mục tiêu 20 A*, 70–90% và tối đa 3 ACTIVE giữ nguyên; không hạ cổng để đạt số lượng.
 
 ## O. Tiết kiệm token và giữ repo gọn
-63. **Tối giản ngữ cảnh:** chỉ đọc, tìm kiếm và ghi lại thông tin có tác động trực tiếp đến quyết định, tính đúng đắn, tốc độ hoặc giá trị khoa học của công việc hiện tại. Không chủ động tìm, đọc, sao chép hay tóm tắt quy định chung của Kaggle hoặc nền tảng khác khi không liên quan; không biến repo thành kho policy. Chỉ tra cứu điểm tối thiểu khi một yêu cầu cụ thể về quyền, giới hạn thực tế, bảo mật, an toàn hoặc xuất bản ảnh hưởng trực tiếp đến tác vụ; vẫn tuân thủ các ràng buộc áp dụng. Giữ kinh nghiệm kỹ thuật thực nghiệm, giới hạn lập lịch nội bộ, lỗi và cách sửa có thể tái sử dụng. Đọc index, diff và phần liên quan trước; không đọc lại tài liệu không đổi, không lưu trùng, không ghi log thừa. Không loại bỏ bằng chứng bất lợi hoặc lỗi thực sự có ý nghĩa để tiết kiệm token.
+63. **Tối giản ngữ cảnh:** bắt đầu từ HANDOFF/checkpoint mới nhất và [AGENTS](../AGENTS.md); chỉ đọc phần liên quan hoặc đã đổi. Không tìm/lưu quy định Kaggle/nền tảng chung, hướng dẫn setup đã hoàn tất hoặc bản sao nội dung đã có. Giữ bằng chứng, lỗi và các giới hạn vận hành cần thiết.
 
 ## P. Vòng lặp tự chủ và tiếp tục sau reset
 64. **Tự thực thi liên tục:** nghĩ ý tưởng → phân tích toán/prior art → code + kiểm đúng/tối ưu + FREEZE → chạy local hoặc Kaggle CPU/GPU khi cần → thu và kiểm kết quả → cập nhật findings/lỗi/assessment → nghĩ và thực thi bước tiếp. Không dừng sau một vòng hoặc yêu cầu prompt tiếp theo khi vẫn có việc khả thi trong phạm vi đã giao. Giữ 2–3 ACTIVE, giới hạn tài nguyên và checkpoint hiện hành.

@@ -1,5 +1,5 @@
 # Research checkpoints · project
-Copy to research/checkpoints/README.md. This index starts empty; it is not a claim of completed checkpoints. Source: docs/research-memory-protocol.md in Research-Experience.
+Copy to research/checkpoints/README.md. This index starts empty; it is not a claim of completed checkpoints. Source: docs/research-memory-protocol.md in ReGuide.
 
 ## Current state
 - Project / authorized branch:

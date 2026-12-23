@@ -1,5 +1,5 @@
 # Contribution register · project
-Copy to research/contributions/README.md in the topic repo. Source: docs/research-memory-protocol.md in Research-Experience. This template contains no scientific findings. Link actual finding cards by relative file path. Keep one canonical register; rank by I4 → I0 → UNKNOWN, then evidence/novelty. Do not duplicate the same claim across rows.
+Copy to research/contributions/README.md in the topic repo. Source: docs/research-memory-protocol.md in ReGuide. This template contains no scientific findings. Link actual finding cards by relative file path. Keep one canonical register; rank by I4 → I0 → UNKNOWN, then evidence/novelty. Do not duplicate the same claim across rows.
 
 ## Quick view
 - Project, authorized branch, revision and last checkpoint:

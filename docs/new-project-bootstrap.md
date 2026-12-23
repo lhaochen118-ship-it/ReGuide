@@ -1,16 +1,16 @@
 # Dựng và tiếp quản một dự án nghiên cứu
 
-Nguồn chuẩn duy nhất là Research-Experience main. Áp dụng [bản đồ thực thi](execution-map.md), [master prompt](autonomous-research-agent.md) và [quy tắc](working-rules.md). Giữ kinh nghiệm có nguồn từ QuantizeMath và các dự án sau; không tạo các bản hướng dẫn theo phiên bản.
+Nguồn chuẩn duy nhất là ReGuide main. Áp dụng [bản đồ thực thi](execution-map.md), [master prompt](autonomous-research-agent.md) và [quy tắc](working-rules.md). Giữ kinh nghiệm có nguồn từ QuantizeMath và các dự án sau; không tạo các bản hướng dẫn theo phiên bản.
 
 Chỉ đồng bộ phần cần thiết cho dự án; dùng index/diff, không thu thập quy định nền tảng chung, không copy tài liệu không liên quan hoặc đọc lại nội dung không đổi. Giữ nguồn chuẩn và kiểm điểm ràng buộc cần thiết theo #63.
 
-**Chế độ điều phối tập trung ReImple (áp dụng cho mọi tài khoản trong pool):** [ReImple](https://github.com/lhaochen118-ship-it/ReImple) là đường duy nhất cấp lease/submit/poll/collect; [ReImple-Lab](https://github.com/lhaochen118-ship-it/ReImple-Lab) lưu kết quả theo branch TOPIC / folder DIRECTION / runs/PROCESS_ID. Đọc [hướng dẫn worker](https://github.com/lhaochen118-ship-it/ReImple/blob/main/docs/WORKERS.md) và [resource model](https://github.com/lhaochen118-ship-it/ReImple/blob/main/docs/RESOURCE_MODEL.md). Không xin/đọc token pool trong Agent, không tự push Kaggle, không dùng ledger/queue_guard cục bộ để cấp slot hoặc đổi tài khoản. Khi hệ thống chưa nghiệm thu, làm offline/local và lưu job chờ; không bypass. Mọi hướng dẫn push trực tiếp trong tài liệu cũ chỉ là kinh nghiệm lịch sử hoặc áp dụng cho môi trường cô lập ngoài pool, có quyền riêng và được xác nhận không tranh chấp.
+**Pool ReImple:** lease/submit/poll/collect chỉ qua [coordinator](https://github.com/lhaochen118-ship-it/ReImple/blob/main/docs/WORKERS.md); identity, lịch hạn chế, quota và grant theo [resource model](https://github.com/lhaochen118-ship-it/ReImple/blob/main/docs/RESOURCE_MODEL.md).
 
-## 1. Khởi động và kiểm quyền
-1. Tạo/clone repo đề tài, làm trên nhánh được giao, không force-push hoặc PR khi chưa được yêu cầu. Đồng bộ hướng dẫn từ Research-Experience main; nếu copy snapshot phục vụ chạy offline, ghi SHA nguồn và kiểm thay đổi trước mỗi phiên, không duy trì chỉ thị mâu thuẫn.
+## 1. Khởi tạo hoặc tiếp quản
+1. Tạo/clone repo đề tài, làm trên nhánh được giao, không force-push hoặc PR khi chưa được yêu cầu. Đồng bộ hướng dẫn từ ReGuide main; nếu copy snapshot phục vụ chạy offline, ghi SHA nguồn và kiểm thay đổi trước mỗi phiên, không duy trì chỉ thị mâu thuẫn.
 2. Xác định mục tiêu cụ thể, baseline, hội nghị, dữ liệu, quyền truy cập, ngân sách, giới hạn và file do tiến trình khác quản lý (ví dụ danh sách bài báo .xlsx được hay không được sửa/commit). Hỏi một lần nếu thực sự thiếu thông tin/quyền.
-3. Chép hoặc ánh xạ AGENTS.md, CLAUDE.md, docs/, templates/, tools/, lessons/, ideas/README.md và .gitignore khi cần. Giữ nội dung nghiên cứu riêng tại repo đề tài, không công khai dữ liệu/secret/phát hiện riêng lên kho kinh nghiệm.
-4. Đọc [chỉ thị người dùng](research-directive.md), [sổ lỗi](../lessons/README.md), [error learning](error-learning-protocol.md), [research memory](research-memory-protocol.md) và hồ sơ sẵn có. Mục tiêu ít nhất 20 A* hướng NeurIPS 70–90% là khát vọng có căn cứ; không bảo đảm accept.
+3. Dẫn tới ReGuide bằng SHA đã chọn, chỉ lấy template/tool cần dùng; không chép cả docs/lessons vào repo đề tài. Giữ nghiên cứu và raw evidence tại repo đề tài.
+4. Khôi phục hồ sơ hiện có, mở tài liệu theo [AGENTS](../AGENTS.md). Mục tiêu nghiên cứu lấy từ task đã giao; không lặp setup đã hoàn tất.
 
 ## 2. Khởi tạo hoặc khôi phục hồ sơ đề tài
 - ideas/ và [IDEA template](../templates/IDEA_TEMPLATE.md): rà prior art và các hướng hiện hữu trước khi chọn; 2–3 ACTIVE tối đa 3, mọi hướng khác lưu BACKLOG. Không mở thêm job chỉ vì có ý tưởng mới.
@@ -20,14 +20,14 @@ Chỉ đồng bộ phần cần thiết cho dự án; dùng index/diff, không t
 - Với repo cũ, ánh xạ cấu trúc tương đương thay vì nhân bản; backfill từ artifact/commit/log thật, ghi cursor và nguồn chưa đọc, không bịa kết quả.
 
 ## 3. Chuẩn bị compute, kiểm thử và bắt đầu
-1. Nếu dùng pool ReImple, đăng ký process, cấp lease và submit qua coordinator; đối chiếu trạng thái, quota, grant và smoke test theo [resource allocation](resource-allocation.md). Không yêu cầu token riêng hoặc chạy ledger local để admission. Chỉ môi trường cô lập ngoài pool đã được xác nhận mới dùng quy trình CLI lịch sử.
+1. Nếu dùng pool ReImple, đăng ký process, cấp lease và submit qua coordinator; đối chiếu trạng thái, quota, grant và smoke test theo [resource allocation](resource-allocation.md). Không chạy ledger local để admission hoặc yêu cầu lại token của pool.
 2. Rà code từng chi tiết, profile và kiểm reference/regression, pilot batch/dual GPU; kiểm số và prior art theo [playbook](research-playbook.md). Khóa giao thức FREEZE trước data; chỉ chạy phần còn thiếu.
-3. Chạy `python tools/ideas_check.py`, `bash tools/audit/secret_scan.sh` và test/compile phù hợp trước commit. Khi có số liệu, chép tools/audit/verify_claims_template.py thành experiments/verify_claims.py và khai báo claim để đối chiếu raw data.
-4. Ghi ngay insight/sự cố; checkpoint sau tối đa 3 bước có ý nghĩa hoặc ranh giới an toàn sau 30 phút, sau batch/trước gate/handoff. Lỗi tổng quát đã sanitize commit Research-Experience main; findings/CP/paper plans commit repo đề tài. Kiểm read-back, ghi receipt/pending. Tiếp tục công việc trong giới hạn 3 ACTIVE; chỉ viết paper/REPRO cuối hướng sau G6.
+3. Chạy `python tools/ideas_check.py` khi thay đổi cấu trúc idea và test/compile phù hợp phần vừa đổi. Khi có số liệu, chép tools/audit/verify_claims_template.py thành experiments/verify_claims.py và khai báo claim để đối chiếu raw data.
+4. Ghi ngay insight/sự cố; checkpoint sau tối đa 3 bước có ý nghĩa hoặc ranh giới an toàn sau 30 phút, sau batch/trước gate/handoff. Lỗi tổng quát đã sanitize commit ReGuide main; findings/CP/paper plans commit repo đề tài. Kiểm read-back, ghi receipt/pending. Tiếp tục công việc trong giới hạn 3 ACTIVE; chỉ viết paper/REPRO cuối hướng sau G6.
 
 ## Chuyển kinh nghiệm giữa các repo (bài học từ chính việc dựng kho này)
 - Một lượt chép ban đầu bởi subagent (đọc mọi nhánh) vẫn sót; người dùng hỏi lại "còn sót không?" 3 lần, mỗi lần kiểm cơ học lại tìm thêm: lần 2 ≈ 15 mục (đo kernel CPU, lỗi solver/dung sai, hậu kiểm/holdout, báo cáo đợt); lần 3 tìm trong transcript phiên (công cụ tra cứu tài liệu) và trong comment code + log chạy (bắt OOM theo lượt, log `peak_gb`, cảnh báo vô hại).
-- Quy trình kiểm cơ học đã dùng (nên làm ngay từ lượt đầu):
+- Quy trình lịch sử dưới đây chỉ áp dụng khi được giao nhập toàn bộ một kho kinh nghiệm; tiếp quản thường lệ dùng checkpoint/diff:
   1. Lấy mọi nhánh: `git fetch --depth=200 origin '+refs/heads/*:refs/remotes/origin/*'`; liệt kê mọi file văn bản; file nào chưa được nhắc trong docs đích thì phân loại (kinh nghiệm / mã nghiên cứu riêng).
   2. **Độ phủ từng dòng**: với mỗi dòng nguồn, tỉ lệ token đặc trưng có trong docs đích; in các dòng < 40 % có từ khoá (kaggle, gpu, cpu, oom, thread, quota, rule, audit, seed, cache, lỗi, …) rồi đọc từng dòng.
   3. Commit message của mọi nhánh (lọc theo từ khoá fix/oom/kaggle/rule/audit…).

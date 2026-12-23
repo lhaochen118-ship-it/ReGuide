@@ -1,6 +1,6 @@
 # Chuẩn đánh giá chất lượng khoa học và triển vọng NeurIPS
 
-Chỉ thị thực thi hiện hành trên Research-Experience main. Nguồn: yêu cầu người dùng ngày 21/12/2026 về việc định nghĩa rõ mục tiêu “xứng đáng 70% được accept tại NeurIPS”. Áp dụng cho mọi proposed method/candidate; không tạo bộ phiên bản riêng. [Master prompt](autonomous-research-agent.md) và [working rules](working-rules.md) quy định các gate; tài liệu này sở hữu quy trình đối chiếu và đánh giá.
+Chỉ thị thực thi hiện hành trên ReGuide main. Nguồn: yêu cầu người dùng ngày 21/12/2026 về việc định nghĩa rõ mục tiêu “xứng đáng 70% được accept tại NeurIPS”. Áp dụng cho mọi proposed method/candidate; không tạo bộ phiên bản riêng. [Master prompt](autonomous-research-agent.md) và [working rules](working-rules.md) quy định các gate; tài liệu này sở hữu quy trình đối chiếu và đánh giá.
 
 ## 1. Mục tiêu và cách hiểu đúng
 Hãy phát triển công trình đến mức có đóng góp khoa học quan trọng, nguyên bản, đúng đắn và được kiểm chứng đủ mạnh để một reviewer am hiểu, khó tính nhưng công tâm có lý do thuyết phục để khuyến nghị Accept tại NeurIPS main track. Mục tiêu ít nhất 20 công trình A* độc lập, hướng tới triển vọng accept 70–90% từng manuscript trưởng thành, tối thiểu 70% khi có căn cứ. Không cố chấm điểm cao để đạt mục tiêu. Đánh giá trung thực cả kết quả tích cực lẫn hạn chế; không tự hạ đánh giá chỉ vì bài do AI hỗ trợ.
