@@ -235,6 +235,15 @@ class IdeasCheck(Case):
             "1. first stray `\n2. [real link](missing.md) `\n",
             "- parent\n  - first stray `\n  - [real link](missing.md) `\n",
             "1. parent\n   - first stray `\n2. [real link](missing.md) `\n",
+            # Another list type starts a new list, even when its marker is empty or not 1.
+            "- first stray `\n+\n  [real link](missing.md) `\n",
+            "- first `\nlazy\n2. [real link](missing.md) `\n",
+            "1. first stray `\n2) [real link](missing.md) `\n",
+            "- parent\n  - first stray `\n  +\n    [real link](missing.md) `\n",
+            # The next marker may be indented less than the previous one.
+            "   1. first stray `\n2. [real link](missing.md) `\n",
+            " * first stray `\n2. [real link](missing.md) `\n",
+            "- parent\n    - first stray `\n   +\n     [real link](missing.md) `\n",
         ):
             with self.subTest(broken=text):
                 result = self.check(self.GOOD, text)
@@ -245,6 +254,11 @@ class IdeasCheck(Case):
             "`example\n2. [example](missing.md)\n`\n",
             "- `example\n  2. [example](missing.md)\n  `\n",
             "2. `example\n   [example](missing.md)\n   `\n",
+            "`example\n+\n  [example](missing.md) `\n",
+            "- `example\n  +\n  [example](missing.md) `\n",
+            "- `example\n[example](missing.md)\n`\n",
+            "- `example\n      2. [example](missing.md)\n  `\n",
+            "*\n`example\n2. [example](missing.md) `\n",
         ):
             with self.subTest(code=text):
                 result = self.check(self.GOOD, text)

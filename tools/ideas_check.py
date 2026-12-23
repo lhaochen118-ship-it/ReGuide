@@ -23,7 +23,7 @@ def without_code_spans(text):
     it is not a full CommonMark container/block parser.
     """
     span = re.compile(r"(?<!`)(`+)(?!`)(?:(?!\n[ \t]*\n)[\s\S])*?(?<!`)\1(?!`)")
-    output, paragraph, items = [], [], []
+    output, paragraph, items = [], [], []  # items: content column of each open list item
 
     def flush():
         output.append(span.sub("``", "".join(paragraph)))
@@ -40,21 +40,24 @@ def without_code_spans(text):
         if marker:
             token = marker[2]
             ordered = token[0].isdigit()
-            kind = "ordered" if ordered else token
-            parents = [item for item in items if item[1] <= indent]
-            siblings = [item for item in items if item[0] <= indent < item[1]]
-            base = parents[-1][1] if parents else 0
-            same_list = any(item[2] == kind for item in siblings)
-            # A non-1 ordered marker cannot interrupt an ordinary paragraph.
+            parents = [end for end in items if end <= indent]
+            base = parents[-1] if parents else 0
+            # Outside an open item, any marker starts a new item, even one of another list type.
+            # Within the same item, an empty or non-1 ordered marker cannot interrupt a paragraph.
+            leaves_item = len(parents) < len(items)
             interrupts = bool(marker[4]) and (not ordered or int(token[:-1]) == 1)
-            if indent - base <= 3 and (not paragraph or same_list or interrupts):
+            if indent - base <= 3 and (not paragraph or leaves_item or interrupts):
                 flush()
-                padding = len(marker[3] or " ")
+                padding = len(marker[3]) if marker[4] else 1
                 content = indent + len(token) + (padding if padding <= 4 else 1)
-                items = parents + [(indent, content, kind)]
+                items = parents + [content]
+                if not marker[4]:
+                    # An empty item opens no paragraph, so an unindented next line is outside it.
+                    output.append(line)
+                    continue
         elif not paragraph:
             # An unindented paragraph after a blank line leaves the old list.
-            items = [item for item in items if item[1] <= indent]
+            items = [end for end in items if end <= indent]
         paragraph.append(line)
     flush()
     return "".join(output)
