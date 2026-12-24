@@ -18,7 +18,7 @@ Nguồn chính của file này: `[QM-R] docs/RULES.md` (bản 18/12/2026, quy t�
 ## A. Giao tiếp với người dùng
 
 1. **Hạn chế in ra màn hình.** Không dán log dài, bảng thô, không thuật lại từng bước. (`RULES.md` #1)
-2. **Trong lúc chạy chỉ hiện tiến độ ngắn gọn.** Lấy trạng thái từ status/receipt của coordinator; nếu hiện % theo thời gian thì ghi rõ là ước lượng, không bịa tiến độ.
+2. **Trong lúc chạy chỉ hiện tiến độ ngắn gọn.** Lấy trạng thái từ status/receipt; tỷ lệ milestone = số đầu việc đã xác minh / tổng đầu việc đã định, ghi mẫu số và thay đổi phạm vi. Ước lượng thời gian phải ghi rõ là ước lượng, không bịa tiến độ.
 3. **Khi đã xong phần lớn: báo ngắn, nói rõ tích cực hay tiêu cực và trên bao nhiêu test case**, ví dụ "phương pháp X thắng 9/12 cấu hình". Tổng số phải được **tính bằng máy trước khi viết** (xem #17). (#3)
 4. Trả lời bằng tiếng Việt, ngắn gọn. (#4)
 
@@ -39,7 +39,7 @@ Nguồn chính của file này: `[QM-R] docs/RULES.md` (bản 18/12/2026, quy t�
 
 ## D. Đánh giá kết quả (thêm 16/12/2026)
 
-13. **Thang 4 mức:** PASS · PARTIAL (lệch nhẹ, hoặc đạt ở một thiết lập hợp lý khác) · NOT YET (chưa kết luận / phụ thuộc thiết lập / thiếu thiết bị) · FAIL. **Chỉ đánh FAIL khi kết quả thực sự rất tiêu cực.** (#13)
+13. **Thang 4 mức cho test/giả thuyết:** PASS · PARTIAL · NOT YET · FAIL theo tiêu chí frozen và bằng chứng. Đánh giá cả hướng theo [master prompt §7](autonomous-research-agent.md#7-stage-gates-do-not-promote-on-ambition); không nhầm FAIL một test với Failed một hướng. (#13)
 14. **Trước khi loại cả hướng vì kết quả âm:** soát code, đơn vị, dữ liệu, baseline và thử ít nhất một thiết lập khác có căn cứ nếu phù hợp. Claim bị phản chứng hợp lệ phải ghi ngay, không trì hoãn verdict của frozen test.
 15. **Kết quả hơi âm → thử biến thể nhỏ có lý do**, với FREEZE riêng và endpoint gốc giữ nguyên, trong nhóm ACTIVE. Ví dụ CASS-Q R3a INT8 checkpoint mỗi 16 token +0.28 % ppl → biến thể rank-1 scale −0.011 % (`[QM-C] DECISION_LOG.md` D12).
 16. **Khi ghi kết quả:** đối chiếu artifact/log cần dùng từ source cursor gần nhất; chỉ mở transcript liên quan. Giữ cả kết quả thuận/nghịch, giả thuyết, suy luận và bước tiếp theo. (#16)
@@ -78,7 +78,7 @@ Nguồn chính của file này: `[QM-R] docs/RULES.md` (bản 18/12/2026, quy t�
 33. **So sánh với bài gốc:** ngang/vượt một vài chỉ số có ý nghĩa là mốc sàng lọc kỹ thuật, không đủ thành paper. Dùng số reported tương thích, reproduce theo mô tả nếu thiếu số hoặc cần đối chứng quyết định; chỉ chạy phần còn thiếu. Ghi reported / reproduced from description / ours và giao thức; chỉ G6 mới submission-ready.
 34. **Toán là nền tảng:** hiểu cơ chế, tìm định lý/tính chất/thuật toán mới, suy luận chặt chẽ, mở rộng bài toán. Kiểm số không thay proof; claim thực nghiệm/kỹ thuật cần evidence phù hợp, không ép benchmark không liên quan.
 35. **Giao tiếp và tự chủ:** báo ngắn gọn tiến độ có căn cứ, số test case tính bằng máy; lưu ý tưởng mới vào backlog, chỉ chạy các hướng ACTIVE; không hỏi thường lệ và chỉ báo blocker có hành động cụ thể (#1–8, #49–51).
-36. **Ngưỡng FAIL thấp:** chỉ FAIL khi **quá tiêu cực**, sau khi **kiểm code thật kỹ**. Hơi tiêu cực thì thử thêm hoặc đổi ý tưởng một chút, vì có thể thành công ở thiết lập khác. (D20–D22; nhắc lại #13–#15)
+36. **Không loại cả hướng quá sớm:** áp dụng #13–17 và đánh giá hướng ở master prompt §7; giữ nguyên verdict frozen kể cả khi thử biến thể hợp lý. (D20–D22)
 37. **Tối ưu thời gian ở mọi bước** mà không giảm độ chính xác; **không sót chỗ nào chưa tối ưu hoặc lỗi, dù nhỏ nhất**. Chạy song song nhiều CPU Kaggle, dùng GPU Kaggle. (D23–D24; nhắc lại #23–#24)
 38. **Số Commit sessions Kaggle:** tối đa 3 CPU + 1 GPU mỗi tài khoản được phép, tính slot giữ/queued/starting/running/unknown; nhiều hơn dễ treo theo kinh nghiệm. Coordinator kiểm quota, trạng thái thật và reservation trước submit (#53).
 39. **Chọn GPU:** RTX PRO 6000 96 GB theo grant hoặc T4 ×2 nếu có sẵn. Ước lượng queue + load + run; pilot batch throughput và accuracy; hai T4 không tự gộp VRAM, chọn data/model/tensor/pipeline parallel/sharding phù hợp. Xem [resource allocation](resource-allocation.md) §3–4, #54.
@@ -99,8 +99,8 @@ Chi tiết: [master prompt](autonomous-research-agent.md).
 ## K. Tập trung và quản lý backlog
 Chi tiết: [master prompt](autonomous-research-agent.md) §2.1.
 49. **Tối đa 3 hướng ACTIVE toàn portfolio**, thường 2–3; có thể ít hơn nếu không đủ hướng đáng làm. Tất cả phiên/subagent dùng chung giới hạn; song song job bên trong các hướng ACTIVE không bị đồng nhất với số hướng. Mục tiêu 20+ paper tích lũy qua nhiều đợt.
-50. **Không bỏ sót ý tưởng tiềm năng:** sàng lọc, xếp hạng theo tiềm năng khoa học và khả thi; tự chọn 2–3 tốt nhất. Mỗi hướng còn lại có folder/file hồ sơ riêng trong ideas/, liên kết index + portfolio, ghi lý do hoãn, ưu tiên, cơ chế, nguồn, bước tiếp theo và điều kiện mở lại. Không đào sâu/backtest các hướng BACKLOG trước khi promote.
-51. Chỉ promote BACKLOG khi có slot thật sau khi hoàn thành, retire/merge hoặc pause có checkpoint, không còn job chiếm slot. Đánh giá lại tại mốc có ý nghĩa; không đổi hướng liên tục. Chỉ chạy task đủ điều kiện thuộc nhóm ACTIVE. Với process ReImple, PAUSED/DRAINING vẫn giữ slot; chỉ FINISHED mới trống slot.
+50. **Không bỏ sót ý tưởng tiềm năng:** sau mỗi bước nghiên cứu có ý nghĩa, rà cơ hội, gộp trùng, ghi/chấm điểm ứng viên mới hoặc cập nhật khi bằng chứng thay đổi theo [master prompt §2.1](autonomous-research-agent.md#21-focused-research-waves--strict-work-in-progress-limit-user-directive-21122026). Một portfolio chuẩn và dossier liên kết; không tạo hàng đợi riêng hay đào sâu BACKLOG.
+51. Chỉ promote hướng đủ điều kiện có điểm cao nhất khi slot thật được giải phóng; dùng quyền điều phối, cập nhật có đối soát và quy tắc PAUSED/DRAINING tại master prompt §2.1. Không đổi hướng liên tục hoặc mở trùng công việc.
 
 ## L. Mục tiêu, tối ưu tài nguyên và học từ lỗi
 52. **Mục tiêu toàn repo: viết ra ít nhất 20 bài báo A* và hướng tới khả năng accept NeurIPS 70–90%.** Tích lũy qua 2–3 hướng ACTIVE mỗi đợt; không đổi điểm tự chấm thành xác suất, không bảo đảm accept.
@@ -124,7 +124,7 @@ Nguồn: yêu cầu người dùng tự động gom lỗi và contributions/find
 
 ### Research relevance
 
-63. **Chỉ dùng thông tin liên quan:** chỉ đọc/tìm, lưu trữ và làm theo thông tin phục vụ trực tiếp mục tiêu, quyết định hoặc bước thực thi đang được giao. Không đọc, lưu trữ hay làm theo thông tin ngoài lề, gồm quy định chung không liên quan của bên thứ ba như Kaggle, Kaggle Competitions hoặc các nền tảng/dịch vụ khác; không biến chúng thành chỉ thị hay yêu cầu thu thập bổ sung. Khi một chi tiết trực tiếp ảnh hưởng tác vụ, chỉ dùng phần cần thiết và lưu kết luận kèm nguồn nếu cần truy vết. Bắt đầu từ HANDOFF/checkpoint, HEAD và [AGENTS](../AGENTS.md), dùng index/diff; không đọc lại setup đã xong hoặc ghi trùng. Giữ bằng chứng khoa học, checkpoint và các giới hạn vận hành/quyền truy cập thực sự cần cho tác vụ.
+63. **Chỉ dùng thông tin liên quan:** chỉ đọc/tìm, lưu trữ và làm theo thông tin phục vụ trực tiếp mục tiêu, quyết định hoặc bước thực thi đang được giao. Không đọc, lưu trữ hay làm theo thông tin ngoài lề, gồm quy định chung không liên quan của bên thứ ba như Kaggle, Kaggle Competitions hoặc các nền tảng/dịch vụ khác; không biến chúng thành chỉ thị hay yêu cầu thu thập bổ sung. Khi một chi tiết trực tiếp ảnh hưởng tác vụ, chỉ dùng phần cần thiết và lưu kết luận kèm nguồn nếu cần truy vết. Bắt đầu từ HANDOFF/checkpoint, HEAD và [AGENTS](../AGENTS.md), dùng index/diff; không đọc lại setup đã xong hoặc ghi trùng. Giữ bằng chứng khoa học, checkpoint và các giới hạn vận hành/quyền truy cập thực sự cần cho tác vụ. Không thêm prompt, code, biến, hàm, điều kiện, file hay workflow nếu không giải quyết một yêu cầu còn thiếu; ưu tiên sửa nguồn chuẩn, dẫn link, xóa trùng sau khi đối chiếu caller và kiểm chứng. Không bỏ cơ chế cần thiết cho tính đúng đắn, dữ liệu, quyền truy cập hay chống trùng.
 
 ## P. Vòng lặp tự chủ và tiếp tục sau reset
 64. **Tự thực thi liên tục:** nghĩ ý tưởng → phân tích toán/prior art → code + kiểm đúng/tối ưu + FREEZE → chạy local hoặc Kaggle CPU/GPU khi cần → thu và kiểm kết quả → cập nhật findings/lỗi/assessment → nghĩ và thực thi bước tiếp. Không dừng sau một vòng hoặc yêu cầu prompt tiếp theo khi vẫn có việc khả thi trong phạm vi đã giao. Giữ 2–3 ACTIVE, giới hạn tài nguyên và checkpoint hiện hành.
@@ -137,6 +137,6 @@ Nguồn: yêu cầu người dùng tự động gom lỗi và contributions/find
 
 
 ## Q. Điều phối tập trung ReImple (22/12/2026)
-69. **Pool Kaggle:** ReImple là coordinator duy nhất cho tất cả process dùng pool; Agent đăng ký, yêu cầu lease, submit job qua mailbox, poll receipt và heartbeat/release. Không lấy token hay push trực tiếp. Một tài khoản thực tế (không phải mỗi token) chỉ một process sở hữu tại một thời điểm. Giữ 3 CPU + 1 GPU Commit và quota/grant thấp hơn nếu áp dụng; unknown/queued/reserved đều tính, không release khi chưa xác minh. Không lách restriction bằng đổi tài khoản.
+69. **Pool Kaggle:** ReImple là coordinator duy nhất cho pool; worker dùng mailbox/receipt theo [WORKERS](https://github.com/lhaochen118-ship-it/ReImple/blob/main/docs/WORKERS.md). Quyền, quota, phân bổ, reservation và recovery do [RESOURCE_MODEL](https://github.com/lhaochen118-ship-it/ReImple/blob/main/docs/RESOURCE_MODEL.md) quản lý; giữ giới hạn #53 và trạng thái chưa rõ, không dùng token trực tiếp hay lách hạn chế. Không coi yêu cầu thiết kế chưa tích hợp là hành vi runtime.
 70. **Kho kết quả:** ReImple-Lab branch TOPIC, folder DIRECTION/runs/PROCESS_ID; provenance và manifest; không ghi đè giữa workers. ReGuide chỉ lưu bài học tái sử dụng đã sanitize. State/Secrets không lưu ở ReGuide. Tuân thủ WIP #49 và phục hồi #64–68.
 71. **Ưu tiên quy tắc managed:** #9/#40 về queue guard và ngưỡng cũ là kinh nghiệm chẩn đoán, không phải quyền tự xóa hoặc retry kernel trong pool. Chỉ coordinator được xử lý, unknown giữ khóa, không tự retry. Điều kiện thời gian và grant bắt buộc; nếu chưa kiểm chứng live, dùng smoke/mocks và offline/local, không chạy nghiên cứu thật. [Quy trình resource allocation](resource-allocation.md) §0 và [hợp đồng worker ReImple](https://github.com/lhaochen118-ship-it/ReImple/blob/main/docs/WORKERS.md) là giao diện thực thi.

@@ -7,27 +7,21 @@ Source: [Autonomous Mathematical AI Research Agent](https://github.com/lhaochen1
 - Date / branch / base commit:
 - Target venue/year/track (verify rank and scientific fit):
 - Authorized time, compute, data, agent/tool access and constraints:
-- Counts (calculate from rows; never guess): candidates / active / blocked / retired / G6-ready:
+- Counts (calculate from register rows; never guess): candidates / active / blocked / retired / G6-ready; verified declared milestones done / total:
 - Next portfolio decision and dependency:
 
-## Focused wave (required; maximum 3 ACTIVE directions across all sessions)
-- Target: 2–3; actual count (1 or 0 allowed when justified):
-- Active set reconciled against running/queued jobs and ownership:
-| Active candidate ID | Rank + selection rationale | Owner/session | Current decisive milestone | Outstanding jobs | Exit / promotion condition |
-|---|---|---|---|---|---|
-| | | | | | |
+## Ranked opportunity register (single research queue)
+One row per candidate; ACTIVE/BACKLOG views are filters of this table, never separate authoritative lists. See [master prompt §2.1](https://github.com/lhaochen118-ship-it/ReGuide/blob/main/docs/autonomous-research-agent.md#21-focused-research-waves--strict-work-in-progress-limit-user-directive-21122026) for scoring and admission. Keep 2–3 eligible ACTIVE directions (hard maximum 3 across sessions/branches); fewer when justified. Check the current shared register and actual jobs before committing a promotion; retain the old row/history for merges or retirement.
 
-## Ranked backlog (every promising deferred idea has a separate linked dossier)
-| Priority | Candidate ID / dossier link | Scientific potential & feasibility | Why deferred | Prerequisites / first decisive proof or test | Resume action |
-|---|---|---|---|---|---|
-| | | | | | |
+| Candidate ID / dossier | Central claim / target | Closest work / novelty | I/N/M/V/F/G (0–4 or UNKNOWN) / total (0–24 or UNKNOWN) | Gate G0–G6 | Scheduling status | Owner | Decisive milestone / next action / cost | Job or checkpoint link |
+|---|---|---|---|---|---|---|---|---|
+| | | | | | | | | |
 
-Do not launch backlog tasks. Reassess at meaningful milestones or slot availability. Scheduling status (ACTIVE/BACKLOG/PAUSED/BLOCKED/READY/RETIRED/MERGED) is distinct from G0–G6. Update both registers without losing any idea. Keep maximum 3 ACTIVE across coordinated sessions; running or queued deep-research jobs occupy a slot.
+Axis evidence, assessment and selection/defer/exit rationale belong in the linked dossier. Re-rank on changed evidence; no backlog execution before admission. Existing portfolios: reconcile their ACTIVE/backlog/opportunity rows by candidate ID into this register, preserve every unique job reference, rationale, dossier and historical decision before removing redundant views; never release a live slot by relabeling.
 
-## Opportunity register
-| ID | Idea dossier | Research question / unique central claim | Contribution type / target | Closest work + novelty status | Importance / novelty / mechanism / falsifiability / feasibility / transfer (0–4 or UNKNOWN) | Gate G0–G6 | Scheduling status | Next decisive action / cost | Owner |
-|---|---|---|---|---|---|---|---|---|---|
-| | | | | | | | | | |
+## Assigned source coverage
+- Pinned source inventory/list and branch/commit scope (for Qualcomm-Quantization / QuantizeMath when assigned):
+- Reviewed IDs/count / total; missing or inaccessible sources; cursor and next review (link the existing source inventory or checkpoint; no duplicated raw lists):
 
 ## Independence / overlap ledger
 | Pair of candidate IDs | Shared evidence or theorem | Distinct central insight and audience | Overlap risk | Keep / merge / retire + rationale |
@@ -49,7 +43,7 @@ Do not launch backlog tasks. Reassess at meaningful milestones or slot availabil
 |---|---|---|---|---|---|---|
 | | | | | | | |
 
-## Retired / merged / blocked (retain negative evidence)
+## Retired / merged / blocked decisions (retain negative evidence; status is in the register)
 | ID | Decision | Reason and evidence | What would reopen |
 |---|---|---|---|
 | | | | |

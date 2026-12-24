@@ -5,7 +5,7 @@ Ghi ngày, người đọc dự kiến, nhánh hoặc commit cơ sở, bài gố
 Theo quy tắc #27 (`docs/working-rules.md`), đây là ghi chú nghiên cứu. Chỉ viết paper và hướng dẫn tái lập một lần sau khi hoàn tất hướng.
 
 ## Định vị portfolio và novelty
-- Candidate ID / contribution type / gate G0–G6 / liên kết portfolio:
+- Candidate ID / contribution type / liên kết portfolio và gate hiện hành; nguồn phát hiện (bài gốc, bước nghiên cứu, commit/finding) và câu hỏi khác biệt:
 - Central claim độc lập; lý do đáng thành một paper; bài gần nhất + ma trận so sánh; rủi ro trùng hướng khác:
 - Hai cơ chế/giải pháp cạnh tranh (nếu phù hợp), phản ví dụ mạnh nhất, phép kiểm phân biệt rẻ nhất, chi phí:
 - Điều kiện promote, pivot, retire; readiness không phải xác suất accept.
@@ -32,7 +32,7 @@ Pseudocode, module, interface input/output, seed, split, đối chứng (kể c�
 
 ## Điều kiện quyết định
 
-Tiêu chí định lượng cho PASS, PARTIAL, NOT YET và khi nào kết quả bị vô hiệu do lỗi kỹ thuật. Chỉ kết luận FAIL khi đáp ứng quy tắc #13–17. Giữ mọi nhận định trong miền đã kiểm.
+Tiêu chí định lượng cho PASS, PARTIAL, NOT YET và khi nào kết quả bị vô hiệu do lỗi kỹ thuật. Chỉ kết luận FAIL khi đáp ứng quy tắc #13–17. Giữ mọi nhận định trong miền đã kiểm. Khi có đánh giá hướng đáng kể, ghi nhận định khoa học và bằng chứng theo [master prompt §7](https://github.com/lhaochen118-ship-it/ReGuide/blob/main/docs/autonomous-research-agent.md#7-stage-gates-do-not-promote-on-ambition); không tạo trạng thái runtime.
 
 ## Claim-evidence audit
 - Claim ID → giả thiết/phạm vi → proof hoặc frozen run → independent check → status → limitations. Ghi rõ KNOWN/CONJECTURE/PROVED/DISPROVED/CONDITIONAL; test số không phải proof.
@@ -44,9 +44,9 @@ Tiêu chí định lượng cho PASS, PARTIAL, NOT YET và khi nào kết quả 
 - Checkpoint delta và incident liên quan (sanitized cross-reference nếu được phép); cập nhật trước chuyển hướng/handoff theo docs/research-memory-protocol.md.
 
 ## Trạng thái điều phối
-- ACTIVE / BACKLOG / PAUSED / BLOCKED / READY / RETIRED / MERGED (tách khỏi G0–G6):
-- Priority, lý do chọn/hoãn, chi phí, điều kiện mở lại và bước đầu tiên:
-- Owner, slot ACTIVE (nếu có), job còn dở:
+- Trạng thái điều phối và owner hiện hành: xem hàng đợi portfolio; không duy trì bản sao cạnh tranh với register.
+- Liên kết hàng đợi portfolio chuẩn; lý do chọn/hoãn, chi phí, điều kiện mở lại và phép kiểm phân biệt đầu tiên. Giải thích từng điểm I/N/M/V/F/G bằng chứng cứ hoặc UNKNOWN theo [quy tắc chấm điểm](https://github.com/lhaochen118-ship-it/ReGuide/blob/main/docs/autonomous-research-agent.md#21-focused-research-waves--strict-work-in-progress-limit-user-directive-21122026); điểm và thứ hạng hiện hành chỉ ghi ở portfolio.
+- Link job/checkpoint liên quan (nếu có); không tự mở thêm slot.
 - Nếu BACKLOG: ghi đủ các mục dưới dạng ghi chú ban đầu, đánh dấu phần chưa biết UNKNOWN; không đào sâu hoặc chạy test trước khi được promote. Không cần FREEZE cho việc ghi nhận ý tưởng chưa chạy.
 
 ## Bàn giao
