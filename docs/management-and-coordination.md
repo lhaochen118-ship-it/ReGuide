@@ -7,13 +7,13 @@ Cách tổ chức công việc đã được người dùng kiểm nghiệm tron
 **Pool ReImple:** lease/submit/poll/collect chỉ qua [coordinator](https://github.com/lhaochen118-ship-it/ReImple/blob/main/docs/WORKERS.md); identity, lịch hạn chế, quota và grant theo [resource model](https://github.com/lhaochen118-ship-it/ReImple/blob/main/docs/RESOURCE_MODEL.md).
 
 ## 0. Điều phối nhiều Claude Web/CLI
-Mỗi phiên có process_id bền vững. Đăng ký topic/direction, dùng lease do coordinator cấp, lưu kết quả tại folder riêng của process. Một topic là một branch, một direction là một folder; nếu hai process cùng hướng, không ghi đè đường dẫn của nhau. Đọc receipt/status thay vì tự chỉnh resource state. Chỉ coordinator giữ Kaggle Secret và launch job. Khi phiên khôi phục, giữ process_id, đối chiếu checkpoint, job ID, lease rồi tiếp tục. Không hứa tự kích hoạt lại chat nếu runtime không hỗ trợ. Quy tắc WIP tối đa 3 hướng không đổi, không giới hạn số Agent hỗ trợ các hướng đó.
+Mỗi phiên có process_id bền vững. Đăng ký topic/direction, dùng lease do coordinator cấp, lưu kết quả tại folder riêng của process. Một topic là một branch, một direction là một folder; nếu hai process cùng hướng, không ghi đè đường dẫn của nhau. Đọc receipt/status thay vì tự chỉnh resource state. Chỉ coordinator giữ Kaggle Secret và launch job. Khi phiên khôi phục, giữ process_id, đối chiếu checkpoint, job ID, lease rồi tiếp tục. Không hứa tự kích hoạt lại chat nếu runtime không hỗ trợ. Không giới hạn số hướng nghiên cứu; mỗi bước của mô hình sinh ý tưởng chọn hướng đủ điều kiện có điểm cao nhất. Số job/agent phụ thuộc năng lực, quyền và tài nguyên thật.
 
 ## 1. Nguyên tắc nền
 
 - **Repo là bộ nhớ duy nhất giữa các phiên.** Container là tạm thời: token, cache mô hình, scratchpad đều mất. Mọi thứ cần cho phiên sau (giả thuyết, suy luận, kết quả âm, lỗi, hàng đợi) phải nằm trên GitHub, không nén ZIP (`[QM-R] docs/RULES.md` #26).
 - **Phiên mới đọc HANDOFF/checkpoint và HEAD trước**, rồi mở mục liên quan theo [AGENTS](../AGENTS.md). Dùng source cursor/diff để tiếp tục, không nạp lại toàn bộ kho.
-- **Không dừng hỏi; ghi hướng mới vào backlog; chỉ chạy task thuộc 2–3 hướng ACTIVE** (quy tắc #5, #49–51).
+- **Không dừng hỏi; ghi/chấm điểm hướng tiếp nối và chọn hướng điểm cao nhất; chạy task đã chọn đủ điều kiện** (quy tắc #5, #49–51).
 
 ---
 
@@ -121,13 +121,13 @@ Người dùng hỏi câu này nhiều lần và **mỗi lần kiểm lại theo
 - Không sửa lịch sử tài liệu theo thời điểm (`ROTATION_PREDICTIONS.md`, FREEZE cũ): chỉ thêm mới.
 
 ## 7. Điều phối nhóm ACTIVE và backlog
-Nguồn: yêu cầu mới của người dùng. Điều phối chung portfolio với tối đa 3 ý tưởng ACTIVE kể cả qua nhiều phiên/nhánh/subagent; chia công việc song song bên trong nhóm này. Mọi ý tưởng tiềm năng ngoài nhóm phải có hồ sơ riêng, index và priority BACKLOG, không tự chạy. Khi một slot trống thật sự, tự chọn hướng khả thi ưu tiên cao nhất; lưu handoff trước khi thay thế. Cập nhật active IDs, owner, job đang chạy, milestone, lý do ưu tiên và backlog trong mỗi handoff. Các hàng đợi chỉ chạy task OPEN đủ điều kiện của nhóm ACTIVE. Xem [master prompt](autonomous-research-agent.md) §2.1.
+Nguồn: chỉ thị mới nhất 25/12/2026. Một portfolio chuẩn lưu toàn bộ hướng, điểm và liên kết cha/bằng chứng. Mỗi bước chọn một hướng đủ điều kiện điểm cao nhất, đào sâu, ghi kết quả, sinh và chấm điểm các hướng tiếp nối. Các job của hướng khác vẫn chạy; không đợi slot hướng. GPT ghi requests.json, Claude tổng hợp results.json, GPT tự chọn mốc review batch theo thời lượng/giá trị thông tin. Đối chiếu ownership, FREEZE, dependency và job thật; không mở trùng. Xem [master prompt](autonomous-research-agent.md#21-ranked-opportunity-loop).
 
 ## 8. Kiểm soát chất lượng và tài nguyên
-Mục tiêu ≥20 bài A* hướng NeurIPS 70–90% (không bảo đảm), theo wave 2–3 hướng. Bàn giao có commit chuẩn ReGuide, incident IDs mới, nguyên nhân/fix/test/guard, SHA write-back hoặc CENTRAL_SYNC_PENDING; tra incident liên quan khi thao tác/thông tin thay đổi; tái dùng bài học đã xác minh. Coordinator xác minh slot thực tế 3 CPU Commit + 1 GPU Commit/tài khoản và giữ slot trước push; kiểm từng dòng code và reference trước batch, ghi hiệu năng và độ chính xác. Xem [execution map](execution-map.md), [error learning](error-learning-protocol.md).
+Mục tiêu ≥20 bài A* hướng NeurIPS 70–90% (không bảo đảm), qua các bước nghiên cứu có bằng chứng. Bàn giao có commit chuẩn ReGuide, incident IDs mới, nguyên nhân/fix/test/guard, SHA write-back hoặc CENTRAL_SYNC_PENDING; tra incident liên quan khi thao tác/thông tin thay đổi; tái dùng bài học đã xác minh. Coordinator xác minh slot thực tế 3 CPU Commit + 1 GPU Commit/tài khoản và giữ slot trước push; kiểm từng dòng code và reference trước batch, ghi hiệu năng và độ chính xác. Xem [execution map](execution-map.md), [error learning](error-learning-protocol.md).
 
 ## 9. Checkpoint hai kho và bàn giao
-Mỗi agent ghi insight/sự cố ngay, tự tổng hợp sau tối đa 3 bước có ý nghĩa hoặc ranh giới an toàn sau 30 phút, sau batch/trước gate/chuyển hướng/bàn giao. Agent phụ trách hồ sơ đối chiếu nguồn thực sự đã đọc với F-ID/incident ID, hợp nhất trùng, cập nhật index và dependency/overlap. Ghi lỗi đã sanitize về ReGuide main, findings chỉ về repo chủ đề, cập nhật paper plan. Phân quyền file/ID để nhiều phiên không ghi đè; đọc lại head và reconcile khi có conflict, không force push. Commit từng repo riêng (ReGuide main, repo đề tài trên nhánh được giao), ghi receipt thật sau commit hoặc pending; không giả định transaction xuyên repo. Đọc [research-memory protocol](research-memory-protocol.md) và [checkpoint template](../templates/RESEARCH_CHECKPOINT_TEMPLATE.md). Giữ tối đa 3 ACTIVE, lưu hướng khác cho sau.
+Mỗi agent ghi insight/sự cố ngay, tự tổng hợp sau tối đa 3 bước có ý nghĩa hoặc ranh giới an toàn sau 30 phút, sau batch/trước gate/chuyển hướng/bàn giao. Agent phụ trách hồ sơ đối chiếu nguồn thực sự đã đọc với F-ID/incident ID, hợp nhất trùng, cập nhật index và dependency/overlap. Ghi lỗi đã sanitize về ReGuide main, findings chỉ về repo chủ đề, cập nhật paper plan. Phân quyền file/ID để nhiều phiên không ghi đè; đọc lại head và reconcile khi có conflict, không force push. Commit từng repo riêng (ReGuide main, repo đề tài trên nhánh được giao), ghi receipt thật sau commit hoặc pending; không giả định transaction xuyên repo. Đọc [research-memory protocol](research-memory-protocol.md) và [checkpoint template](../templates/RESEARCH_CHECKPOINT_TEMPLATE.md). Giữ một ranked portfolio và ghi hướng tiếp nối có căn cứ.
 
 
 ### Chế độ sinh ý tưởng tùy chọn của người dùng

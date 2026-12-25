@@ -56,7 +56,7 @@ T70_PASS đòi tất cả:
 - Review mô phỏng median overall >=5, không có reject-level (1–3) chưa giải quyết có căn cứ; mọi borderline 4 và bất đồng trọng yếu được tổng hợp, giải quyết hoặc ghi residual risk. Chỉ cùng model thì ghi giới hạn độc lập. Đánh giá human review nếu có quyền và thực tế.
 - Hoàn tất novelty/overlap, evidence, limitations và G6, gồm kiểm bản thảo và gói tái lập; không chỉ dựa vào so sánh paper gốc hoặc paper rank B. Nếu panel chưa đủ anchor chính thì T70_INSUFFICIENT_EVIDENCE.
 
-Nhãn: T70_NOT_MET / T70_INSUFFICIENT_EVIDENCE / PROVISIONAL_T70 / T70_PASS. T70_PASS chỉ nói chuẩn chất lượng tham vọng đã đạt, không chứng minh P(accept)>=0.70. Khi chưa đạt, chỉ ra bottleneck và 1–3 việc có khả năng nâng chất lượng cao nhất, expected information gain và điều kiện dừng. Không thêm thí nghiệm/phức tạp toán vô ích để mua điểm. Giữ nguyên 2–3 ACTIVE.
+Nhãn: T70_NOT_MET / T70_INSUFFICIENT_EVIDENCE / PROVISIONAL_T70 / T70_PASS. T70_PASS chỉ nói chuẩn chất lượng tham vọng đã đạt, không chứng minh P(accept)>=0.70. Khi chưa đạt, chỉ ra bottleneck và 1–3 việc có khả năng nâng chất lượng cao nhất, expected information gain và điều kiện dừng. Không thêm thí nghiệm/phức tạp toán vô ích để mua điểm. Cập nhật điểm và hướng tiếp theo trong ranked portfolio.
 
 ## 6. Dự báo khả năng accept: định lượng có kiểm toán
 Định nghĩa outcome là được nhận main track tại năm mục tiêu của **bản manuscript hiện tại**, không phải workshop hoặc phiên bản giả định. Báo separately dự báo hiện tại vs conditional sau các sửa đổi; không gộp probability giữa các paper.

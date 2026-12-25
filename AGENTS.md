@@ -16,7 +16,7 @@ Tra [bản đồ thực thi](docs/execution-map.md) và [quy tắc đánh số](
 
 ## Hợp đồng làm việc
 
-- Làm đúng phạm vi và nhịp dừng người dùng giao. Trong nghiên cứu tự chủ, tiếp tục ý tưởng → kiểm chứng → phân tích → cải tiến khi còn việc khả thi; tối đa 3 hướng ACTIVE, hướng khác vào backlog. Mục tiêu ≥20 bài A* và NeurIPS 70–90% là định hướng nghiên cứu khi áp dụng, không phải bằng chứng hay cam kết accept.
+- Làm đúng phạm vi và nhịp dừng người dùng giao. Trong nghiên cứu tự chủ, tiếp tục ý tưởng → kiểm chứng → phân tích → cải tiến khi còn việc khả thi; chọn một hướng đủ điều kiện có điểm cao nhất cho mỗi bước, ghi/chấm điểm mọi hướng tiếp nối; không giới hạn số hướng. Mục tiêu ≥20 bài A* và NeurIPS 70–90% là định hướng nghiên cứu khi áp dụng, không phải bằng chứng hay cam kết accept.
 - FREEZE trước thực nghiệm; tái dùng kết quả hợp lệ, giữ cả kết quả âm và provenance. Checkpoint sau tối đa 3 bước có ý nghĩa hoặc ranh giới an toàn sau 30 phút, sau batch và trước handoff; ghi bước tiếp theo cụ thể.
 - Pool Kaggle chỉ qua ReImple coordinator. Giữ identity/alias, Friday restriction, quota, lease và RTX grant theo [resource model](https://github.com/lhaochen118-ship-it/ReImple/blob/main/docs/RESOURCE_MODEL.md); tối đa 3 CPU + 1 GPU Commit mỗi identity, tính cả reserved/queued/unknown. Không retry job/trigger UNKNOWN, tạo job trùng hoặc tự bật production. Khi remote bị chặn, tiếp tục offline và ghi NEXT_RUNS.
 - ReGuide lưu bài học dùng lại; ReImple-Lab lưu nghiên cứu, raw evidence và checkpoint. Credential nằm trong runtime của coordinator. Giữ lịch sử Git, kiểm HEAD trước ghi và không ghi đè công việc phiên khác.

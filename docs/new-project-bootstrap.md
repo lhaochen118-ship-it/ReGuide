@@ -13,7 +13,7 @@ Chỉ đồng bộ phần cần thiết cho dự án; dùng index/diff, không t
 4. Khôi phục hồ sơ hiện có, mở tài liệu theo [AGENTS](../AGENTS.md). Mục tiêu nghiên cứu lấy từ task đã giao; không lặp setup đã hoàn tất.
 
 ## 2. Khởi tạo hoặc khôi phục hồ sơ đề tài
-- ideas/ và [IDEA template](../templates/IDEA_TEMPLATE.md): rà prior art và các hướng hiện hữu trước khi chọn; 2–3 ACTIVE tối đa 3, mọi hướng khác lưu BACKLOG. Không mở thêm job chỉ vì có ý tưởng mới.
+- ideas/ và [IDEA template](../templates/IDEA_TEMPLATE.md): rà prior art và các hướng hiện hữu trước khi chọn; xếp hạng toàn bộ hướng và chọn một hướng trọng tâm cho mỗi bước; không giới hạn số hướng. Không mở thêm job chỉ vì có ý tưởng mới.
 - research/PORTFOLIO.md từ [PORTFOLIO](../templates/PORTFOLIO_TEMPLATE.md); research/contributions/README.md từ [CONTRIBUTIONS_INDEX](../templates/CONTRIBUTIONS_INDEX_TEMPLATE.md), mỗi finding riêng theo [FINDING](../templates/FINDING_TEMPLATE.md).
 - research/checkpoints/README.md từ [CHECKPOINTS_INDEX](../templates/CHECKPOINTS_INDEX_TEMPLATE.md), mỗi CP theo [RESEARCH_CHECKPOINT](../templates/RESEARCH_CHECKPOINT_TEMPLATE.md); research/paper-plans/README.md từ [PAPER_PLAN](../templates/PAPER_PLAN_TEMPLATE.md).
 - Giữ [FREEZE](../templates/FREEZE_TEMPLATE.md), [NEXT_RUNS](../templates/NEXT_RUNS_TEMPLATE.md), [HANDOFF](../templates/HANDOFF_TEMPLATE.md), raw results, proof, decision log và source refs. Khi gần G5 dùng [REVIEW](../templates/REVIEW_TEMPLATE.md).
@@ -23,7 +23,7 @@ Chỉ đồng bộ phần cần thiết cho dự án; dùng index/diff, không t
 1. Nếu dùng pool ReImple, đăng ký process, cấp lease và submit qua coordinator; đối chiếu trạng thái, quota, grant và smoke test theo [resource allocation](resource-allocation.md). Không chạy ledger local để admission hoặc yêu cầu lại token của pool.
 2. Rà code từng chi tiết, profile và kiểm reference/regression, pilot batch/dual GPU; kiểm số và prior art theo [playbook](research-playbook.md). Khóa giao thức FREEZE trước data; chỉ chạy phần còn thiếu.
 3. Chạy `python tools/ideas_check.py` khi thay đổi cấu trúc idea và test/compile phù hợp phần vừa đổi. Khi có số liệu, chép tools/audit/verify_claims_template.py thành experiments/verify_claims.py và khai báo claim để đối chiếu raw data.
-4. Ghi ngay insight/sự cố; checkpoint sau tối đa 3 bước có ý nghĩa hoặc ranh giới an toàn sau 30 phút, sau batch/trước gate/handoff. Lỗi tổng quát đã sanitize commit ReGuide main; findings/CP/paper plans commit repo đề tài. Kiểm read-back, ghi receipt/pending. Tiếp tục công việc trong giới hạn 3 ACTIVE; chỉ viết paper/REPRO cuối hướng sau G6.
+4. Ghi ngay insight/sự cố; checkpoint sau tối đa 3 bước có ý nghĩa hoặc ranh giới an toàn sau 30 phút, sau batch/trước gate/handoff. Lỗi tổng quát đã sanitize commit ReGuide main; findings/CP/paper plans commit repo đề tài. Kiểm read-back, ghi receipt/pending. Tiếp tục chọn hướng có điểm cao nhất đủ điều kiện; chỉ viết paper/REPRO cuối hướng sau G6.
 
 ## Chuyển kinh nghiệm giữa các repo (bài học từ chính việc dựng kho này)
 - Một lượt chép ban đầu bởi subagent (đọc mọi nhánh) vẫn sót; người dùng hỏi lại "còn sót không?" 3 lần, mỗi lần kiểm cơ học lại tìm thêm: lần 2 ≈ 15 mục (đo kernel CPU, lỗi solver/dung sai, hậu kiểm/holdout, báo cáo đợt); lần 3 tìm trong transcript phiên (công cụ tra cứu tài liệu) và trong comment code + log chạy (bắt OOM theo lượt, log `peak_gb`, cảnh báo vô hại).

@@ -2,7 +2,7 @@
 
 Kho kinh nghiệm và chỉ thị nghiên cứu dùng chung cho Quantization / Efficient AI và các hướng AI có giá trị khoa học cao. **Toàn bộ quy trình hiện hành nằm trên nhánh main.** Không duy trì các bản hướng dẫn theo phiên bản; Git lưu lịch sử và nguồn kinh nghiệm. Các repo đề tài lưu kết quả khoa học của chính mình.
 
-**Mục tiêu:** viết ra ít nhất 20 bài báo A* độc lập và hướng tới khả năng accept NeurIPS 70–90% khi có căn cứ. Phát triển chuyên sâu 2–3 hướng đồng thời (tối đa 3), lưu mọi hướng tiềm năng còn lại. Không bảo đảm accept hoặc đánh đổi chất lượng để đạt số lượng.
+**Mục tiêu:** viết ra ít nhất 20 bài báo A* độc lập và hướng tới khả năng accept NeurIPS 70–90% khi có căn cứ. Đào sâu hướng có điểm cao nhất ở mỗi bước, lưu và chấm điểm mọi hướng tiếp nối; các job độc lập tiếp tục bất đồng bộ, không giới hạn số hướng. Không bảo đảm accept hoặc đánh đổi chất lượng để đạt số lượng.
 
 Đọc theo tác vụ tại [AGENTS.md](AGENTS.md); dùng checkpoint, index và diff thay cho nạp lại toàn bộ hướng dẫn.
 
@@ -22,7 +22,7 @@ Bắt đầu từ [AGENTS.md](AGENTS.md) và HANDOFF/checkpoint của dự án. 
 | 5 | Nguồn gốc kinh nghiệm và bằng chứng | [Source map](docs/quantizemath-source-map.md) · lịch sử Git |
 
 ## Quy trình thực thi
-Khôi phục trạng thái → xếp hạng và chọn 2–3 ACTIVE → formalize, tìm prior art và phản ví dụ → FREEZE → kiểm code/tài nguyên → thực nghiệm → kiểm toán → phản biện → G6 paper-ready. Mọi số liệu có provenance; ngang vài chỉ số baseline chỉ là mốc kỹ thuật.
+Khôi phục → chọn hướng đủ điều kiện điểm cao nhất → đào sâu toán, prior art, phản ví dụ và kiểm nhỏ → ghi contributions/explorations → sinh/chấm điểm/lưu hướng tiếp nối → lặp. Khi cần, giao job qua requests.json và đọc results.json theo batch tại mốc do GPT chọn; giữ FREEZE, kiểm chứng, phản biện và G6. Mọi số liệu có provenance; ngang vài chỉ số baseline chỉ là mốc kỹ thuật.
 
 Mỗi tài khoản Kaggle được phép dùng tối đa 3 CPU Commit sessions và 1 GPU Commit session đồng thời, kể cả slot giữ/đang chờ/chưa rõ terminal; nhiều hơn dễ treo theo kinh nghiệm. Tối ưu từng lỗi/lãng phí đã biết, pilot batch theo throughput/accuracy, tận dụng hai T4 bằng parallelism/sharding phù hợp; không giả định VRAM tự gộp. Coordinator kiểm inventory, quota và reservations hiện hành; ledger local không cấp slot.
 
