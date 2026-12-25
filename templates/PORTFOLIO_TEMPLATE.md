@@ -10,7 +10,7 @@ Source: [Autonomous Mathematical AI Research Agent](https://github.com/lhaochen1
 - Counts (calculate from register rows; never guess): candidates / active / blocked / retired / G6-ready; verified declared milestones done / total:
 - Current focus ID, next portfolio decision and dependency:
 - Existing requests/results paths, reviewed evidence cursor, next adaptive batch-review checkpoint:
-- Shared `messages.json` repository/branch/path (if adopted); per-worker handled/unresolved message IDs and last inspected commit remain in the existing checkpoint. [Conversation contract](https://github.com/lhaochen118-ship-it/ReImple/blob/main/docs/PEERS.md#asynchronous-conversation):
+- Shared `messages.json` repository/branch/path (if adopted); mandatory process_id for every message; per-process/per-worker handled/unresolved IDs and last inspected commit remain in the existing checkpoint. [Conversation contract](https://github.com/lhaochen118-ship-it/ReImple/blob/main/docs/PEERS.md#asynchronous-conversation):
 
 ## Ranked opportunity register (single research queue)
 One row per candidate (including continuations, improvements and new branches). ACTIVE/BACKLOG are descriptive views, not slots. See [master prompt §2.1](https://github.com/lhaochen118-ship-it/ReGuide/blob/main/docs/autonomous-research-agent.md#21-ranked-opportunity-loop) for scoring. Select the highest-ranked eligible direction for each step; no direction count cap. Keep parent/evidence links, ongoing jobs and ownership. Record the selected next action before dispatch; no duplicate live queues.
