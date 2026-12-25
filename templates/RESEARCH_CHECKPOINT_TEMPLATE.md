@@ -3,7 +3,7 @@ Copy into research/checkpoints/CP-<unique-id>.md; maintain research/checkpoints/
 
 ## 1. Coverage cursor
 - Project, authorized branch, previous CP-ID, date, owner/session:
-- Trigger, actual completed research steps, active IDs (max 3):
+- Trigger, actual completed research steps, current focus / ongoing work IDs / reviewed result cursor / next adaptive review:
 - Start/end source commit range, run IDs, note/log ranges, subagent reports and source docs actually reviewed:
 - Source inventory (each new source → captured IDs or exclusion reason):
 | Source / range / run | Actual review depth | Finding/incident IDs or reason no material delta | Pending |
@@ -24,7 +24,7 @@ Copy into research/checkpoints/CP-<unique-id>.md; maintain research/checkpoints/
 ## 4. Paper composition and backlog decisions
 - P-IDs changed, CORE/SUPPORT/APPENDIX findings, dependency/overlap and why:
 - Independent candidates or merge/split recommendation; not manuscript drafting:
-- New deferred idea dossiers / priorities, active set remains ≤3:
+- New or updated follow-up dossiers / priorities / next highest-ranked eligible direction:
 
 ## 5. Audit and persistence
 - Count deltas from actual rows; empty delta allowed:

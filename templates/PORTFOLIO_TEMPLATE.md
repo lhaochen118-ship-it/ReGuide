@@ -8,16 +8,17 @@ Source: [Autonomous Mathematical AI Research Agent](https://github.com/lhaochen1
 - Target venue/year/track (verify rank and scientific fit):
 - Authorized time, compute, data, agent/tool access and constraints:
 - Counts (calculate from register rows; never guess): candidates / active / blocked / retired / G6-ready; verified declared milestones done / total:
-- Next portfolio decision and dependency:
+- Current focus ID, next portfolio decision and dependency:
+- Existing requests/results paths, reviewed evidence cursor, next adaptive batch-review checkpoint:
 
 ## Ranked opportunity register (single research queue)
-One row per candidate; ACTIVE/BACKLOG views are filters of this table, never separate authoritative lists. See [master prompt §2.1](https://github.com/lhaochen118-ship-it/ReGuide/blob/main/docs/autonomous-research-agent.md#21-focused-research-waves--strict-work-in-progress-limit-user-directive-21122026) for scoring and admission. Keep 2–3 eligible ACTIVE directions (hard maximum 3 across sessions/branches); fewer when justified. Check the current shared register and actual jobs before committing a promotion; retain the old row/history for merges or retirement.
+One row per candidate (including continuations, improvements and new branches). ACTIVE/BACKLOG are descriptive views, not slots. See [master prompt §2.1](https://github.com/lhaochen118-ship-it/ReGuide/blob/main/docs/autonomous-research-agent.md#21-ranked-opportunity-loop) for scoring. Select the highest-ranked eligible direction for each step; no direction count cap. Keep parent/evidence links, ongoing jobs and ownership. Record the selected next action before dispatch; no duplicate live queues.
 
-| Candidate ID / dossier | Central claim / target | Closest work / novelty | I/N/M/V/F/G (0–4 or UNKNOWN) / total (0–24 or UNKNOWN) | Gate G0–G6 | Scheduling status | Owner | Decisive milestone / next action / cost | Job or checkpoint link |
+| Candidate ID / dossier (parent finding link) | Central claim / target | Closest work / novelty | I/N/M/V/F/G (0–4 or UNKNOWN) / total (0–24 or UNKNOWN) | Gate G0–G6 | Scheduling status | Owner | Decisive milestone / next action / cost | Job or checkpoint link |
 |---|---|---|---|---|---|---|---|---|
 | | | | | | | | | |
 
-Axis evidence, assessment and selection/defer/exit rationale belong in the linked dossier. Re-rank on changed evidence; no backlog execution before admission. Existing portfolios: reconcile their ACTIVE/backlog/opportunity rows by candidate ID into this register, preserve every unique job reference, rationale, dossier and historical decision before removing redundant views; never release a live slot by relabeling.
+Axis evidence, assessment and selection/defer/exit rationale belong in the linked dossier. Re-rank on changed evidence; no backlog execution before admission. Existing portfolios: reconcile their ACTIVE/backlog/opportunity rows by candidate ID into this register, preserve every unique job reference, rationale, dossier and historical decision before removing redundant views; never erase or duplicate live work by relabeling.
 
 ## Assigned source coverage
 - Pinned source inventory/list and branch/commit scope (for Qualcomm-Quantization / QuantizeMath when assigned):
@@ -69,7 +70,7 @@ Axis evidence, assessment and selection/defer/exit rationale belong in the linke
 |---|---|---|---|---|---|---|
 | | | | | | | |
 
-Keep research inventory distinct from manuscript drafts, use actual evidence, retain ≥20 A* target and maximum 3 ACTIVE. A workshop subset counts separately only when it has independent substance; it does not count toward A* target merely by association with an A* conference.
+Keep research inventory distinct from manuscript drafts, use actual evidence, retain ≥20 A* target. A workshop subset counts separately only when it has independent substance; it does not count toward A* target merely by association with an A* conference.
 
 ## Scientific merit / NeurIPS assessment register
 | P-ID | Assessment link / evidence snapshot | Closest-work / accepted-paper anchors | T70 verdict | Forecast type and interval or NOT_ESTIMABLE | >=70% supported? / uncertainty | Next scientific bottleneck |
@@ -79,4 +80,4 @@ Keep research inventory distinct from manuscript drafts, use actual evidence, re
 ## Autonomous loop state
 - Assigned objective/venue, acceptance target (NeurIPS 70–90%, or explicitly requested Q1 90%), quality gate and separate forecast:
 - Current loop status, checkpoint link, last validated step, next executable action, actual blocking/pause reason if any:
-- Resume/reconcile existing jobs before submitting new work; continue within ACTIVE without routine user prompts.
+- Resume/reconcile existing jobs before submitting new work; choose the top eligible next direction without routine user prompts.

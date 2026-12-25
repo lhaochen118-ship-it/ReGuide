@@ -29,7 +29,7 @@ Các bước nếu phiên kết thúc khi kernel đang chạy.
 | Lỗi | Nguyên nhân | Sửa | Log gốc |
 
 ## 8. Hướng tiếp theo (xếp theo lợi ích / chi phí)
-Mới nhất ở trên. Chỉ task đủ điều kiện thuộc 2–3 hướng ACTIVE được chạy; backlog không tự launch (không cần hỏi). Mục nào đã có kết quả thì đánh dấu.
+Mới nhất ở trên. Chạy task đã chọn đủ điều kiện, không giới hạn số hướng; không tự launch việc chỉ mới ghi nhận. Mục nào đã có kết quả thì đánh dấu.
 
 ## 9. Câu hỏi mở cho người đánh giá
 
@@ -52,7 +52,7 @@ Liên kết hồ sơ prior art đã có; ghi nguồn mới thực sự dùng, đ
 - Các kiểm toán chưa chạy được, giới hạn công cụ/quota, approval thật cần thiết; không hứa việc nền.
 
 ## 15. Nhóm tập trung và backlog
-- Active IDs (tối đa 3 trên toàn portfolio), owner/session, milestone, job còn chạy/queued:
+- Hướng trọng tâm, ranked portfolio, owner/session, milestone, job còn chạy/queued, reviewed result cursor và mốc review batch:
 - Ranked backlog: link từng dossier, ưu tiên, lý do hoãn, điều kiện mở lại:
 - Quyết định promote/pause/retire/merge và checkpoint; xác minh slot thật sự trống:
 - Lượt sau chỉ chạy task thuộc ACTIVE, không chạy đồng loạt toàn bộ backlog.

@@ -35,7 +35,7 @@
 |---|---|
 | D15 | **Hạn chế in nội dung ra màn hình.** |
 | D16 | Trong lúc chạy chỉ hiện tiến độ có căn cứ; khi xong phần lớn báo tích cực/tiêu cực trên bao nhiêu test case, tính từ dữ liệu thật. Phần trăm ước lượng phải ghi rõ. |
-| D17 | Tự chọn 2–3 hướng ACTIVE khả thi nhất, tối đa 3 trên toàn portfolio; mọi hướng tiềm năng khác lưu hồ sơ riêng và BACKLOG, không chạy đồng loạt. Chỉ promote khi có slot thật sự. |
+| D17 | Không giới hạn số hướng. Mỗi bước chọn một hướng đủ điều kiện điểm cao nhất; đào sâu, ghi contributions/explorations, sinh và chấm điểm hướng tiếp nối, lặp lại. Job độc lập tiếp tục theo tài nguyên thực tế. Claude đọc requests.json và ghi results.json; GPT tự chọn thời điểm review batch theo quy mô job. |
 | D18 | Không hỏi lại quyết định thường lệ hoặc setup đã hoàn tất; chỉ báo blocker có hành động cụ thể. |
 | D19 | Chỉ hỏi khi cần thông tin/quyền hoặc nguồn lực thiết yếu, ví dụ môi trường, grant/license, hạn mức, tài khoản được phép. |
 
@@ -70,7 +70,7 @@
 | D32 | Sau tối đa 3 bước nghiên cứu có ý nghĩa hoặc ranh giới an toàn kế tiếp sau 30 phút làm việc, sau batch, trước gate/chuyển hướng/handoff, tự gom delta; ghi insight/sự cố ngay khi có. |
 | D33 | Lỗi, root cause, fix, kiểm chứng, tổng quát hóa và guard/regression → ReGuide main, đã sanitize; findings từ nhỏ đến lớn → repo đề tài. Ghi commit thật hoặc pending nếu không có quyền; không hứa chạy nền. |
 | D34 | Findings có ID/file riêng, index, importance I0–I4, novelty/evidence độc lập, proof/run, dependency, paper role, revision; giữ known, conjecture, negative, counterexample và invalidated đúng nhãn. |
-| D35 | Tổ chức paper plans theo central claim, dependency closure, overlap và evidence; workshop subset hoàn chỉnh, paper A/A* tổng quát hoặc paper độc lập ngang cấp khi thật sự độc lập. Kiểm venue/track và mức phù hợp khoa học; không salami slice, không tự submit, không tăng WIP quá 3. |
+| D35 | Tổ chức paper plans theo central claim, dependency closure, overlap và evidence; workshop subset hoàn chỉnh, paper A/A* tổng quát hoặc paper độc lập ngang cấp khi thật sự độc lập. Kiểm venue/track và mức phù hợp khoa học; không salami slice, không tự submit. |
 | D36 | Chỉ viết paper + REPRO khi qua G0–G6, không viết lại mỗi vòng. Mọi claim, số liệu, trích dẫn và đánh giá khả năng accept phải trung thực, kiểm toán được. |
 
 ### A9. Chuẩn giá trị khoa học và NeurIPS
@@ -93,7 +93,7 @@
 
 | D43 | Không tự ý kết thúc phiên khi chưa đạt chất lượng mục tiêu và vẫn còn hành động nghiên cứu hữu ích khả thi; tự tiếp tục, xử lý việc độc lập hoặc pivot. Chỉ tạm dừng do giới hạn thực tế, user stop hoặc blocker đã xác minh chặn toàn bộ công việc; checkpoint và tự nối khi có phiên thực thi tiếp theo (#67). |
 
-| D44 | Sau 2–3 lần kết nối Kaggle/DNS/API/remote thất bại, chuyển offline/local, tiếp tục nghiên cứu, ghi đầy đủ thí nghiệm cần remote vào NEXT_RUNS.md (DEFERRED_CONNECTIVITY); khi kết nối phục hồi tự đối chiếu và gom chạy theo đợt hợp lệ, không retry liên tục hoặc giả kết quả (#68). |
+| D44 | Sau 2–3 lần kết nối Kaggle/DNS/API/remote thất bại, chuyển offline/local, tiếp tục nghiên cứu, ghi đầy đủ thí nghiệm cần remote vào hàng đợi chuẩn requests.json hoặc NEXT_RUNS.md (DEFERRED_CONNECTIVITY); khi kết nối phục hồi tự đối chiếu và gom chạy theo đợt hợp lệ, không retry liên tục hoặc giả kết quả (#68). |
 
 ## C. Cách áp dụng
 ### C.1 Tài nguyên và thực thi
