@@ -47,7 +47,7 @@ Canonical state/receipt của ReImple giữ mapping identity, lease, job và quo
 
 ## 6. Xếp batch
 
-1. Chọn các lượt còn thiếu thuộc tối đa 3 hướng ACTIVE; FREEZE đã chốt.
+1. Chọn các lượt còn thiếu đủ điều kiện trong ranked portfolio; FREEZE đã chốt.
 2. Gom lượt dùng chung dữ liệu/mô hình để giảm load, ước lượng thời gian và bộ nhớ.
 3. Chuẩn bị job spec và dependency; coordinator cấp tài nguyên theo §0. LPT là heuristic tham khảo, không thay admission.
 4. Runner kiểm ngân sách trước từng lượt (`SKIP (time budget)`), ghi kết quả ngay khi xong. Chia job dài, tái dùng kết quả trung gian hợp lệ.
@@ -59,7 +59,7 @@ Canonical state/receipt của ReImple giữ mapping identity, lease, job và quo
 
 ## 8. Nhiều phiên cùng lúc
 
-Mỗi process giữ đường dẫn kết quả riêng; dùng ID ổn định để tránh collision. Trước khi ghi, đọc HEAD/status và đối chiếu thay đổi mới; merge/reconcile khi branch đã tiến, không force-push hoặc chép đè cả cây. Một topic là một branch, direction là folder và `runs/PROCESS_ID/` là nơi lưu lượt. Tổng WIP và các lease vẫn do coordinator quản lý.
+Mỗi process giữ đường dẫn kết quả riêng; dùng ID ổn định để tránh collision. Trước khi ghi, đọc HEAD/status và đối chiếu thay đổi mới; merge/reconcile khi branch đã tiến, không force-push hoặc chép đè cả cây. Một topic là một branch, direction là folder và `runs/PROCESS_ID/` là nơi lưu lượt. Coordinator quản lý lease và tài nguyên; ReGuide quản lý lựa chọn hướng, không đặt trần số hướng.
 
 ## 9. Kiểm trước batch
 
@@ -78,4 +78,4 @@ Ghi throughput, utilization, memory peak trên từng GPU, queue/load/run/retrie
 
 ## 11. Chuyển offline khi mất kết nối
 
-Sau 2–3 lần thử có giới hạn cho cùng sự cố, tiếp tục toán, code, CPU local và phân tích artifact hiện có. Ghi thí nghiệm remote vào NEXT_RUNS với DEFERRED_CONNECTIVITY, ID ổn định, FREEZE, code/config hash, model/data revision, thiết bị, budget, dependency và tiêu chí evidence. Khi phục hồi, coordinator đối chiếu job đã submit/UNKNOWN và kết quả đã có trước khi gom batch còn thiếu. Checkpoint pending sync nếu GitHub cũng bị chặn; không hứa runtime nền.
+Sau 2–3 lần thử có giới hạn cho cùng sự cố, tiếp tục toán, code, CPU local và phân tích artifact hiện có. Ghi thí nghiệm remote vào hàng đợi chuẩn requests.json (hoặc NEXT_RUNS) với DEFERRED_CONNECTIVITY, ID ổn định, FREEZE, code/config hash, model/data revision, thiết bị, budget, dependency và tiêu chí evidence. Khi phục hồi, coordinator đối chiếu job đã submit/UNKNOWN và kết quả đã có trước khi gom batch còn thiếu. Checkpoint pending sync nếu GitHub cũng bị chặn; không hứa runtime nền.
