@@ -32,6 +32,7 @@ Copy into research/checkpoints/CP-<unique-id>.md; maintain research/checkpoints/
 - ReGuide main + confirmed commit or pending with reason:
 - Topic branch + confirmed commit or PROJECT_SYNC_PENDING with reason:
 - Read-back and cursor for next checkpoint (record commit receipt after commit in next CP or handoff; don't predict its own SHA):
+- If using the shared conversation ledger: its canonical path, last inspected commit, this worker's handled message IDs and unresolved question IDs (include pending append IDs if a write is uncertain; no duplicate conversation log):
 
 ## 6. Resume
 - Highest-value next action, exact task/command/proof question:
