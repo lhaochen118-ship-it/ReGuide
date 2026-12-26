@@ -74,3 +74,8 @@ Danh sách gom từ mọi handoff, decision log, failed_runs và commit của Qu
 
 ## 6. Bộ nhớ lỗi dùng chung
 Từ 21/12/2026, mỗi sự cố mới có hồ sơ riêng trong [incident index](../lessons/README.md); ghi nguyên nhân, cách khắc phục, kiểm chứng, bài học tổng quát và guard/regression. Commit bài học đã sanitize về ReGuide và dẫn SHA trong project handoff. Tra bài học khi gặp thao tác/lỗi liên quan; tái dùng nội dung đã xác minh nếu không đổi. Xem [error-learning protocol](error-learning-protocol.md). Các bảng lịch sử ở trên giữ nguyên provenance.
+
+## 7. Kinh nghiệm kiểm chứng state compression / memory (LatentMemoryAgent)
+
+- **LM exact finite-state reference:** với trạng thái rời rạc nhỏ, xây dựng oracle tối ưu bằng enumeration và kiểm bằng một formulation độc lập (pairwise compatibility so với bảng transition). Sau đó so cùng ngân sách, cùng tập ứng viên và cùng oracle access, trước khi scale. LM-U06 cho thấy code đếm chỉ thắng tuyến tính trong 6/15 workload; code phi tuyến tối ưu ở n=4,B=3,q=0.1 truy xuất 19.62% thay vì 34.38% (count) và 50% (linear); đây là bằng chứng phải giữ baseline mạnh và kết quả âm. [Lab report](https://github.com/lhaochen118-ship-it/ReImple-Lab/blob/b4cb13da796556fff4201dc8c41d16b88a662329/LM-U06/runs/lm-u06-local-20261226-02/peer/1/REPORT.md). Khi có kết quả local nhỏ, kiểm hash/source/FREEZE/raw evidence, phân biệt exact technical checks với novelty và chất lượng paper; không suy ra LLM hay GPU.
+- Khi cost là số lần truy xuất oracle, báo riêng persistent state, shared parameters, external storage và latency. Kết quả giảm số query với oracle giả định miễn phí không chứng minh end-to-end nhanh hơn hoặc tổng dung lượng nhỏ hơn; LM-U06 đã đo CPython với oracle in-memory và code count chậm hơn linear. Cùng nguồn trên.
