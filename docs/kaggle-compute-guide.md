@@ -7,7 +7,7 @@ Tổng hợp từ ~30 kernel đã chạy thật trong QuantizeMath (GPTQ trên O
 
 ---
 
-**Pool ReImple:** lease/submit/poll/collect chỉ qua [coordinator](https://github.com/lhaochen118-ship-it/ReImple/blob/main/docs/WORKERS.md); identity, lịch hạn chế, quota và grant theo [resource model](https://github.com/lhaochen118-ship-it/ReImple/blob/main/docs/RESOURCE_MODEL.md).
+**Pool ReImple:** lease/submit/poll/collect chỉ qua [coordinator](https://github.com/lhaochen118-ship-it/ReImple/blob/main/docs/WORKERS.md); identity, quota và trạng thái admission thực tế theo [resource model](https://github.com/lhaochen118-ship-it/ReImple/blob/main/docs/RESOURCE_MODEL.md).
 
 ## 1. Cấu hình hiện hành
 
@@ -15,7 +15,7 @@ Pool đã cấu hình được tiếp quản qua [ReImple HANDOFF](https://githu
 
 ## 2. Submit và thu kết quả
 
-Gửi job spec qua mailbox theo [WORKERS](https://github.com/lhaochen118-ship-it/ReImple/blob/main/docs/WORKERS.md); coordinator cấp lease, submit, poll và collect. Hướng dẫn token, delete/push và CLI trực tiếp cũ đã rút khỏi luồng hiện hành; [bản lịch sử](https://github.com/lhaochen118-ship-it/ReGuide/blob/a0237f2aa1c3011a619dd9564097d5f05e8f0432/docs/kaggle-compute-guide.md) giữ provenance. Công cụ cũ vẫn giữ nguyên để tham khảo adapter.
+Peer schema 2 dùng [PEERS](https://github.com/lhaochen118-ship-it/ReImple/blob/main/docs/PEERS.md); non-peer gửi job spec theo [WORKERS](https://github.com/lhaochen118-ship-it/ReImple/blob/main/docs/WORKERS.md); coordinator cấp lease, submit, poll và collect. Hướng dẫn token, delete/push và CLI trực tiếp cũ đã rút khỏi luồng hiện hành; [bản lịch sử](https://github.com/lhaochen118-ship-it/ReGuide/blob/a0237f2aa1c3011a619dd9564097d5f05e8f0432/docs/kaggle-compute-guide.md) giữ provenance. Công cụ cũ vẫn giữ nguyên để tham khảo adapter.
 
 ## 3. Kinh nghiệm từ generator lịch sử
 
