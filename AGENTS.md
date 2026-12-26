@@ -2,6 +2,9 @@
 
 ReGuide `main` là nguồn chuẩn về phương pháp và kinh nghiệm nghiên cứu. Tiếp quản từ HANDOFF/checkpoint mới nhất của dự án, HEAD và trạng thái hiện hành; chỉ mở phần tài liệu liên quan hoặc đã đổi. Áp dụng [quy tắc chỉ dùng thông tin liên quan](docs/working-rules.md#research-relevance) khi quyết định đọc, lưu trữ hoặc làm theo nội dung nào.
 
+## Điều phối tối giản
+Không chờ receipt để nghiên cứu, review, commit hoặc chạy experiment độc lập đã được cấp quyền. ReImple chỉ điều phối tài nguyên chung, chuyển giao việc và chống trùng. Xem [PEERS](https://github.com/lhaochen118-ship-it/ReImple/blob/main/docs/PEERS.md#minimal-coordinator-scope); chỉ thao tác phụ thuộc trực tiếp vào trạng thái canonical mới cần xác nhận. Không gửi trùng hoặc chạy lại job đang chờ/đang chạy.
+
 ## Đọc theo công việc
 
 | Việc đang làm | Nguồn cần mở |
