@@ -22,3 +22,5 @@ Nguồn chuẩn: ReGuide main. Dùng index để tìm incident liên quan trư�
 | [RE-20261222-002](RE-20261222-002-coordinator-recovery.md) | Coordinator success vs external execution; ambiguous state writes and independent planning | VERIFIED guard/recovery; hardware not inferred | Independent stages, exact read-back, reason codes, immutable receipts; no blind retry |
 | [RE-20261222-003](RE-20261222-003-fail-open-checks.md) | Check, scan, or wrapper reports success when it did not run or could not tell | VERIFIED by offline regression; live provider behaviour not inferred | Three outcomes (yes / no / unknown); test the check itself with input it must reject |
 | [RE-20261226-LM01](RE-20261226-LM01.md) | Giả định chi phí đơn điệu khi gộp trạng thái | VERIFIED | Kiểm cả thay đổi source/successor; chỉ prune khi chứng minh được, giữ phản ví dụ và chạy lại. |
+
+| [RE-20261226-FS115](RE-20261226-FS115.md) | Degenerate counterexample under actual pair law | VERIFIED | Require material separation and recompute actual support; preserve unaffected evidence. |
