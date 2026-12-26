@@ -5,17 +5,16 @@ Nguồn vận hành: [resource model](https://github.com/lhaochen118-ship-it/ReI
 ## 0. Hợp đồng điều phối đa tiến trình
 
 - Chỉ ReImple coordinator cấp lease, submit, poll, collect và resolve. Worker dùng mailbox/heartbeat, process ID ổn định và receipt; không sửa trực tiếp canonical state hoặc cấp slot bằng ledger local.
-- Alias không đồng nghĩa identity độc lập. Các alias cùng identity dùng chung quota/lease; một identity do một process giữ tại một thời điểm. Identity chưa xác minh hoặc inventory ngoài hệ thống chưa rõ thì không cấp phát.
-- Giữ Friday restriction theo `allowed_weekdays`/timezone, kể cả sau khi xác minh identity. Chỉ contact provider cho identity hạn chế đúng cửa sổ. Riêng launch còn cần hard cutoff đã kiểm chứng; thiếu cutoff thì hoãn launch, vẫn có thể xác minh identity trong cửa sổ cho phép.
-- Trần mỗi identity là **3 CPU + 1 GPU Commit**, tính cả RESERVED/QUEUED/STARTING/RUNNING/UNKNOWN. T4 ×2 tính một GPU Commit. Giới hạn/grant/quota thực tế thấp hơn thì dùng mức thấp hơn; không đổi account để né giới hạn.
-- Đặt reservation trước side effect. Mất phản hồi không có nghĩa submit thất bại; giữ job ID/lease và reconcile UNKNOWN. Lease hết hạn hoặc agent kết thúc không chứng minh job terminal. Chỉ drain/release khi có bằng chứng terminal/output phù hợp.
-- RTX cần grant được xác minh đúng identity, competition, scope và runtime, cùng machine shape/nguồn đã kiểm; generic GPU quota hoặc notebook nhận diện thiết bị không chứng minh grant.
-- Giữ production ở trạng thái hiện hành; không tự bật. Nghiệm thu bằng actual hardware compute, source hash, output/manifest và lease drain. Khi chưa đủ điều kiện, làm offline và lưu NEXT_RUNS.
+- Alias không đồng nghĩa identity độc lập. Các alias cùng identity dùng chung quota/lease; Lease độc quyền hiện là giới hạn triển khai cũ; mục tiêu và trạng thái thực tế xem resource model. Không coi alias là account mới.
+- Trần mỗi identity là **3 CPU + 1 GPU Commit**, tính cả RESERVED/QUEUED/STARTING/RUNNING/UNKNOWN. T4 ×2 tính một GPU Commit. Giới hạn/quota thực tế thấp hơn thì dùng mức thấp hơn; không đổi account để né giới hạn.
+- Mục tiêu đặt reservation trước side effect; xem gap triển khai tại resource model. Mất phản hồi không có nghĩa submit thất bại; giữ job ID/lease và reconcile UNKNOWN. Lease hết hạn hoặc agent kết thúc không chứng minh job terminal. Chỉ drain/release khi có bằng chứng terminal/output phù hợp.
+- RTX dùng `competition_sources` của competition có quyền truy cập thực tế; generic GPU quota không chứng minh entitlement RTX. Không dựng grant nội bộ hay Friday window.
+- Nghiệm thu phần compute bằng actual hardware, source hash và output/manifest. Nếu remote bị chặn, tiếp tục công việc độc lập và lưu queue hiện có.
 
 ## 1. Thứ tự chọn nơi chạy
 
 1. **CPU local:** unit tests, toán/Monte Carlo nhỏ, audit, tổng hợp số và mô hình tí hon. Đo RAM/CPU thực; một job nặng một lúc trên host nhỏ, `OPENBLAS_NUM_THREADS=1` khi chạy nhiều tiến trình.
-2. **CPU remote qua coordinator:** job nặng RAM hoặc nhiều cấu hình độc lập; kiểm tài nguyên quan sát thực tế trước khi đặt `par` và số luồng.
+2. **CPU remote qua coordinator:** job có dữ liệu/RAM/thời gian khiến remote hiệu quả hơn local; kiểm tài nguyên quan sát thực tế trước khi đặt `par` và số luồng.
 3. **GPU qua coordinator:** mô hình end-to-end, PPL hoặc đo kernel cần GPU. Chọn theo `T = queue + load + run + retrieval`, không chỉ tốc độ compute.
 
 Trong lúc remote chạy, tiếp tục việc local độc lập. Tái dùng số hợp lệ; chỉ chạy phần còn thiếu.
@@ -29,15 +28,15 @@ Giới hạn ở §0 áp dụng tổng mọi phiên và mọi alias cùng identi
 | Thiết bị | Kinh nghiệm kỹ thuật | Dữ liệu cần đo cho job |
 |---|---|---|
 | T4 ×2 | VRAM tách riêng; BF16 không native; workload vừa một GPU có thể chia thành hai worker | Memory peak mỗi GPU, throughput, overhead copy, kết quả compute trên cả hai |
-| RTX PRO 6000 | Một vùng VRAM lớn; quyền chạy theo scoped grant; profile offline dùng asset đã gắn | Actual device, scope/runtime grant, image, latency/throughput và memory peak |
+| RTX PRO 6000 | Một vùng VRAM lớn; quyền chạy theo entitlement của provider; profile offline dùng asset đã gắn | Actual device, competition entitlement, image, latency/throughput và memory peak |
 
 Chọn data parallel hoặc hai worker độc lập nếu mô hình vừa mỗi GPU; model/tensor/pipeline parallel hoặc sharding khi cần chia mô hình. Đo và ghi lựa chọn trong FREEZE. QuantizeMath từng gặp illegal memory access khi copy trực tiếp giữa hai T4; đường qua CPU là workaround đã dùng, cần kiểm topology/reference của môi trường hiện tại.
 
 Pilot batch size theo throughput thực, headroom và reference equivalence. Batch lớn nhất vừa VRAM chưa chắc nhanh nhất; giữ cùng giao thức và tolerance giữa các phương pháp.
 
-## 4. RTX grant, metadata và asset offline
+## 4. RTX metadata và asset offline
 
-Job spec RTX chỉ gồm các trường trong [WORKERS](https://github.com/lhaochen118-ship-it/ReImple/blob/main/docs/WORKERS.md) (`device: "rtx"`, `minutes`, commit, script, FREEZE, outputs, datasets). Scope, competition/kernel sources và machine shape lấy từ grant do operator cấu hình, không khai trong spec. Thiếu grant thì BLOCKED, không thử account khác hoặc suy ra từ quota T4. Trạng thái `enable_internet=false` của profile được bảo toàn.
+Job spec RTX chỉ gồm các trường trong [WORKERS](https://github.com/lhaochen118-ship-it/ReImple/blob/main/docs/WORKERS.md) (`device: "rtx"`, `minutes`, commit, script, FREEZE, outputs, datasets). Khai `competition_sources` đúng nguồn cho RTX; provider quyết định entitlement. Không suy ra RTX từ quota T4 hoặc chuyển account để né từ chối. Trạng thái `enable_internet=false` của profile được bảo toàn.
 
 Asset offline cần file thật (không phụ thuộc symlink cache), revision và SHA-256; runner kiểm đúng bytes trước khi dùng `/kaggle/input/...`. Khi asset hoặc runtime còn thiếu, ghi dependency cho coordinator; không dựng/publish asset hoặc chạy probe trực tiếp từ worker. Probe hiện có được tái sử dụng nếu đúng scope, source và môi trường.
 
@@ -49,7 +48,7 @@ Canonical state/receipt của ReImple giữ mapping identity, lease, job và quo
 
 1. Chọn các lượt còn thiếu đủ điều kiện trong ranked portfolio; FREEZE đã chốt.
 2. Gom lượt dùng chung dữ liệu/mô hình để giảm load, ước lượng thời gian và bộ nhớ.
-3. Chuẩn bị job spec và dependency; coordinator cấp tài nguyên theo §0. LPT là heuristic tham khảo, không thay admission.
+3. Chuẩn bị job spec/dependency; CPU ưu tiên ít CPU job rồi ít GPU job, GPU ưu tiên ít GPU job rồi nhiều giờ khả dụng (mục tiêu theo resource model). Dùng LPT nếu giảm tổng thời gian. Cấp tài nguyên qua coordinator hiện hành, không tự phân bổ.
 4. Runner kiểm ngân sách trước từng lượt (`SKIP (time budget)`), ghi kết quả ngay khi xong. Chia job dài, tái dùng kết quả trung gian hợp lệ.
 5. Bắt OOM theo lượt; giữ log và source/config, sửa nguyên nhân trước khi đề xuất lượt bổ sung. Không tạo job thay thế khi job cũ chưa rõ terminal.
 
@@ -64,7 +63,7 @@ Mỗi process giữ đường dẫn kết quả riêng; dùng ID ổn định đ
 ## 9. Kiểm trước batch
 
 - FREEZE, code/reference checks và các kết quả cần chạy bổ sung đã rõ.
-- Canonical admission xác nhận identity, Friday window, inventory, quota, lease/reservation và grant.
+- Coordinator áp dụng resource model hiện hành; không thêm preflight trùng lặp.
 - Job spec có commit, runtime, thiết bị và output cần kiểm chứng; config hash và dependency ghi trong FREEZE/NEXT_RUNS.
 - Runner ghi incremental results, exit code và peak memory; đã có kế hoạch collect/reconcile sau gián đoạn.
 
