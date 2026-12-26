@@ -28,3 +28,5 @@ Nguồn chuẩn: ReGuide main. Dùng index để tìm incident liên quan trư�
 | [RE-20261226-FS121](RE-20261226-FS121.md) | Near-parallel directional kernel cancellation | VERIFIED narrow fallback; original wide parity FAIL | Use explicit contrast reference, scope and preserve failed attempt. |
 | [RE-20261226-LM02](RE-20261226-LM02.md) | Nhầm phạm vi trạng thái khi chứng nhận phục hồi | VERIFIED | Tách mọi trạng thái và trạng thái reachable; chỉ loại khi chứng minh support, kiểm lại khi model/regime đổi. |
 | [RE-20261226-LM03](RE-20261226-LM03.md) | Nghiệm đồng điểm trong tối ưu robust / đánh giá shift | VERIFIED | Freeze tie-break, giữ cả kết quả cũ; test đã xem trở thành exploratory nếu đổi thiết kế. |
+
+| [RE-20261226-FS120](RE-20261226-FS120.md) | Independently audited native setup parity and speed | VERIFIED setup only | Reaggregate paired timings and guard against component-to-pipeline extrapolation. |
