@@ -26,3 +26,4 @@ Nguồn chuẩn: ReGuide main. Dùng index để tìm incident liên quan trư�
 | [RE-20261226-FS115](RE-20261226-FS115.md) | Degenerate counterexample under actual pair law | VERIFIED | Require material separation and recompute actual support; preserve unaffected evidence. |
 
 | [RE-20261226-FS121](RE-20261226-FS121.md) | Near-parallel directional kernel cancellation | VERIFIED narrow fallback; original wide parity FAIL | Use explicit contrast reference, scope and preserve failed attempt. |
+| [RE-20261226-LM02](RE-20261226-LM02.md) | Nhầm phạm vi trạng thái khi chứng nhận phục hồi | VERIFIED | Tách mọi trạng thái và trạng thái reachable; chỉ loại khi chứng minh support, kiểm lại khi model/regime đổi. |
