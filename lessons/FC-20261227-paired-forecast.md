@@ -1,0 +1,9 @@
+# FC-20261227 · Đánh giá dự báo theo cặp khi lượng tử hóa nhiều khung
+
+Áp dụng khi thuật toán tối ưu một đại lượng trung gian như sai số của hiệu hai khung và mục tiêu triển khai là dự báo bước sau. Dùng cùng chỉ số quỹ đạo, mức lượng tử hóa và nhãn cho hai phương pháp. Đếm riêng những cặp có chỉ tiêu trung gian tốt lên nhưng mục tiêu chính xấu đi. Tính lại tỉ số tổng sai số khi bỏ từng quỹ đạo. Không tính nhiều mức lượng tử hóa của một quỹ đạo như nhiều mẫu độc lập.
+
+Trong [t27](https://github.com/lhaochen118-ship-it/ReImple-Lab/blob/87b4d2abe533b3b2c248d33cdd15f7ac1cf55067/Flux-Coupling/runs/qq-flux-flow-20261226-08/peer/1/raw/fc01_t27_scores.csv), cả 250 trường hợp giảm được méo thời gian trong 256 cặp quỹ đạo và mức lượng tử đều có MSE dự báo tăng so với cách ghép các trường nguyên vẹn. Kết luận trên tỉ số tổng vẫn giữ sau khi bỏ từng hàng trong mỗi nhóm. Đây là phân tích sau thí nghiệm của một phép phân rã cụ thể dùng thứ tự ô cố định. Cần đối chứng đổi thứ tự và kiểm tra sai số theo kích thước vùng trước khi quy nguyên nhân cho ràng buộc thời gian.
+
+Khi so sánh nhiều khung ở cùng bộ nhớ, thêm cả mô hình nhiều khung chưa lượng tử hóa và đối chứng dành toàn bộ số byte cho khung cuối. Trong [t29](https://github.com/lhaochen118-ship-it/ReImple-Lab/blob/87b4d2abe533b3b2c248d33cdd15f7ac1cf55067/Flux-Coupling/runs/qq-flux-flow-20261226-08/peer/1/results.json), giảm 20,85% MSE ở 4 bit so với làm tròn phần dư độc lập vẫn cho MSE gấp 1,758 lần đối chứng khung cuối 80 byte. Chính dự báo hai khung chưa lượng tử cũng kém đối chứng này. Kiểm tra giá trị của lịch sử trước khi dành chi phí tối ưu bộ mã hóa.
+
+[Phân tích, giới hạn và chi phí](https://github.com/lhaochen118-ship-it/Qualcomm-Quantization/blob/b8d5bac2f71f469997d850df65724f26f5568157/research/flux-coupling/PORTFOLIO.md). Phạm vi là dữ liệu Burgers tổng hợp, chưa xác lập khả năng áp dụng cho mô hình khác.
