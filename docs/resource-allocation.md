@@ -78,3 +78,6 @@ Ghi throughput, utilization, memory peak trên từng GPU, queue/load/run/retrie
 ## 11. Chuyển offline khi mất kết nối
 
 Sau 2–3 lần thử có giới hạn cho cùng sự cố, tiếp tục toán, code, CPU local và phân tích artifact hiện có. Ghi thí nghiệm remote vào hàng đợi chuẩn requests.json (hoặc NEXT_RUNS) với DEFERRED_CONNECTIVITY, ID ổn định, FREEZE, code/config hash, model/data revision, thiết bị, budget, dependency và tiêu chí evidence. Khi phục hồi, coordinator đối chiếu job đã submit/UNKNOWN và kết quả đã có trước khi gom batch còn thiếu. Checkpoint pending sync nếu GitHub cũng bị chặn; không hứa runtime nền.
+
+## Public CI execution
+Standard public GitHub-hosted CI can test public code independently of private-repository included compute. A reusable workflow called by a private repository is billed in the caller context. Keep private project source, credentials and research artifacts out of public CI logs and artifacts. Validate a new execution host with offline tests before moving any live jobs; retain a single writer and do not duplicate active work.
