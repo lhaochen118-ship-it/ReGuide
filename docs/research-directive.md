@@ -42,9 +42,9 @@
 ### A5. Ngưỡng FAIL
 | # | Quy định |
 |---|---|
-| D20 | Giữ PASS/PARTIAL/NOT YET/FAIL theo từng test. Không loại bỏ cả hướng vì một kết quả hơi âm; claim bị phản chứng hợp lệ phải ghi nhận ngay. |
-| D21 | Trước khi loại cả hướng vì kết quả âm, kiểm code/thiết lập và thử phương án có lý do nếu phù hợp; không che phản ví dụ hoặc đổi endpoint. |
-| D22 | Kết quả **hơi tiêu cực** thì thử thêm, đổi ý tưởng một chút, hoặc tự ứng biến và mở rộng. Lý do: một ý tưởng có thể fail ở thiết lập này nhưng thành công ở thiết lập khác. |
+| D20 | FAIL một test không đồng nghĩa cả hướng sai; giữ verdict gốc và ghi nhận phản chứng hợp lệ ngay. |
+| D21 | Khi fail, tìm nguyên nhân và thử thiết lập khác có căn cứ trước khi loại hướng, nếu khả thi. |
+| D22 | Thực hiện theo [master prompt §5](autonomous-research-agent.md#5-evidence-architecture--strongest-criticism-first); giữ kết quả cũ, FREEZE riêng, không chạy dò vô hạn. |
 
 ### A6. Tối ưu thời gian
 | # | Quy định |

@@ -109,8 +109,7 @@ Hai dạng đã dùng:
 
 ### 4.4 Chấm kết quả
 - Thang PASS / PARTIAL / NOT YET / FAIL; điều kiện FAIL theo [working-rules.md](working-rules.md) #13–17.
-- Kết quả hơi âm → biến thể có lý do, chạy ngay lượt sau (ví dụ A2' column scales hơi âm → R2 rank‑1 two-sided scales PASS trên 3 kích thước mô hình; `[QM-C] DECISION_LOG.md` D7–D9).
-- Kết quả rõ ràng xấu sau khi đã soát code → FAIL và **thu hẹp phạm vi** (CASS-Q: chứng chỉ cho truy hồi ma trận/non-normal cert/obs 3e7 → giới hạn phạm vi về decay vô hướng/đường chéo).
+- Khi FAIL, giữ kết quả gốc, tìm nguyên nhân và thử setup khác có căn cứ trước khi loại hướng (nếu khả thi). Theo [master prompt §5](autonomous-research-agent.md#5-evidence-architecture--strongest-criticism-first); thu hẹp giả thuyết khi có phản chứng, không đổi tiêu chí hậu nghiệm.
 
 ---
 
