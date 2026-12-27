@@ -30,3 +30,5 @@ Nguồn chuẩn: ReGuide main. Dùng index để tìm incident liên quan trư�
 | [RE-20261226-LM03](RE-20261226-LM03.md) | Nghiệm đồng điểm trong tối ưu robust / đánh giá shift | VERIFIED | Freeze tie-break, giữ cả kết quả cũ; test đã xem trở thành exploratory nếu đổi thiết kế. |
 
 | [RE-20261226-FS120](RE-20261226-FS120.md) | Independently audited native setup parity and speed | VERIFIED setup only | Reaggregate paired timings and guard against component-to-pipeline extrapolation. |
+
+| [RE-20261227-FS135-136](RE-20261227-FS135-136.md) | Secant compatibility vs unseen-direction reliability | VERIFIED conditional counterexamples; frozen gates FAIL | Separate feasibility from prediction, include weak excitation and off-model tests; preserve all gates. |
