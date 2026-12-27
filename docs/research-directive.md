@@ -43,7 +43,7 @@
 | # | Quy định |
 |---|---|
 | D20 | FAIL một test không đồng nghĩa cả hướng sai; giữ verdict gốc và ghi nhận phản chứng hợp lệ ngay. |
-| D21 | Khi fail, tìm nguyên nhân và thử thiết lập khác có căn cứ trước khi loại hướng, nếu khả thi. |
+| D21 | Khi fail, tìm nguyên nhân và thử nhiều thiết lập khác nhau có căn cứ trước khi loại hướng, nếu khả thi. |
 | D22 | Thực hiện theo [master prompt §5](autonomous-research-agent.md#5-evidence-architecture--strongest-criticism-first); giữ kết quả cũ, FREEZE riêng, không chạy dò vô hạn. |
 
 ### A6. Tối ưu thời gian

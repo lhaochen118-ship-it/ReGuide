@@ -40,7 +40,7 @@ Nguồn chính của file này: `[QM-R] docs/RULES.md` (bản 18/12/2026, quy t�
 ## D. Đánh giá kết quả (thêm 16/12/2026)
 
 13. **Thang 4 mức cho test/giả thuyết:** PASS · PARTIAL · NOT YET · FAIL theo tiêu chí frozen và bằng chứng. Đánh giá cả hướng theo [master prompt §7](autonomous-research-agent.md#7-stage-gates-do-not-promote-on-ambition); không nhầm FAIL một test với Failed một hướng. (#13)
-14. **Khi fail, chưa loại cả hướng:** tìm nguyên nhân và thử thiết lập khác có căn cứ, nếu khả thi. Claim bị phản chứng hợp lệ phải ghi nhận ngay.
+14. **Khi fail, chưa loại cả hướng:** tìm nguyên nhân và thử nhiều thiết lập khác nhau có căn cứ, nếu khả thi. Claim bị phản chứng hợp lệ phải ghi nhận ngay.
 15. **Thực nghiệm thay thế:** theo [master prompt §5](autonomous-research-agent.md#5-evidence-architecture--strongest-criticism-first), giữ verdict gốc, FREEZE riêng, tránh thử dò vô hạn.
 16. **Khi ghi kết quả:** đối chiếu artifact/log cần dùng từ source cursor gần nhất; chỉ mở transcript liên quan. Giữ cả kết quả thuận/nghịch, giả thuyết, suy luận và bước tiếp theo. (#16)
 17. **Phân biệt FAIL kỹ thuật với FAIL khoa học.** Lỗi triển khai phải sửa trước khi đánh giá hướng nghiên cứu. Giữ nguyên kết quả và tiêu chí gốc; biến thể báo dưới nhãn riêng. Không lựa điểm tốt nhất hậu nghiệm rồi thay endpoint gốc. (#22, #23; `Research_Execution_Specification.md` "Giao thức quyết định")

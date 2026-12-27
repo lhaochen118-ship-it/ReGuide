@@ -109,7 +109,7 @@ Hai dạng đã dùng:
 
 ### 4.4 Chấm kết quả
 - Thang PASS / PARTIAL / NOT YET / FAIL; điều kiện FAIL theo [working-rules.md](working-rules.md) #13–17.
-- Khi FAIL, giữ kết quả gốc, tìm nguyên nhân và thử setup khác có căn cứ trước khi loại hướng (nếu khả thi). Theo [master prompt §5](autonomous-research-agent.md#5-evidence-architecture--strongest-criticism-first); thu hẹp giả thuyết khi có phản chứng, không đổi tiêu chí hậu nghiệm.
+- Khi FAIL, giữ kết quả gốc, tìm nguyên nhân và thử nhiều setup khác nhau có căn cứ trước khi loại hướng (nếu khả thi). Theo [master prompt §5](autonomous-research-agent.md#5-evidence-architecture--strongest-criticism-first); thu hẹp giả thuyết khi có phản chứng, không đổi tiêu chí hậu nghiệm.
 
 ---
 
