@@ -2,14 +2,9 @@
 
 Nguồn vận hành: [resource model](https://github.com/lhaochen118-ship-it/ReImple/blob/main/docs/RESOURCE_MODEL.md), [WORKERS](https://github.com/lhaochen118-ship-it/ReImple/blob/main/docs/WORKERS.md) và [canonical state](https://github.com/lhaochen118-ship-it/ReImple/tree/reimple-state) hiện hành. Tài liệu này giữ cách chọn compute và kinh nghiệm sử dụng; setup/token, ledger cá nhân và lệnh push/delete cũ xem [lịch sử](https://github.com/lhaochen118-ship-it/ReGuide/blob/a0237f2aa1c3011a619dd9564097d5f05e8f0432/docs/resource-allocation.md) khi cần truy nguyên.
 
-## 0. Hợp đồng điều phối đa tiến trình
+## 0. Hợp đồng điều phối
 
-- Chỉ ReImple coordinator cấp lease, submit, poll, collect và resolve. Worker dùng mailbox/heartbeat, process ID ổn định và receipt; không sửa trực tiếp canonical state hoặc cấp slot bằng ledger local.
-- Alias không đồng nghĩa identity độc lập. Các alias cùng identity dùng chung quota/lease; Lease độc quyền hiện là giới hạn triển khai cũ; mục tiêu và trạng thái thực tế xem resource model. Không coi alias là account mới.
-- Trần mỗi identity là **3 CPU + 1 GPU Commit**, tính cả RESERVED/QUEUED/STARTING/RUNNING/UNKNOWN. T4 ×2 tính một GPU Commit. Giới hạn/quota thực tế thấp hơn thì dùng mức thấp hơn; không đổi account để né giới hạn.
-- Mục tiêu đặt reservation trước side effect; xem gap triển khai tại resource model. Mất phản hồi không có nghĩa submit thất bại; giữ job ID/lease và reconcile UNKNOWN. Lease hết hạn hoặc agent kết thúc không chứng minh job terminal. Chỉ drain/release khi có bằng chứng terminal/output phù hợp.
-- RTX dùng `competition_sources` của competition có quyền truy cập thực tế; generic GPU quota không chứng minh entitlement RTX. Không dựng grant nội bộ hay Friday window.
-- Nghiệm thu phần compute bằng actual hardware, source hash và output/manifest. Nếu remote bị chặn, tiếp tục công việc độc lập và lưu queue hiện có.
+Quy định allocation, giới hạn thực tế, reservation, trạng thái UNKNOWN và phục hồi chỉ nằm tại [ReImple RESOURCE_MODEL](https://github.com/lhaochen118-ship-it/ReImple/blob/main/docs/RESOURCE_MODEL.md). Các alias cùng identity không tạo thêm tài nguyên. Chỉ coordinator quản lý compute chung, không đổi tài khoản để né giới hạn. Nghiệm thu bằng hardware thực, source hash và output/manifest.
 
 ## 1. Thứ tự chọn nơi chạy
 
@@ -21,7 +16,7 @@ Trong lúc remote chạy, tiếp tục việc local độc lập. Tái dùng s�
 
 ## 2. Số phiên và ngân sách
 
-Giới hạn ở §0 áp dụng tổng mọi phiên và mọi alias cùng identity. Capacity khả dụng lấy từ canonical state mới, không nhân số alias với số slot. Trước batch ghi `est_min`, memory peak, dependency và ngân sách của từng job; coordinator đối chiếu quota mới cùng reservation hiện có. T4 ×2 không tạo hai slot GPU.
+Giới hạn trong RESOURCE_MODEL áp dụng tổng mọi phiên và mọi alias cùng identity. Capacity khả dụng lấy từ canonical state mới, không nhân số alias với số slot. Trước batch ghi `est_min`, memory peak, dependency và ngân sách của từng job; coordinator đối chiếu quota mới cùng reservation hiện có. T4 ×2 không tạo hai slot GPU.
 
 ## 3. Chọn GPU và cách dùng hai T4
 
@@ -42,7 +37,7 @@ Asset offline cần file thật (không phụ thuộc symlink cache), revision v
 
 ## 5. Sổ job và phục hồi
 
-Canonical state/receipt của ReImple giữ mapping identity, lease, job và quota. Trong checkpoint dự án ghi process/job ID, code/config hash, evidence path, status, blocker và next action. Khôi phục bằng các ID này, không yêu cầu lại token. Công cụ `tools/kaggle/ledger.py` được giữ như tài liệu kỹ thuật; không dùng để admission cho pool.
+Canonical state/receipt của ReImple giữ mapping identity, job và quota. Trong checkpoint dự án ghi process/job ID, code/config hash, evidence path, status, blocker và next action. Khôi phục bằng các ID này, không yêu cầu lại token. Công cụ `tools/kaggle/ledger.py` được giữ như tài liệu kỹ thuật; không dùng để admission cho pool.
 
 ## 6. Xếp batch
 
@@ -58,7 +53,7 @@ Canonical state/receipt của ReImple giữ mapping identity, lease, job và quo
 
 ## 8. Nhiều phiên cùng lúc
 
-Mỗi process giữ đường dẫn kết quả riêng; dùng ID ổn định để tránh collision. Trước khi ghi, đọc HEAD/status và đối chiếu thay đổi mới; merge/reconcile khi branch đã tiến, không force-push hoặc chép đè cả cây. Một topic là một branch, direction là folder và `runs/PROCESS_ID/` là nơi lưu lượt. Coordinator quản lý lease và tài nguyên; ReGuide quản lý lựa chọn hướng, không đặt trần số hướng.
+Mỗi process giữ đường dẫn kết quả riêng; dùng ID ổn định để tránh collision. Trước khi ghi, đọc HEAD/status và đối chiếu thay đổi mới; merge/reconcile khi branch đã tiến, không force-push hoặc chép đè cả cây. Một topic là một branch, direction là folder và `runs/PROCESS_ID/` là nơi lưu lượt. Coordinator quản lý reservation theo job và tài nguyên; ReGuide quản lý lựa chọn hướng, không đặt trần số hướng.
 
 ## 9. Kiểm trước batch
 
