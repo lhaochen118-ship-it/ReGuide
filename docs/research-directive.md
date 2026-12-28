@@ -89,7 +89,7 @@
 |---|---|
 | D40 | Agent tự lặp ý tưởng → toán/prior art → code/test → local hoặc Kaggle CPU/GPU khi cần → kết quả → phân tích/ý tưởng tiếp theo; không đợi prompt cho vòng tiếp. |
 | D41 | Chỉ kết thúc thành công khi mục tiêu chất lượng và dự báo có căn cứ theo yêu cầu: NeurIPS 70–90%, hoặc Q1 90% khi người dùng chỉ định; không tự cấp xác suất. Tạm dừng trung thực khi giới hạn thực tế, user stop hoặc không còn việc khả thi. |
-| D42 | Trước khi cạn token/context lưu checkpoint; khi runtime reset/khôi phục hoặc phiên thực thi tiếp nối, tự phục hồi công việc dang dở. Không hứa tự kích hoạt phiên mới nếu nền tảng không hỗ trợ. |
+| D42 | Trước khi cạn token/context lưu checkpoint; khi runtime reset/khôi phục hoặc phiên thực thi tiếp nối, tự phục hồi công việc dang dở. Sau mỗi chu kỳ IDEA/REVIEW và checkpoint, bắt buộc tự lên lịch lượt thực thi thật tiếp theo sau khoảng 15 phút (master prompt §1.2); không cần người dùng bấm workflow. Nếu nền tảng chưa hỗ trợ, ghi blocker, không giả lập thành công. |
 
 | D43 | Không tự ý kết thúc phiên khi chưa đạt chất lượng mục tiêu và vẫn còn hành động nghiên cứu hữu ích khả thi; tự tiếp tục, xử lý việc độc lập hoặc pivot. Chỉ tạm dừng do giới hạn thực tế, user stop hoặc blocker đã xác minh chặn toàn bộ công việc; checkpoint và tự nối khi có phiên thực thi tiếp theo (#67). |
 
