@@ -30,7 +30,7 @@ Sau tối đa 3 bước nghiên cứu có ý nghĩa hoặc ranh giới an toàn 
 
 **Vòng lặp tự chủ:** ý tưởng → toán/prior art → code/test → local hoặc Kaggle CPU/GPU khi cần → lấy kết quả → phân tích → ý tưởng tiếp theo. Không cần prompt cho từng vòng. Mục tiêu NeurIPS 70–90%, hoặc Q1 90% khi người dùng chỉ định; đánh giá có căn cứ, không tự gán xác suất. Trước cạn context, lưu checkpoint; khi phiên thực thi khôi phục, tự tiếp tục từ công việc dang dở. Xem master prompt §1.2, #64–68; tự kích hoạt phiên mới phụ thuộc runtime.
 
-Mỗi lượt GPT thực hiện 3 chu kỳ liên tiếp, không đợi giữa các chu kỳ; tự khởi chạy tại phút 00/15/30/45 mỗi giờ nếu chat rảnh và còn quota/token, bỏ qua mốc bận/hết quota, không chạy bù. Chu kỳ và tự tiếp nối: [ReImple AGENTS](https://github.com/lhaochen118-ship-it/ReImple/blob/main/AGENTS.md#mandatory-research-cycle-operator-directive-28-dec-2026).
+Mỗi lượt GPT thực hiện 3 chu kỳ liên tiếp, không đợi giữa các chu kỳ; dùng 4 tác vụ theo giờ lệch pha tại phút 00/15/30/45 (mỗi tác vụ tối đa 1 lần/giờ), cùng phạm vi và checkpoint nếu runtime cho phép, bỏ qua mốc bận/hết quota, không chạy bù. Chu kỳ và tự tiếp nối: [ReImple AGENTS](https://github.com/lhaochen118-ship-it/ReImple/blob/main/AGENTS.md#mandatory-research-cycle-operator-directive-28-dec-2026).
 
 **Mất kết nối:** thử 2–3 lần rồi tiếp tục offline/local; lưu các thí nghiệm cần GPU/remote trong NEXT_RUNS.md để tự gom chạy khi kết nối phục hồi, theo dependency và slot (#68).
 
