@@ -70,7 +70,7 @@ Liên kết hồ sơ prior art đã có; ghi nguồn mới thực sự dùng, đ
 - Sổ paper plans: P-ID, central claim, CORE/SUPPORT/APPENDIX, dependency closure, overlap/venue caveats, quyết định và next action:
 - Central incident IDs và SHA thật hoặc CENTRAL_SYNC_PENDING; topic finding/checkpoint commit SHA thật hoặc PROJECT_SYNC_PENDING; read-back/receipt:
 - Kiểm source coverage, IDs, links và số liệu; delta rỗng nếu không có tri thức mới. Findings/raw evidence ở repo đề tài; ReGuide giữ bài học tái sử dụng.
-- Lượt sau đọc checkpoint/source cursor mới nhất và pending receipts; chỉ mở index/hồ sơ đổi hoặc liên quan. Giữ cadence checkpoint 3 bước/30 phút và các mốc batch/gate/handoff.
+- Lượt sau đọc checkpoint/source cursor mới nhất và pending receipts; chỉ mở index/hồ sơ đổi hoặc liên quan. Giữ cadence checkpoint 3 bước/30 phút và các mốc batch/gate/handoff; riêng GPT Work Web commit/push ngay từng phần nhỏ hữu ích (kể cả WIP), xác minh remote, lưu next action theo ReImple AGENTS. Khi tiếp quản, dùng increment remote mới nhất đã xác nhận, không chỉ checkpoint cuối chu kỳ.
 
 ## 18. Đánh giá giá trị khoa học và NeurIPS
 - Assessment record, verified reference panel, anchors, significance/originality và evidence; T70 verdict riêng với loại/khoảng forecast hoặc NOT_ESTIMABLE; nguồn chưa đọc và giới hạn. 1–3 hành động nâng chất lượng, chi phí, trigger đánh giá lại.

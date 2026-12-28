@@ -110,7 +110,7 @@ Chi tiết: [master prompt](autonomous-research-agent.md) §2.1.
 
 ## M. Bộ nhớ khoa học và chọn đóng góp
 Nguồn: yêu cầu người dùng tự động gom lỗi và contributions/findings từ nhỏ tới lớn sau vài bước, sắp xếp để lựa chọn paper. Chi tiết tại [research memory protocol](research-memory-protocol.md).
-56. Checkpoint và lịch gom delta: [research memory](research-memory-protocol.md), [ReImple AGENTS](https://github.com/lhaochen118-ship-it/ReImple/blob/main/AGENTS.md#mandatory-research-cycle-operator-directive-28-dec-2026).
+56. Checkpoint và lịch gom delta: GPT Work Web phải commit/push từng phần nhỏ hữu ích ngay khi tạo ra, xác minh remote, lưu WIP và next action để phiên khác tiếp quản; không chờ đủ 3 bước/30 phút/chu kỳ/cạn token. Nhịp tổng hợp và các role khác giữ nguyên. Nguồn: [research memory](research-memory-protocol.md), [ReImple AGENTS](https://github.com/lhaochen118-ship-it/ReImple/blob/main/AGENTS.md#mandatory-research-cycle-operator-directive-28-dec-2026).
 57. Hai đích lưu trữ, sync pending: [research memory](research-memory-protocol.md) và [error learning](error-learning-protocol.md).
 58. Sổ đóng góp: [research memory](research-memory-protocol.md), [master prompt](autonomous-research-agent.md) §5.1.
 59. Paper candidate và dependency: [research memory](research-memory-protocol.md), [master prompt](autonomous-research-agent.md) §5.1, #27.
