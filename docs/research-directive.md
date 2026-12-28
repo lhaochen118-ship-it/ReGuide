@@ -89,7 +89,7 @@
 |---|---|
 | D40 | Agent tự lặp ý tưởng → toán/prior art → code/test → local hoặc Kaggle CPU/GPU khi cần → kết quả → phân tích/ý tưởng tiếp theo; không đợi prompt cho vòng tiếp. |
 | D41 | Chỉ kết thúc thành công khi mục tiêu chất lượng và dự báo có căn cứ theo yêu cầu: NeurIPS 70–90%, hoặc Q1 90% khi người dùng chỉ định; không tự cấp xác suất. Tạm dừng trung thực khi giới hạn thực tế, user stop hoặc không còn việc khả thi. |
-| D42 | Trước khi cạn token/context lưu checkpoint; khi runtime reset/khôi phục hoặc phiên thực thi tiếp nối, tự phục hồi công việc dang dở. Sau mỗi chu kỳ IDEA/REVIEW và checkpoint, bắt buộc tự tính mốc ngày, HH:MM và múi giờ tiếp theo từ lúc checkpoint hoàn thành + khoảng 15 phút (hoặc yêu cầu cụ thể của người dùng), tự đặt lượt thực thi thật qua cơ chế prompt-based của GPT Chat/Work, ghi lịch đã hẹn vào checkpoint và tính lại ở vòng sau (master prompt §1.2); không cần người dùng hẹn giờ hoặc bấm workflow. Nếu nền tảng chưa hỗ trợ, ghi blocker, không giả lập thành công. |
+| D42 | Checkpoint và tự phục hồi theo master prompt §1.2; chu kỳ, lịch tiếp nối và nghiệm thu theo [ReImple AGENTS](https://github.com/lhaochen118-ship-it/ReImple/blob/main/AGENTS.md#mandatory-research-cycle-operator-directive-28-dec-2026). |
 
 | D43 | Không tự ý kết thúc phiên khi chưa đạt chất lượng mục tiêu và vẫn còn hành động nghiên cứu hữu ích khả thi; tự tiếp tục, xử lý việc độc lập hoặc pivot. Chỉ tạm dừng do giới hạn thực tế, user stop hoặc blocker đã xác minh chặn toàn bộ công việc; checkpoint và tự nối khi có phiên thực thi tiếp theo (#67). |
 
