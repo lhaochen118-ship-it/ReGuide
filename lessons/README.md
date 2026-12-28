@@ -3,6 +3,7 @@ Nguồn chuẩn: ReGuide main. Dùng index để tìm incident liên quan trư�
 
 | ID | Phân loại / trigger | Trạng thái | Guard / hành động |
 |---|---|---|---|
+| [RE-20261228-ITR01](RE-20261228-ITR01.md) | Hai OPEN đồng thời cùng task | Queue đã khôi phục, lỗi Actions còn OPEN | Đối chiếu receipt và intent trước khi phát marker. |
 | [RE-20261221-001](RE-20261221-001-kaggle-ledger.md) | Kaggle ledger / queue admission | OPEN — phát hiện qua rà code | Kiểm provider + slot trước push; không coi ledger cũ là khóa nguyên tử |
 | [RE-20261221-PS01](RE-20261221-PS01.md) | Timeout/EOF tải checkpoint lớn | Theo hồ sơ nguồn: đã xác minh SHA sau phục hồi, EOF tại nguồn chưa rõ nguyên nhân | Range có hỗ trợ, kiểm hash/length, khóa revision, atomic publish |
 | [RE-20261221-PS02](RE-20261221-PS02.md) | Consumer đọc kết quả trước producer hoàn tất | Theo hồ sơ nguồn: đã khôi phục, kiểm manifest | Exit code producer, manifest ghi cuối, kiểm hash/cardinality trước consumer |

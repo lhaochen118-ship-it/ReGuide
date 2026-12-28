@@ -42,6 +42,8 @@ Danh sách gom từ mọi handoff, decision log, failed_runs và commit của Qu
 
 ## 3. Điều đã hiệu quả (nên giữ)
 
+- **Chứng chỉ tối ưu theo phí (ITR-01).** Khi lợi ích là $(k+t)I-t$, thử tách hệ số phủ cố định theo hành động khỏi giá bằng cách chia hệ số cho $k+t$ rồi chuẩn hóa. Tìm một luật chung chặn tất cả hành động, kiểm dấu đa thức thay cho suy từ vài điểm LP. Nếu các luật tối ưu có cùng hỗ trợ và tập hành động chặt trên khoảng mở, có thể dùng đồng nhất thức theo phí để xác định khối lượng theo k. Kiểm riêng các đầu mút khi hỗ trợ thay đổi. [Chứng chỉ năm vùng](https://github.com/lhaochen118-ship-it/Qualcomm-Quantization/blob/6e034edd800699b661f479f8fcf0be20919b361e/research/interval-tile-reads/audit/v23.json) và [chứng minh F28](https://github.com/lhaochen118-ship-it/Qualcomm-Quantization/blob/6e034edd800699b661f479f8fcf0be20919b361e/ideas/01-interval-tile-reads/README.md).
+
 - Dự đoán có khoảng số ghi trước, rồi chấm từng dự đoán (đúng/sai/một phần) — làm kết luận đáng tin và tạo ra phát hiện (ví dụ dự đoán sai "lợi ích Qwen nhỏ hơn OLMoE" → Qwen thực ra lợi hơn: 36 % vs 28 %).
 - Phân tích lại dữ liệu đã có trước khi chạy thêm (file damping → phát hiện censoring, không tốn GPU).
 - Kiểm tổng hợp rẻ trên CPU trước (S1–S8 Monte Carlo, mức một lớp), rồi mới GPU.
