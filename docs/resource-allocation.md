@@ -64,7 +64,7 @@ Mỗi process giữ đường dẫn kết quả riêng; dùng ID ổn định đ
 
 ## 10. Preflight và UNKNOWN
 
-Timeout/QUEUED lâu là tín hiệu chẩn đoán, không phải lệnh cancel/retry. Coordinator reconcile provider state trước side effect tiếp theo; không replay UNKNOWN, xóa kernel có output, tạo job trùng hoặc tự giải phóng reservation. [Incident RE-20261221-001](../lessons/RE-20261221-001-kaggle-ledger.md) giữ nguyên bằng chứng vì sao ledger local không đủ để cấp slot.
+Mọi experiment GPU và smoke test áp dụng [GPU queue recovery](https://github.com/lhaochen118-ship-it/ReImple/blob/main/docs/RESOURCE_MODEL.md#gpu-queue-recovery); chỉ coordinator thực hiện phục hồi đã được kiểm chứng, giữ reservation khi chưa rõ, không tạo job trùng. [Incident RE-20261221-001](../lessons/RE-20261221-001-kaggle-ledger.md) giữ bằng chứng vì sao ledger local không đủ để cấp slot.
 
 ### Dual T4 và batch size
 

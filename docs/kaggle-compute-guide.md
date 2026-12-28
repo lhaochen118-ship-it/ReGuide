@@ -7,7 +7,7 @@ Tổng hợp từ ~30 kernel đã chạy thật trong QuantizeMath (GPTQ trên O
 
 ---
 
-**Pool ReImple:** lease/submit/poll/collect chỉ qua [coordinator](https://github.com/lhaochen118-ship-it/ReImple/blob/main/docs/WORKERS.md); identity, quota và trạng thái admission thực tế theo [resource model](https://github.com/lhaochen118-ship-it/ReImple/blob/main/docs/RESOURCE_MODEL.md).
+**Pool ReImple:** submit/poll/collect chỉ qua [coordinator](https://github.com/lhaochen118-ship-it/ReImple/blob/main/docs/WORKERS.md); identity, quota và trạng thái admission thực tế theo [resource model](https://github.com/lhaochen118-ship-it/ReImple/blob/main/docs/RESOURCE_MODEL.md).
 
 ## 1. Cấu hình hiện hành
 
@@ -15,7 +15,7 @@ Pool đã cấu hình được tiếp quản qua [ReImple HANDOFF](https://githu
 
 ## 2. Submit và thu kết quả
 
-Peer schema 2 dùng [PEERS](https://github.com/lhaochen118-ship-it/ReImple/blob/main/docs/PEERS.md); non-peer gửi job spec theo [WORKERS](https://github.com/lhaochen118-ship-it/ReImple/blob/main/docs/WORKERS.md); coordinator cấp lease, submit, poll và collect. Hướng dẫn token, delete/push và CLI trực tiếp cũ đã rút khỏi luồng hiện hành; [bản lịch sử](https://github.com/lhaochen118-ship-it/ReGuide/blob/a0237f2aa1c3011a619dd9564097d5f05e8f0432/docs/kaggle-compute-guide.md) giữ provenance. Công cụ cũ vẫn giữ nguyên để tham khảo adapter.
+Peer schema 2 dùng [PEERS](https://github.com/lhaochen118-ship-it/ReImple/blob/main/docs/PEERS.md); non-peer gửi job spec theo [WORKERS](https://github.com/lhaochen118-ship-it/ReImple/blob/main/docs/WORKERS.md); coordinator phân bổ theo job, submit, poll và collect. Hướng dẫn token, delete/push và CLI trực tiếp cũ đã rút khỏi luồng hiện hành; [bản lịch sử](https://github.com/lhaochen118-ship-it/ReGuide/blob/a0237f2aa1c3011a619dd9564097d5f05e8f0432/docs/kaggle-compute-guide.md) giữ provenance. Công cụ cũ vẫn giữ nguyên để tham khảo adapter.
 
 ## 3. Kinh nghiệm từ generator lịch sử
 
@@ -38,7 +38,7 @@ Bài học còn áp dụng: parse JSON thành dữ liệu thay vì chép literal
 
 ## 5. Hàng đợi, theo dõi và tiến độ
 
-Đọc receipt/status từ coordinator. QUEUED lâu hoặc mất phản hồi không cho phép tự delete/push; giữ job ID, reservation và lease cho tới khi có kết quả xác minh. Job UNKNOWN được reconcile, không replay.
+Đọc receipt/status từ coordinator; áp dụng [GPU queue recovery](https://github.com/lhaochen118-ship-it/ReImple/blob/main/docs/RESOURCE_MODEL.md#gpu-queue-recovery) cho mọi experiment GPU và smoke test. Giữ job ID và reservation khi chưa rõ; không tự delete/push hoặc replay UNKNOWN.
 
 Runner ghi `progress.log` theo từng lượt (`start/exit`, `DONE`, `SKIP (time budget)`) và xuất cùng kết quả. Báo tiến độ theo trạng thái/đầu ra thực; con số theo thời gian chỉ là ước lượng.
 
@@ -75,7 +75,7 @@ Nguồn: `[QM-G] experiments/kaggle/qcal_e2e_gpu.py` (vòng `for run in job["run
 
 ## 8. Phân bổ tài nguyên
 
-- Job song song được coordinator xếp theo identity, lease, quota và giới hạn thực tế; số tài khoản từng dùng trong QuantizeMath không phải capacity hiện hành.
+- Job song song được coordinator xếp theo identity, reservation, quota và giới hạn thực tế; số tài khoản từng dùng trong QuantizeMath không phải capacity hiện hành.
 - **Khi nào dùng Kaggle** (quy tắc #24): chỉ khi giảm thời gian thực sau khi tính cả xếp hàng + tải dữ liệu. Unit test, audit, checksum, phân tích dữ liệu đã có: CPU local. Mô hình 1–7B end-to-end, đo tốc độ kernel: Kaggle GPU. Nhiều job CPU nặng RAM (≤ 30 GB): Kaggle CPU session song song.
 - **Chọn GPU**: T4 đủ cho LLM 7–8B theo lớp (2×T4 cho 7B fp16). Mô hình MoE lớn (Qwen‑MoE, Mixtral) hoặc 7B fp32 toàn mô hình cần GPU lớn hơn.
 - **RTX PRO 6000 (96 GB)**: thiết bị, scoped grant, metadata và asset offline: [resource-allocation.md](resource-allocation.md) §3–§4.
@@ -90,4 +90,4 @@ Nguồn: `[QM-G] experiments/kaggle/qcal_e2e_gpu.py` (vòng `for run in job["run
 - Hàng đợi CPU bằng script (`pgrep -f` đợi tiến trình trước, rồi chạy lần lượt cấu hình) — mẫu ở `[QM-R] experiments/cpu_queues/queue.sh`.
 
 ## 11. Commit sessions và phòng tái diễn
-Mỗi tài khoản được phép tối đa **3 CPU Commit sessions + 1 GPU Commit session cùng lúc**; nhiều hơn dễ bị treo hàng đợi theo kinh nghiệm. Tính cả reservation và queued/starting/running/unknown; T4 ×2 vẫn là một GPU session. Coordinator kiểm identity, lịch hạn chế, quota, grant và trạng thái thật trước submit; ledger local không phải trạng thái server. Xem [resource allocation](resource-allocation.md) §10. Tận dụng batch size theo throughput và accuracy; dùng cả hai T4 khi có lợi bằng hai worker/data parallel hoặc sharding/model parallel, không giả định 32 GB VRAM hợp nhất. Mỗi OOM, queue stall, timeout, lỗi CUDA/API/numerics phải ghi root cause hoặc giả thuyết, fix, test, bài học tổng quát và commit về ReGuide main theo [error-learning protocol](error-learning-protocol.md).
+Mỗi tài khoản được phép tối đa **3 CPU Commit sessions + 1 GPU Commit session cùng lúc**; nhiều hơn dễ bị treo hàng đợi theo kinh nghiệm. Tính cả reservation và queued/starting/running/unknown; T4 ×2 vẫn là một GPU session. Coordinator kiểm identity, quota, grant và trạng thái thật trước submit; ledger local không phải trạng thái server. Xem [resource allocation](resource-allocation.md) §10. Tận dụng batch size theo throughput và accuracy; dùng cả hai T4 khi có lợi bằng hai worker/data parallel hoặc sharding/model parallel, không giả định 32 GB VRAM hợp nhất. Mỗi OOM, queue stall, timeout, lỗi CUDA/API/numerics phải ghi root cause hoặc giả thuyết, fix, test, bài học tổng quát và commit về ReGuide main theo [error-learning protocol](error-learning-protocol.md).

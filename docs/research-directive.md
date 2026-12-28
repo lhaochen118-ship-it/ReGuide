@@ -58,8 +58,8 @@
 | D25 | **Mỗi tài khoản Kaggle được phép tối đa 3 CPU Commit sessions + 1 GPU Commit session đồng thời**, tính reservation, queued, starting, running, unknown. Nhiều hơn dễ treo hàng đợi theo kinh nghiệm; quota/grant/giới hạn thực tế có thể thấp hơn. |
 | D26 | Chọn RTX PRO 6000 96 GB khi có grant hợp lệ hoặc T4 ×2 nếu thực tế có sẵn; dùng số đo thời gian queue/load/run, không bảo đảm queue. |
 | D27 | **T4 ×2 có tổng VRAM lớn hơn một T4 (16 GB) nhưng không tự gộp thành một vùng nhớ thống nhất.** Trước khi chọn phải **kiểm khả năng model parallelism hay data parallelism**. |
-| D28 | RTX PRO 6000 QUEUED >30 phút là mốc chẩn đoán lịch sử. Coordinator xác minh trạng thái; không tự hủy/retry, tạo job trùng hoặc đổi account. |
-| D29 | T4 ×2 QUEUED >15 phút (CPU >10 phút) là mốc chẩn đoán lịch sử; giữ job/lease UNKNOWN và reconcile qua coordinator. |
+| D28 | RTX PRO: bắt buộc áp dụng [GPU queue recovery](https://github.com/lhaochen118-ship-it/ReImple/blob/main/docs/RESOURCE_MODEL.md#gpu-queue-recovery) cho experiment thật và smoke test. |
+| D29 | T4/T4 ×2: cùng hợp đồng [GPU queue recovery](https://github.com/lhaochen118-ship-it/ReImple/blob/main/docs/RESOURCE_MODEL.md#gpu-queue-recovery); không tự retry trạng thái UNKNOWN. |
 | D30 | Tối đa throughput batch ổn định có headroom, dùng hai T4 song song hoặc model/tensor/pipeline parallel/sharding nếu nhanh hơn và đúng; không tự gộp VRAM, kiểm accuracy/protocol. |
 | D31 | **Tự ước lượng để chọn giữa 2 loại GPU** cho hợp lý. |
 

@@ -31,7 +31,7 @@ Nguồn chính của file này: `[QM-R] docs/RULES.md` (bản 18/12/2026, quy t�
 
 ## C. Thực thi và lưu kết quả
 
-9. **Job QUEUED/UNKNOWN:** đọc trạng thái qua coordinator; timeout không chứng minh job chưa chạy. Giữ reservation/lease cho tới khi xác minh terminal; không tự hủy, đẩy lại hoặc đổi account. Quy trình tại [resource allocation](resource-allocation.md) (§0, §10).
+9. **Job QUEUED/UNKNOWN:** áp dụng [GPU queue recovery](https://github.com/lhaochen118-ship-it/ReImple/blob/main/docs/RESOURCE_MODEL.md#gpu-queue-recovery) cho tất cả experiment GPU và smoke test. Chỉ coordinator phục hồi khi xác nhận an toàn; giữ reservation khi chưa rõ, không tự submit trùng.
 10. **Kiểm trước commit theo phần vừa đổi.** Kiểm link/claim hoặc test phù hợp; credential của pool do coordinator giữ. Các công cụ audit được giữ tại `tools/audit/` để dùng khi tác vụ cần. (#10)
 
 11. **Mọi kết quả, kể cả âm, đưa lên repo kèm dữ liệu gốc. Dự đoán viết TRƯỚC khi có kết quả. Số trong tài liệu đối chiếu tự động với file kết quả.** (#11)
@@ -82,7 +82,7 @@ Nguồn chính của file này: `[QM-R] docs/RULES.md` (bản 18/12/2026, quy t�
 37. **Tối ưu thời gian ở mọi bước** mà không giảm độ chính xác; **không sót chỗ nào chưa tối ưu hoặc lỗi, dù nhỏ nhất**. Chạy song song nhiều CPU Kaggle, dùng GPU Kaggle. (D23–D24; nhắc lại #23–#24)
 38. **Số Commit sessions Kaggle:** tối đa 3 CPU + 1 GPU mỗi tài khoản được phép, tính slot giữ/queued/starting/running/unknown; nhiều hơn dễ treo theo kinh nghiệm. Coordinator kiểm quota, trạng thái thật và reservation trước submit (#53).
 39. **Chọn GPU:** RTX PRO 6000 96 GB theo grant hoặc T4 ×2 nếu có sẵn. Ước lượng queue + load + run; pilot batch throughput và accuracy; hai T4 không tự gộp VRAM, chọn data/model/tensor/pipeline parallel/sharding phù hợp. Xem [resource allocation](resource-allocation.md) §3–4, #54.
-40. **Xử lý hàng đợi:** theo #9 và coordinator receipt. Các ngưỡng RTX 30 phút, T4 ×2 15 phút, CPU 10 phút là mốc chẩn đoán lịch sử, không cấp quyền tự hủy/retry hoặc chuyển account.
+40. **Xử lý hàng đợi:** theo nguồn chuẩn [GPU queue recovery](https://github.com/lhaochen118-ship-it/ReImple/blob/main/docs/RESOURCE_MODEL.md#gpu-queue-recovery). Không giới hạn chính sách ở smoke test.
 
 
 ## J. Chất lượng nghiên cứu và phản biện
@@ -104,7 +104,7 @@ Chi tiết: [master prompt](autonomous-research-agent.md) §2.1.
 
 ## L. Mục tiêu, tối ưu tài nguyên và học từ lỗi
 52. **Mục tiêu toàn repo: viết ra ít nhất 20 bài báo A* và hướng tới khả năng accept NeurIPS 70–90%.** Tích lũy qua các bước khám phá có bằng chứng; không đổi điểm tự chấm thành xác suất, không bảo đảm accept.
-53. **Mỗi tài khoản Kaggle: tối đa 3 CPU Commit sessions + 1 GPU Commit session tại một thời điểm.** Dùng nhiều hơn dễ treo hàng đợi theo kinh nghiệm. Tính cả slot đã giữ, QUEUED, STARTING, RUNNING hoặc chưa xác minh terminal; coordinator kiểm quota, identity, lịch hạn chế, grant và trạng thái thật trước submit; không vượt trần hoặc lách giới hạn.
+53. **Mỗi tài khoản Kaggle: tối đa 3 CPU Commit sessions + 1 GPU Commit session tại một thời điểm.** Dùng nhiều hơn dễ treo hàng đợi theo kinh nghiệm. Tính cả slot đã giữ, QUEUED, STARTING, RUNNING hoặc chưa xác minh terminal; coordinator kiểm quota, identity, grant và trạng thái thật trước submit; không vượt trần hoặc lách giới hạn.
 54. **Không bỏ qua bất kỳ lỗi hay chỗ code chưa tối ưu đã phát hiện, dù nhỏ nhất.** Rà từng đường chạy; sửa, profile, kiểm chứng với reference/regression, giữ đúng giao thức và độ chính xác; tối đa throughput batch, dùng cả hai T4 song song hoặc model/tensor/pipeline parallel/sharding khi nhanh hơn và hợp lệ; không giả định VRAM hợp nhất. Chưa xác minh thì ghi rõ và chặn job/claim bị ảnh hưởng. Xem [engineering](optimization-and-quantization-engineering.md).
 55. **Mỗi lỗi phải trở thành bài học dùng chung:** ghi triệu chứng, nguyên nhân hoặc giả thuyết, sửa, kiểm chứng, quy tắc tổng quát hóa và regression/preflight; commit vào ReGuide ngay khi khả thi và dẫn commit trong handoff. Nếu chưa có quyền thì lưu CENTRAL_SYNC_PENDING, đồng bộ ở phiên được phép tiếp theo. Tra [incident index](../lessons/README.md) khi xử lý thao tác/lỗi liên quan; dùng [error-learning protocol](error-learning-protocol.md).
 
@@ -139,4 +139,4 @@ Nguồn: yêu cầu người dùng tự động gom lỗi và contributions/find
 ## Q. Điều phối tập trung ReImple (22/12/2026)
 69. **Pool Kaggle:** ReImple là coordinator duy nhất cho pool; worker dùng mailbox/receipt theo [WORKERS](https://github.com/lhaochen118-ship-it/ReImple/blob/main/docs/WORKERS.md). Quyền, quota, phân bổ, reservation và recovery do [RESOURCE_MODEL](https://github.com/lhaochen118-ship-it/ReImple/blob/main/docs/RESOURCE_MODEL.md) quản lý; giữ giới hạn #53 và trạng thái chưa rõ, không dùng token trực tiếp hay lách hạn chế. Không coi yêu cầu thiết kế chưa tích hợp là hành vi runtime.
 70. **Kho kết quả:** ReImple-Lab branch TOPIC, folder DIRECTION/runs/PROCESS_ID; provenance và manifest; không ghi đè giữa workers. ReGuide chỉ lưu bài học tái sử dụng đã sanitize. State/Secrets không lưu ở ReGuide. Tuân thủ vòng nghiên cứu #49–51 và phục hồi #64–68.
-71. **Ưu tiên quy tắc managed:** #9/#40 về queue guard và ngưỡng cũ là kinh nghiệm chẩn đoán, không phải quyền tự xóa hoặc retry kernel trong pool. Chỉ coordinator được xử lý, unknown giữ khóa, không tự retry. Điều kiện thời gian và grant bắt buộc; nếu chưa kiểm chứng live, dùng smoke/mocks và offline/local, không chạy nghiên cứu thật. [Quy trình resource allocation](resource-allocation.md) §0 và [hợp đồng worker ReImple](https://github.com/lhaochen118-ship-it/ReImple/blob/main/docs/WORKERS.md) là giao diện thực thi.
+71. **Ưu tiên quy tắc managed:** [GPU queue recovery](https://github.com/lhaochen118-ship-it/ReImple/blob/main/docs/RESOURCE_MODEL.md#gpu-queue-recovery) là hợp đồng duy nhất về phục hồi hàng đợi, retry và phân bổ lại; không tạo luồng retry riêng. Phân biệt yêu cầu vận hành với trạng thái triển khai đã kiểm chứng.
