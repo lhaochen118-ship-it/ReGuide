@@ -4,10 +4,10 @@ Cách tổ chức công việc đã được người dùng kiểm nghiệm tron
 
 ---
 
-**Pool ReImple:** lease/submit/poll/collect chỉ qua [coordinator](https://github.com/lhaochen118-ship-it/ReImple/blob/main/docs/WORKERS.md); identity, lịch hạn chế, quota và grant theo [resource model](https://github.com/lhaochen118-ship-it/ReImple/blob/main/docs/RESOURCE_MODEL.md).
+**Pool ReImple:** submit/poll/collect chỉ qua [coordinator](https://github.com/lhaochen118-ship-it/ReImple/blob/main/docs/WORKERS.md); identity, quota và grant theo [resource model](https://github.com/lhaochen118-ship-it/ReImple/blob/main/docs/RESOURCE_MODEL.md).
 
 ## 0. Điều phối nhiều Claude Web/CLI
-Mỗi phiên có process_id bền vững. Đăng ký topic/direction, dùng lease do coordinator cấp, lưu kết quả tại folder riêng của process. Một topic là một branch, một direction là một folder; nếu hai process cùng hướng, không ghi đè đường dẫn của nhau. Đọc receipt/status thay vì tự chỉnh resource state. Chỉ coordinator giữ Kaggle Secret và launch job. Khi phiên khôi phục, giữ process_id, đối chiếu checkpoint, job ID, lease rồi tiếp tục. Không hứa tự kích hoạt lại chat nếu runtime không hỗ trợ. Không giới hạn số hướng nghiên cứu; mỗi bước của mô hình sinh ý tưởng chọn hướng đủ điều kiện có điểm cao nhất. Số job/agent phụ thuộc năng lực, quyền và tài nguyên thật.
+Mỗi phiên có process_id bền vững. Nghiên cứu độc lập dùng checkpoint; khi giao việc hoặc dùng compute chung, đăng ký topic/direction/process và lưu kết quả tại route đã cấp. Một topic là một branch, một direction là một folder; nếu hai process cùng hướng, không ghi đè đường dẫn của nhau. Đọc receipt/status thay vì tự chỉnh resource state. Chỉ coordinator giữ Kaggle Secret và launch job. Khi phiên khôi phục, giữ process_id, đối chiếu checkpoint, job ID và reservation rồi tiếp tục. Lịch tiếp nối bắt buộc theo [ReImple AGENTS](https://github.com/lhaochen118-ship-it/ReImple/blob/main/AGENTS.md#mandatory-research-cycle-operator-directive-28-dec-2026); nếu không hỗ trợ thì báo blocker thực tế. Không giới hạn số hướng nghiên cứu; mỗi bước của mô hình sinh ý tưởng chọn hướng đủ điều kiện có điểm cao nhất. Số job/agent phụ thuộc năng lực, quyền và tài nguyên thật.
 
 ## 1. Nguyên tắc nền
 
@@ -67,7 +67,7 @@ Tài liệu handoff **không lặp lại chứng minh**; nó ghi ngữ cảnh, l
 Các số account/kernel và ngân sách trong ví dụ dưới đây là kết quả lịch sử; capacity và runtime hiện tại lấy từ coordinator/grant.
 - **4 tài khoản Kaggle chạy song song, mỗi kernel dài một tài khoản**; 12 kernel Wave 5 rải trên 4 tài khoản (`[QM-C] DECISION_LOG.md` D12 #6).
 - **Ví dụ đo được (CASS‑Q Wave 5):** 11 + 2 kernel Kaggle CPU/GPU rải trên 4 tài khoản theo **3 + 3 + 3 + 2** (Wave 5) và **1 + 1** (Wave 5b), mỗi kernel 2–4 tiến trình (`par`); hai việc A4 và E2 chạy local cùng lúc. Cả batch mất **92 phút** thời gian thực (từ lần push đầu tới kernel cuối xong), trong khi tổng thời gian từng lệnh trong các `progress.log` là **8.7 giờ** ⇒ tiết kiệm ~**5.7×** thời gian chờ. (Mỗi tiến trình ít luồng hơn, nên đây không phải tăng tốc thuần của một lệnh.) Cách đo: lấy giờ push đầu và giờ kernel cuối dừng, rồi cộng thời gian từng lệnh trong `progress.log` (`[QM-C] reports/WAVE5_REPORT.md`; `REPRODUCE.md` §Wave 5).
-- **Ai chạy job nào:** mapping process/job/identity và lease do coordinator giữ; checkpoint ghi stable IDs để tiếp quản, không xin lại token.
+- **Ai chạy job nào:** mapping process/job/identity và reservation do coordinator giữ; checkpoint ghi stable IDs để tiếp quản, không xin lại token.
 - Mô hình lớn chạy song song ở tài khoản khác (người dùng yêu cầu: Qwen2.5‑7B song song với OLMoE) (`[QM-G] HANDOFF.md` §1).
 - **Việc nhẹ chạy local trong lúc Kaggle chạy** (audit, phân tích file damping, viết dự đoán) (`[QM-C] RULES.md` #21).
 - Trong một kernel: nhiều tiến trình (`par`), mỗi tiến trình `cpu // par` luồng.
@@ -133,4 +133,4 @@ Mỗi agent ghi insight/sự cố ngay, tự tổng hợp sau tối đa 3 bướ
 ### Chế độ sinh ý tưởng tùy chọn của người dùng
 Với [PEERS](https://github.com/lhaochen118-ship-it/ReImple/blob/main/docs/PEERS.md), GPT Work Web phụ trách ý tưởng và đánh giá. Claude Code Web phụ trách code, kiểm thử và thực nghiệm. Vai trò đã ghim trong OPEN được giữ suốt process. Khi hết quota, giữ checkpoint, chờ phiên khả dụng và đối chiếu revision trước khi tiếp tục. Không tự chuyển sang GPT Chat Web hoặc API.
 
-Chỉ các process cũ dùng [IDEA_MODES](https://github.com/lhaochen118-ship-it/ReImple/blob/main/docs/IDEA_MODES.md) mới dùng cơ chế đổi model của giao thức đó. Giữ nguyên process ID, brief, ReGuide SHA, checkpoint, lease và job đã xác minh.
+Chỉ các process cũ dùng [IDEA_MODES](https://github.com/lhaochen118-ship-it/ReImple/blob/main/docs/IDEA_MODES.md) mới dùng cơ chế đổi model của giao thức đó. Giữ nguyên process ID, brief, ReGuide SHA, checkpoint và job đã xác minh.

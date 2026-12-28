@@ -8,7 +8,7 @@ Kho kinh nghiệm và chỉ thị nghiên cứu dùng chung cho Quantization / E
 
 ## Bắt đầu
 
-**Pool ReImple:** lease/submit/poll/collect chỉ qua [coordinator](https://github.com/lhaochen118-ship-it/ReImple/blob/main/docs/WORKERS.md); identity, lịch hạn chế, quota và grant theo [resource model](https://github.com/lhaochen118-ship-it/ReImple/blob/main/docs/RESOURCE_MODEL.md).
+**Pool ReImple:** submit/poll/collect chỉ qua [coordinator](https://github.com/lhaochen118-ship-it/ReImple/blob/main/docs/WORKERS.md); identity, quota và grant theo [resource model](https://github.com/lhaochen118-ship-it/ReImple/blob/main/docs/RESOURCE_MODEL.md).
 Bắt đầu từ [AGENTS.md](AGENTS.md) và HANDOFF/checkpoint của dự án. Bảng dưới là mục lục tra cứu theo việc đang làm; không phải danh sách phải đọc hết. [Bootstrap](docs/new-project-bootstrap.md) dùng khi khởi tạo hoặc thiếu hồ sơ.
 
 ## Bản đồ tài liệu theo chức năng
@@ -30,7 +30,7 @@ Sau tối đa 3 bước nghiên cứu có ý nghĩa hoặc ranh giới an toàn 
 
 **Vòng lặp tự chủ:** ý tưởng → toán/prior art → code/test → local hoặc Kaggle CPU/GPU khi cần → lấy kết quả → phân tích → ý tưởng tiếp theo. Không cần prompt cho từng vòng. Mục tiêu NeurIPS 70–90%, hoặc Q1 90% khi người dùng chỉ định; đánh giá có căn cứ, không tự gán xác suất. Trước cạn context, lưu checkpoint; khi phiên thực thi khôi phục, tự tiếp tục từ công việc dang dở. Xem master prompt §1.2, #64–68; tự kích hoạt phiên mới phụ thuộc runtime.
 
-**Không tự ý dừng:** nếu chưa đạt mục tiêu và còn việc hữu ích khả thi, Agent phải thực thi vòng tiếp theo; báo cáo và mốc trung gian không phải điều kiện dừng. Xem #67.
+Chu kỳ và tự tiếp nối: [ReImple AGENTS](https://github.com/lhaochen118-ship-it/ReImple/blob/main/AGENTS.md#mandatory-research-cycle-operator-directive-28-dec-2026).
 
 **Mất kết nối:** thử 2–3 lần rồi tiếp tục offline/local; lưu các thí nghiệm cần GPU/remote trong NEXT_RUNS.md để tự gom chạy khi kết nối phục hồi, theo dependency và slot (#68).
 

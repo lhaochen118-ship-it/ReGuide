@@ -62,7 +62,7 @@ Liên kết hồ sơ prior art đã có; ghi nguồn mới thực sự dùng, đ
 - Commit ReGuide main đã đọc, incident liên quan đã áp dụng, lỗi mới và root cause/fix/verification/guard.
 - Central main incident path + SHA thật hoặc CENTRAL_SYNC_PENDING và lý do.
 - Code audit từng chi tiết, reference/regression, tối ưu batch/dual T4, peak memory và throughput; chỗ chưa đo ghi rõ.
-- Slot Kaggle: tối đa 3 CPU Commit + 1 GPU Commit mỗi identity, tính cả reserved/queued/unknown; đối chiếu canonical state/receipt của coordinator, ghi process/job/lease IDs.
+- Slot Kaggle: tối đa 3 CPU Commit + 1 GPU Commit mỗi identity, tính cả reserved/queued/unknown; đối chiếu canonical state/receipt của coordinator, ghi process/job IDs.
 
 ## 17. Checkpoint bộ nhớ khoa học
 - CP-ID mới nhất, phạm vi nguồn thực sự đã xét (commit/run/log/proof), nguồn chưa xét và cursor kế tiếp:
@@ -80,7 +80,7 @@ Liên kết hồ sơ prior art đã có; ghi nguồn mới thực sự dùng, đ
 - Loop state: RUNNING / PAUSED_CONTEXT / PAUSED_RESOURCE / BLOCKED / QUALITY_READY_TARGET_UNVERIFIED / TARGET_NOT_MET / DONE / USER_STOP; lý do thực tế, điều kiện mở lại.
 - Last completed validated step, exact next unfinished action/command/proof, source cursor, branch/commit, active/backlog IDs, pending sync.
 - Jobs đã submit: ID/tham chiếu không nhạy cảm, trạng thái xác minh, config hash, output/manifest, dependency, slot; không launch lại khi chưa đối chiếu.
-- Khi phiên thực thi tiếp nối, khôi phục trong phạm vi và lịch dừng người dùng giao; nếu đã đến điểm chờ prompt thì giữ trạng thái chờ. Khi được phép tiếp tục, chạy bước khả thi tiếp theo không hỏi thường lệ; không giả định runtime tự kích hoạt.
+- Khôi phục từ checkpoint và tự đặt lịch tiếp nối thật theo [ReImple AGENTS](https://github.com/lhaochen118-ship-it/ReImple/blob/main/AGENTS.md#mandatory-research-cycle-operator-directive-28-dec-2026); giữ điều kiện dừng riêng nếu người dùng đã chỉ định.
 
 - Kiểm trước khi kết thúc: mục tiêu đã đạt có căn cứ chưa, còn bước khả thi thuộc phạm vi đang được phép không? Tiếp tục nếu chưa đến điểm dừng người dùng giao; khi tạm dừng ghi lý do, bằng chứng và next action. Không dùng báo cáo hoặc xong batch làm lý do dừng sớm (#67).
 

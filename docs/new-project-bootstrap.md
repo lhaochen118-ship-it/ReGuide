@@ -4,7 +4,7 @@ Nguồn chuẩn duy nhất là ReGuide main. Áp dụng [bản đồ thực thi]
 
 Chỉ đồng bộ phần cần thiết cho dự án; dùng index/diff, không thu thập quy định nền tảng chung, không copy tài liệu không liên quan hoặc đọc lại nội dung không đổi. Giữ nguồn chuẩn và kiểm điểm ràng buộc cần thiết theo #63.
 
-**Pool ReImple:** lease/submit/poll/collect chỉ qua [coordinator](https://github.com/lhaochen118-ship-it/ReImple/blob/main/docs/WORKERS.md); identity, lịch hạn chế, quota và grant theo [resource model](https://github.com/lhaochen118-ship-it/ReImple/blob/main/docs/RESOURCE_MODEL.md).
+**Pool ReImple:** submit/poll/collect chỉ qua [coordinator](https://github.com/lhaochen118-ship-it/ReImple/blob/main/docs/WORKERS.md); identity, quota và grant theo [resource model](https://github.com/lhaochen118-ship-it/ReImple/blob/main/docs/RESOURCE_MODEL.md).
 
 ## 1. Khởi tạo hoặc tiếp quản
 1. Tạo/clone repo đề tài, làm trên nhánh được giao, không force-push hoặc PR khi chưa được yêu cầu. Đồng bộ hướng dẫn từ ReGuide main; nếu copy snapshot phục vụ chạy offline, ghi SHA nguồn và kiểm thay đổi trước mỗi phiên, không duy trì chỉ thị mâu thuẫn.
@@ -20,7 +20,7 @@ Chỉ đồng bộ phần cần thiết cho dự án; dùng index/diff, không t
 - Với repo cũ, ánh xạ cấu trúc tương đương thay vì nhân bản; backfill từ artifact/commit/log thật, ghi cursor và nguồn chưa đọc, không bịa kết quả.
 
 ## 3. Chuẩn bị compute, kiểm thử và bắt đầu
-1. Nếu dùng pool ReImple, đăng ký process, cấp lease và submit qua coordinator; đối chiếu trạng thái, quota, grant và smoke test theo [resource allocation](resource-allocation.md). Không chạy ledger local để admission hoặc yêu cầu lại token của pool.
+1. Nếu dùng pool ReImple, đăng ký process và submit theo job qua coordinator; đối chiếu trạng thái, quota, grant và smoke test theo [resource allocation](resource-allocation.md). Không chạy ledger local để admission hoặc yêu cầu lại token của pool.
 2. Rà code từng chi tiết, profile và kiểm reference/regression, pilot batch/dual GPU; kiểm số và prior art theo [playbook](research-playbook.md). Khóa giao thức FREEZE trước data; chỉ chạy phần còn thiếu.
 3. Chạy `python tools/ideas_check.py` khi thay đổi cấu trúc idea và test/compile phù hợp phần vừa đổi. Khi có số liệu, chép tools/audit/verify_claims_template.py thành experiments/verify_claims.py và khai báo claim để đối chiếu raw data.
 4. Ghi ngay insight/sự cố; checkpoint sau tối đa 3 bước có ý nghĩa hoặc ranh giới an toàn sau 30 phút, sau batch/trước gate/handoff. Lỗi tổng quát đã sanitize commit ReGuide main; findings/CP/paper plans commit repo đề tài. Kiểm read-back, ghi receipt/pending. Tiếp tục chọn hướng có điểm cao nhất đủ điều kiện; chỉ viết paper/REPRO cuối hướng sau G6.
