@@ -35,6 +35,7 @@ Copy into research/checkpoints/CP-<unique-id>.md; maintain research/checkpoints/
 - If using the shared conversation ledger: its canonical path, exact process_id, assigned actor/model and task IDs, applicable attempt/revision, last inspected commit, this process/worker's handled message IDs and unresolved question IDs (include pending append IDs if a write is uncertain; no duplicate conversation log):
 
 ## 6. Resume
+- Current three-cycle GPT group: completed cycles (0–3), cycle checkpoint references, unfinished action/constraint if interrupted; confirmed continuation appointment/reference only after cycle 3 (+10 minutes), per [ReImple AGENTS](https://github.com/lhaochen118-ship-it/ReImple/blob/main/AGENTS.md).
 - Highest-value next action, exact task/command/proof question:
 - Pending sync and missing evidence:
 - Concise user-facing summary, if needed:
@@ -44,6 +45,6 @@ Copy into research/checkpoints/CP-<unique-id>.md; maintain research/checkpoints/
 - Last validated step, exact unfinished next action, current job IDs/status/config hash/output manifest, dependencies and pending sync:
 - On actual runtime resume: restore this cursor, reconcile artifacts and reuse validated results. Continue within the assigned scope and stopping point; preserve WAITING when the user requested a new prompt before the next task. No automatic reactivation assumed.
 
-- Before ending the session: verify goal satisfaction or actual pause constraint; identify independent/pivot alternatives considered and any feasible next action. If a meaningful action remains within the authorized scope and stopping point, execute it rather than stop after the checkpoint (#67).
+- Before ending the session: verify goal satisfaction or actual pause constraint; identify independent/pivot alternatives considered and any feasible next action. If fewer than three substantive cycles are complete and meaningful work remains within the authorized scope and stopping point, continue immediately after the checkpoint (#67). At three cycles, arm the actual next invocation per ReImple AGENTS; record any unavoidable interruption honestly.
 
 - Connectivity incident/attempts and last verified state; offline tasks completed; deferred remote run IDs and NEXT_RUNS.md links; UNKNOWN submitted jobs; next sensible reconnect check and pending sync. Resume eligible batch only after verification (#68).
