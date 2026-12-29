@@ -36,8 +36,9 @@ Copy into research/checkpoints/CP-<unique-id>.md; maintain research/checkpoints/
 - If using the shared conversation ledger: its canonical path, exact process_id, assigned actor/model and task IDs, applicable attempt/revision, last inspected commit, this process/worker's handled message IDs and unresolved question IDs (include pending append IDs if a write is uncertain; no duplicate conversation log):
 
 ## 6. Resume
-- Current three-cycle GPT group: completed cycles (0–3), cycle checkpoint references, unfinished action/constraint if interrupted; lane A/B, originating occurrence, generation, handoff SHA/dispatch status, actual start time, controller and confirmed hourly task ID/schedule, common portfolio/candidate ID/verified owner-claim commit, other-agent ownership references, own checkpoint/cursor, actual invocation/skip evidence if observable (runtime or quota unavailable, or no disjoint candidate), per [ReImple AGENTS](https://github.com/lhaochen118-ship-it/ReImple/blob/main/AGENTS.md).
+- Current three-cycle GPT group: completed cycles (0–3), cycle checkpoint references, unfinished action/constraint if interrupted; lane A/B, originating occurrence, generation, handoff SHA, successor request ID and confirmed claim or pending reason, actual start time with offset, controller and confirmed hourly task ID/schedule, common portfolio/candidate ID/verified owner-claim commit, other-agent ownership references, own checkpoint/cursor, actual invocation/skip evidence if observable (runtime or quota unavailable, or no disjoint candidate), per [ReImple AGENTS](https://github.com/lhaochen118-ship-it/ReImple/blob/main/AGENTS.md).
 - Highest-value next action, exact task/command/proof question:
+- Branch Claude record and last verified (process, attempt, result) cursor, pending OPEN or unverified returns if relevant:
 - Pending sync and missing evidence:
 - Concise user-facing summary, if needed:
 
