@@ -52,7 +52,7 @@ Liên kết hồ sơ prior art đã có; ghi nguồn mới thực sự dùng, đ
 - Các kiểm toán chưa chạy được, giới hạn công cụ/quota, approval thật cần thiết; không hứa việc nền.
 
 ## 15. Nhóm tập trung và backlog
-- Hướng trọng tâm, ranked portfolio, owner/session, milestone, job còn chạy/queued, reviewed result cursor và mốc review batch:
+- Hướng trọng tâm, ranked portfolio, owner/session, milestone, job còn chạy/queued, mốc review batch và liên kết [hồ sơ Claude đúng nhánh](https://github.com/lhaochen118-ship-it/ReImple/blob/main/docs/PEERS.md#branch-claude-task-record) nếu có phân công. Ghi process, attempt và kết quả cuối đã kiểm tra, chỉ rõ phần còn chờ:
 - Ranked backlog: link từng dossier, ưu tiên, lý do hoãn, điều kiện mở lại:
 - Quyết định promote/pause/retire/merge và checkpoint; xác minh slot thật sự trống:
 - Lượt sau chỉ chạy task thuộc ACTIVE, không chạy đồng loạt toàn bộ backlog.
