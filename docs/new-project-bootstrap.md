@@ -1,13 +1,13 @@
 # Dựng và tiếp quản một dự án nghiên cứu
 
-Nguồn chuẩn duy nhất là ReGuide main. Áp dụng [bản đồ thực thi](execution-map.md), [master prompt](autonomous-research-agent.md) và [quy tắc](working-rules.md). Giữ kinh nghiệm có nguồn từ QuantizeMath và các dự án sau; không tạo các bản hướng dẫn theo phiên bản.
+Dùng [prompt khởi tạo đề tài](https://github.com/lhaochen118-ship-it/ReImple/blob/main/docs/MASTER_PROMPT_RESEARCH.txt) khi nhận cấu hình mới. Nguồn chuẩn về phương pháp nghiên cứu là ReGuide main. Áp dụng [bản đồ thực thi](execution-map.md), [master prompt](autonomous-research-agent.md) và [quy tắc](working-rules.md). Giữ kinh nghiệm có nguồn từ QuantizeMath và các dự án sau; không tạo các bản hướng dẫn theo phiên bản.
 
 Chỉ đồng bộ phần cần thiết cho dự án; dùng index/diff, không thu thập quy định nền tảng chung, không copy tài liệu không liên quan hoặc đọc lại nội dung không đổi. Giữ nguồn chuẩn và kiểm điểm ràng buộc cần thiết theo #63.
 
 **Pool ReImple:** submit/poll/collect chỉ qua [coordinator](https://github.com/lhaochen118-ship-it/ReImple/blob/main/docs/WORKERS.md); identity, quota và grant theo [resource model](https://github.com/lhaochen118-ship-it/ReImple/blob/main/docs/RESOURCE_MODEL.md).
 
 ## 1. Khởi tạo hoặc tiếp quản
-1. Tạo/clone repo đề tài, làm trên nhánh được giao, không force-push hoặc PR khi chưa được yêu cầu. Đồng bộ hướng dẫn từ ReGuide main; nếu copy snapshot phục vụ chạy offline, ghi SHA nguồn và kiểm thay đổi trước mỗi phiên, không duy trì chỉ thị mâu thuẫn.
+1. Mở/clone repo lưu code do người dùng chỉ định, làm trên nhánh được giao, không force-push hoặc PR khi chưa được yêu cầu. Đồng bộ hướng dẫn từ ReGuide main; nếu copy snapshot phục vụ chạy offline, ghi SHA nguồn và kiểm thay đổi trước mỗi phiên, không duy trì chỉ thị mâu thuẫn.
 2. Xác định mục tiêu cụ thể, baseline, hội nghị, dữ liệu, quyền truy cập, ngân sách, giới hạn và file do tiến trình khác quản lý (ví dụ danh sách bài báo .xlsx được hay không được sửa/commit). Hỏi một lần nếu thực sự thiếu thông tin/quyền.
 3. Dẫn tới ReGuide bằng SHA đã chọn, chỉ lấy template/tool cần dùng; không chép cả docs/lessons vào repo đề tài. Giữ nghiên cứu và raw evidence tại repo đề tài.
 4. Khôi phục hồ sơ hiện có, mở tài liệu theo [AGENTS](../AGENTS.md). Mục tiêu nghiên cứu lấy từ task đã giao; không lặp setup đã hoàn tất.
