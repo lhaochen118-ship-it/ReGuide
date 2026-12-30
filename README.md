@@ -37,7 +37,7 @@ Khi bắt đầu một đề tài, điền [prompt nghiên cứu dùng chung](ht
 ## Mẫu và công cụ
 Chọn trong [13 mẫu theo bước nghiên cứu](templates/README.md), từ hồ sơ ý tưởng và FREEZE đến checkpoint, review và kế hoạch bài báo.
 
-- `tools/kaggle/`: giữ các công cụ kỹ thuật kế thừa để tham khảo/phát triển adapter; mọi thao tác với pool thực hiện qua ReImple. Xem [Kaggle guide](docs/kaggle-compute-guide.md).
+- `tools/kaggle/`: giữ generator đóng gói và probe môi trường để tham khảo hoặc dùng cho phạm vi độc lập được phép. Pool chỉ dùng coordinator ReImple. Ledger và bộ theo dõi trực tiếp cũ đã nghỉ; [nguồn lịch sử](https://github.com/lhaochen118-ship-it/ReGuide/tree/59ab0f48f45005972636f1664283011dd96aca53/tools/kaggle). Xem [Kaggle guide](docs/kaggle-compute-guide.md).
 - `tools/audit/`: secret scan, kiểm claim từ dữ liệu thô; `tools/ideas_check.py`: kiểm cấu trúc idea và link nội bộ. Khi sửa `tools/`: `python -m unittest discover -s tests` (offline).
 - `ideas/` là mẫu chỉ mục; findings riêng và raw results nằm tại repo đề tài, không công khai về kho kinh nghiệm.
 

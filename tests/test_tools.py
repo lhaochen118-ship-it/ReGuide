@@ -9,8 +9,6 @@ import subprocess
 import sys
 import tempfile
 import unittest
-from concurrent.futures import ThreadPoolExecutor
-from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -311,122 +309,6 @@ class IdeasCheck(Case):
             with self.subTest(code=text):
                 result = self.check(self.GOOD, text)
                 self.assertEqual(result.returncode, 0, result.stderr)
-
-
-class KaggleWatchers(Case):
-    def setUp(self):
-        super().setUp()
-        stub = self.write("bin/kaggle", '#!/bin/bash\n[ "$2" = status ] || { echo "[log] line"; exit 0; }\n'
-                          's=$(cat "$STATES/${3##*/}" 2>/dev/null)\n'
-                          '[ -n "$s" ] || { echo "connection error" >&2; exit 1; }\n'
-                          'echo "$3 has status \\"KernelWorkerStatus.$s\\""\n')
-        stub.chmod(0o755)
-        self.write("bin/sleep", "#!/bin/bash\nexit 0\n").chmod(0o755)
-        self.write("home/.kaggle/access_token", "another account")
-        self.write("home/.kaggle_u/access_token", "stub")
-        self.env = dict(PATH=f"{self.dir}/bin:{os.environ['PATH']}", HOME=self.dir / "home", STATES=self.dir / "s",
-                        KAGGLE_TOKEN_DIR=self.dir / "home")
-
-    def state(self, **kernels):
-        for k, v in kernels.items():
-            self.write(f"s/{k}", v)
-
-    def tool(self, name, *a):
-        return self.run_cmd("bash", ROOT / "tools/kaggle" / name, *a, **self.env)
-
-    def progress(self, *kernels):
-        return self.tool("progress.sh", int(datetime.now().timestamp()) - 600, 100, *kernels).stdout
-
-    def test_progress_is_complete_only_when_every_kernel_is_terminal(self):
-        self.state(a="COMPLETE", b="ERROR", c="CANCEL_REQUESTED")
-        self.assertIn("100%", self.progress("u/a", "u/b"))
-        self.assertIn(" 10%", self.progress("u/a", "u/c"))
-        unreachable = self.progress("u/a", "u/unreachable")
-        self.assertIn(" 10%", unreachable)
-        self.assertIn("unreachable:UNKNOWN", unreachable)
-
-    def test_a_missing_account_token_never_falls_back_to_another_identity(self):
-        self.state(a="COMPLETE")
-        self.assertIn("UNKNOWN", self.tool("watch.sh", "other", "a", 1).stdout)
-        self.assertIn("a:UNKNOWN", self.progress("other/a"))
-
-    def test_progress_rejects_missing_arguments(self):
-        self.assertNotEqual(self.tool("progress.sh", 0, 0, "u/a").returncode, 0)
-        self.assertNotEqual(self.tool("progress.sh", 0, 10).returncode, 0)
-
-    def test_wait_done_ignores_unreadable_states(self):
-        self.state(a="RUNNING", b="COMPLETE")
-        self.assertIn("u/b COMPLETE", self.tool("wait_done.sh", 1, "u/a", "u/unreachable", "u/b").stdout)
-        r = self.tool("wait_done.sh", 0, "u/a", "u/unreachable")
-        self.assertIn("still waiting", r.stdout)
-
-    def test_watch_reports_an_unreadable_state_instead_of_a_stop(self):
-        self.assertIn("UNKNOWN", self.tool("watch.sh", "u", "unreachable", 1).stdout)
-        self.state(a="COMPLETE")
-        self.assertIn("u/a COMPLETE", self.tool("watch.sh", "u", "a", 1).stdout)
-
-
-class Ledger(Case):
-    def led(self, *a):
-        return self.run_cmd(sys.executable, ROOT / "tools/kaggle/ledger.py", *a, KAGGLE_LEDGER=self.dir / "l.tsv")
-
-    def test_add_enforces_the_slot_limit_even_when_called_concurrently(self):
-        with ThreadPoolExecutor(8) as ex:
-            rs = list(ex.map(lambda i: self.led("add", "acc", f"k{i}", "cpu", "1"), range(8)))
-        self.assertEqual(sum(r.returncode == 0 for r in rs), 3)
-        self.assertIn("cpu 3/3", self.led("status").stdout)
-        self.assertEqual(self.led("add", "acc", "g1", "t4", "1").returncode, 0)
-        self.assertNotEqual(self.led("add", "acc", "g2", "rtx", "1").returncode, 0)
-
-    def test_done_requires_an_account_when_the_kernel_name_is_shared(self):
-        self.led("add", "a", "k", "cpu", "1")
-        self.led("add", "b", "k", "cpu", "1")
-        self.assertNotEqual(self.led("done", "k", "0.5").returncode, 0)
-        self.assertEqual(self.led("done", "a/k", "0.5").returncode, 0)
-        s = self.led("status").stdout
-        self.assertIn("a\tcpu 0/3", s)
-        self.assertIn("b\tcpu 1/3", s)
-
-    def test_pick_respects_explicit_candidate_accounts(self):
-        self.assertEqual(self.led("add", "old-account", "old-job", "cpu", "1").returncode, 0)
-        self.assertEqual(self.led("done", "old-account/old-job", "0.5").returncode, 0)
-        self.assertEqual(self.led("add", "chosen-account", "busy", "cpu", "1").returncode, 0)
-        r = self.led("pick", "cpu", "1", "chosen-account")
-        self.assertEqual((r.returncode, r.stdout.strip()), (0, "chosen-account"), r.stderr)
-
-    def test_duplicate_running_kernel_is_refused_without_mutation(self):
-        self.assertEqual(self.led("add", "a", "k", "cpu", "1").returncode, 0)
-        before = (self.dir / "l.tsv").read_bytes()
-        for kind, est in (("cpu", "1"), ("t4", "2")):
-            with self.subTest(kind=kind):
-                self.assertNotEqual(self.led("add", "a", "k", kind, est).returncode, 0)
-                self.assertEqual((self.dir / "l.tsv").read_bytes(), before)
-        self.assertEqual(self.led("done", "a/k", "0.5").returncode, 0)
-
-    def test_pick_rejects_invalid_kind_or_hours(self):
-        for kind, est in (("bogus", "1"), ("cpu", "-1"), ("cpu", "nan"), ("cpu", "inf"), ("t4", "-99")):
-            with self.subTest(kind=kind, hours=est):
-                self.assertNotEqual(self.led("pick", kind, est, "a").returncode, 0)
-
-    def test_invalid_hours_are_rejected_before_they_corrupt_the_file(self):
-        for h in ("x", "-1", "nan"):
-            self.assertNotEqual(self.led("add", "a", "k", "t4", h).returncode, 0, h)
-        self.assertEqual(self.led("status").returncode, 0)
-
-    def test_gpu_week_starts_saturday_and_counts_a_kernel_still_running_across_it(self):
-        sys.path.insert(0, str(ROOT / "tools/kaggle"))
-        self.addCleanup(sys.path.remove, str(ROOT / "tools/kaggle"))
-        import ledger
-        for day in range(7):
-            now = datetime(2026, 12, 19, 5, tzinfo=timezone.utc) + timedelta(days=day)
-            self.assertEqual(ledger.week_start(now).isoformat(), "2026-12-19T00:00:00+00:00")
-        self.assertEqual(ledger.week_start(datetime(2026, 12, 26, tzinfo=timezone.utc)).day, 26)
-        old = (ledger.week_start() - timedelta(hours=2)).isoformat()
-        self.write("l.tsv", f"{old}\ta\tk\tt4\t9\trunning\t\n{old}\ta\tj\tt4\t5\tdone\t5\n")
-        # The finished kernel ran 2 h before the week started and 3 h inside it.
-        self.assertIn("gpu_h_week 12.0", self.led("status").stdout)
-        self.write("l.tsv", f"{old}\ta\tj\tt4\t1\tdone\t1\n")
-        self.assertIn("gpu_h_week 0.0", self.led("status").stdout)
 
 
 class MakeKernels(Case):

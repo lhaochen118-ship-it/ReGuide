@@ -22,7 +22,7 @@ GitHub: 1 PR (#1, dữ liệu tabular, open), không có issue/comment chứa ki
 | `templates/FREEZE_TEMPLATE.md` | tổng hợp từ các `FREEZE.md` của `[QM-R]` và pre-registration D4/D6 của `[QM-C]` |
 | `templates/HANDOFF_TEMPLATE.md` | cấu trúc `[QM-G] docs/HANDOFF.md`, `[QM-C] research/cassq/HANDOFF.md` |
 | `templates/NEXT_RUNS_TEMPLATE.md` | `[QM-C] research/cassq/NEXT_RUNS.md`, `DECISION_LOG.md` |
-| `tools/kaggle/watch.sh`, `wait_done.sh`, `progress.sh` | `[QM-R] experiments/kaggle/tools/` (thêm biến `KAGGLE_TOKEN_DIR`) |
+| [watch.sh, wait_done.sh, progress.sh (lịch sử)](https://github.com/lhaochen118-ship-it/ReGuide/tree/59ab0f48f45005972636f1664283011dd96aca53/tools/kaggle) | `[QM-R] experiments/kaggle/tools/` (thêm biến `KAGGLE_TOKEN_DIR`) |
 | `tools/kaggle/make_kernels.py` | hợp nhất `[QM-R] experiments/kaggle/make_kernels.py` + `[QM-C] research/cassq/kaggle/make_cassq_kernels.py` |
 | `tools/kaggle/smoke_test.py` | `[QM-R] experiments/kaggle/smoke_test.py` (tổng quát hoá) |
 | `tools/audit/verify_claims_template.py` | `[QM-C] scripts/verify_claims.py` |
@@ -35,5 +35,5 @@ Rà cơ học từng dòng (độ phủ token) trên các tài liệu nguồn c�
 ## Kiểm toán khi dựng Research-Experience (21/12/2026)
 Độ phủ từng dòng của **toàn bộ 165 file `.md`** trên 4 nhánh nghiên cứu so với repo này: 764 dòng phủ thấp, 124 dòng có từ khoá kinh nghiệm; sau khi bỏ danh mục file/lệnh/kết quả, thêm: giao thức đo CPU một luồng (31 lần sau 3 lượt làm nóng, trung vị tỷ số p50), đo token/s CPU và phân biệt cùng kích thước / cùng ngân sách ([optimization §6b](optimization-and-quantization-engineering.md)); mục "không nhận là của tôi" và khai báo đặc tả chốt sau khi thấy số ([playbook §7](research-playbook.md)).
 - Rà lại độc lập (21/12/2026, sau khi dựng repo): chạy lại độ phủ trên cả 165 file `.md` (735 dòng phủ thấp; gần hết là danh mục file, lệnh, kết quả, trích dẫn). Thêm: ghi mức xác minh từng nguồn và lượt tải thất bại ([playbook §2](research-playbook.md)); capture theo từng lớp ([optimization §4](optimization-and-quantization-engineering.md)).
-- 21/12/2026: thêm quy định của người dùng (không đến từ QuantizeMath): [research-directive.md](research-directive.md) (nguyên văn + D1–D31), [resource-allocation.md](resource-allocation.md), `tools/kaggle/queue_guard.sh`, `tools/kaggle/ledger.py`.
+- Lịch sử 21/12/2026 (các helper pool cũ đã nghỉ, xem Git tại https://github.com/lhaochen118-ship-it/ReGuide/tree/59ab0f48f45005972636f1664283011dd96aca53/tools/kaggle): thêm quy định của người dùng (không đến từ QuantizeMath): [research-directive.md](research-directive.md) (nguyên văn + D1–D31), [resource-allocation.md](resource-allocation.md), `tools/kaggle/queue_guard.sh`, `tools/kaggle/ledger.py`.
 - Kiểm lại sau khi thêm chỉ thị (21/12/2026): mọi câu của chỉ thị được phần tách quy định phủ ≥ 75 % token. Thêm cho khớp: `make_kernels.py` hỗ trợ `accelerator=cpu|t4|rtx`, `machine_shape`, `competition_sources`; `queue_guard.sh` đọc `machine_shape` từ metadata; `smoke_test.py` in peer access của 2 T4; mẫu FREEZE/IDEA có mục "So với bài gốc", "Lập luận toán", "Tài nguyên"; bootstrap thêm bước 3b–3c.

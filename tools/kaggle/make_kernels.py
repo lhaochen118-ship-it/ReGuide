@@ -1,7 +1,7 @@
 """Build Kaggle kernel folders (script + kernel-metadata.json) from a job table. No credentials are stored anywhere.
 
     python tools/kaggle/make_kernels.py --jobs experiments/jobs.py OUTDIR KAGGLE_USER JOB [JOB ...]
-    Pool accounts: submit through the ReImple coordinator, never push these folders directly (queue_guard.sh is disabled).
+    Pool accounts: submit through the ReImple coordinator, never push these folders directly.
     job keys: accelerator=cpu|t4|rtx, machine_shape (rtx), competition_sources, kernel_sources, internet
 
 Merged from two generators that ran ~30 kernels in QuantizeMath:

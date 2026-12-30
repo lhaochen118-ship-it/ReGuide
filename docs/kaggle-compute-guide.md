@@ -15,7 +15,7 @@ Pool đã cấu hình được tiếp quản qua [ReImple HANDOFF](https://githu
 
 ## 2. Submit và thu kết quả
 
-Peer schema 2 dùng [PEERS](https://github.com/lhaochen118-ship-it/ReImple/blob/main/docs/PEERS.md); non-peer gửi job spec theo [WORKERS](https://github.com/lhaochen118-ship-it/ReImple/blob/main/docs/WORKERS.md); coordinator phân bổ theo job, submit, poll và collect. Hướng dẫn token, delete/push và CLI trực tiếp cũ đã rút khỏi luồng hiện hành; [bản lịch sử](https://github.com/lhaochen118-ship-it/ReGuide/blob/a0237f2aa1c3011a619dd9564097d5f05e8f0432/docs/kaggle-compute-guide.md) giữ provenance. Công cụ cũ vẫn giữ nguyên để tham khảo adapter.
+Peer schema 2 dùng [PEERS](https://github.com/lhaochen118-ship-it/ReImple/blob/main/docs/PEERS.md); non-peer gửi job spec theo [WORKERS](https://github.com/lhaochen118-ship-it/ReImple/blob/main/docs/WORKERS.md); coordinator phân bổ theo job, submit, poll và collect. Hướng dẫn token, delete/push và CLI trực tiếp cũ đã rút khỏi luồng hiện hành; [bản lịch sử](https://github.com/lhaochen118-ship-it/ReGuide/blob/a0237f2aa1c3011a619dd9564097d5f05e8f0432/docs/kaggle-compute-guide.md) giữ provenance. Ledger, queue_guard và các script theo dõi trực tiếp đã nghỉ khỏi main; [mã nguồn lịch sử](https://github.com/lhaochen118-ship-it/ReGuide/tree/59ab0f48f45005972636f1664283011dd96aca53/tools/kaggle) vẫn giữ trong Git. Trạng thái thật, không ước lượng thời gian, là nguồn chuẩn.
 
 ## 3. Kinh nghiệm từ generator lịch sử
 

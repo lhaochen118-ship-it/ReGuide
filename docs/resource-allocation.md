@@ -37,7 +37,7 @@ Asset offline cần file thật (không phụ thuộc symlink cache), revision v
 
 ## 5. Sổ job và phục hồi
 
-Canonical state/receipt của ReImple giữ mapping identity, job và quota. Trong checkpoint dự án ghi process/job ID, code/config hash, evidence path, status, blocker và next action. Khôi phục bằng các ID này, không yêu cầu lại token. Công cụ `tools/kaggle/ledger.py` được giữ như tài liệu kỹ thuật; không dùng để admission cho pool.
+Canonical state/receipt của ReImple giữ mapping identity, job và quota. Trong checkpoint dự án ghi process/job ID, code/config hash, evidence path, status, blocker và next action. Khôi phục bằng các ID này, không yêu cầu lại token. [Ledger lịch sử](https://github.com/lhaochen118-ship-it/ReGuide/blob/59ab0f48f45005972636f1664283011dd96aca53/tools/kaggle/ledger.py) đã nghỉ, không dùng để admission. Giữ bài học về reservation nguyên tử và terminal evidence; quota và reset lấy từ provider/canonical registry, không suy từ sổ cục bộ.
 
 ## 6. Xếp batch
 
