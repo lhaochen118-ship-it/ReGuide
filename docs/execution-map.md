@@ -34,7 +34,7 @@ Sau tối đa 3 bước nghiên cứu có ý nghĩa hoặc điểm an toàn sau 
 ## 2.2 Vòng lặp tự chủ và khôi phục
 Sau khi kiểm chứng mỗi kết quả, tự chọn và thực hiện bước tiếp theo, không chờ prompt mới. Lặp các bước 2–8 trong phạm vi được phân công; mỗi lượt kết thúc sau 3 chu kỳ thực chất, bàn giao theo quy tắc tiếp quản, đến khi đạt mục tiêu hoặc có điều kiện tạm dừng thật. Chất lượng G6/T70 (hoặc journal Q1 tương ứng) và dự báo accept có căn cứ phải tách riêng. Trước cạn context/budget, lưu checkpoint/handoff cùng job ID, hash và hành động chính xác; khi phiên thực thi được khôi phục, quay lại bước 1 để đối chiếu trạng thái rồi tiếp tục. Xem master prompt §1.2, #64–67. Không giả định có tiến trình nền hoặc tự khởi động phiên nếu runtime không hỗ trợ.
 
-Khởi chạy và tiếp quản theo [quy tắc vận hành ReImple](https://github.com/lhaochen118-ship-it/ReImple/blob/main/AGENTS.md#mandatory-research-cycle-operator-directive-28-dec-2026). Điều kiện khoa học và phục hồi theo [phương pháp nghiên cứu](autonomous-research-agent.md) §1.2.
+Khởi chạy và tiếp quản theo [quy tắc vận hành ReImple](https://github.com/lhaochen118-ship-it/ReImple/blob/main/AGENTS.md). Điều kiện khoa học và phục hồi theo [phương pháp nghiên cứu](autonomous-research-agent.md) §1.2.
 
 ## 3. Kiểm tra trước commit
 - Mục tiêu và vòng nghiên cứu nhất quán; số liệu lịch sử và trích dẫn giữ nguyên.

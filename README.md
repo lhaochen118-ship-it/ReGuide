@@ -30,7 +30,7 @@ Sau tối đa 3 bước nghiên cứu có ý nghĩa hoặc ranh giới an toàn 
 
 **Vòng lặp tự chủ:** ý tưởng → toán/prior art → code/test → local hoặc Kaggle CPU/GPU khi cần → lấy kết quả → phân tích → ý tưởng tiếp theo. Không cần prompt cho từng vòng. Mục tiêu NeurIPS 70–90%, hoặc Q1 90% khi người dùng chỉ định; đánh giá có căn cứ, không tự gán xác suất. Trước cạn context, lưu checkpoint; khi phiên thực thi khôi phục, tự tiếp tục từ công việc dang dở. Xem master prompt §1.2, #64–68; tự kích hoạt phiên mới phụ thuộc runtime.
 
-Khi bắt đầu một đề tài, điền [prompt nghiên cứu dùng chung](https://github.com/lhaochen118-ship-it/ReImple/blob/main/docs/MASTER_PROMPT_RESEARCH.txt). Lịch theo đề tài, báo cáo đầu lượt và bàn giao thế hệ theo [quy tắc vận hành ReImple](https://github.com/lhaochen118-ship-it/ReImple/blob/main/AGENTS.md#mandatory-research-cycle-operator-directive-28-dec-2026).
+Khi bắt đầu một đề tài, điền [prompt nghiên cứu dùng chung](https://github.com/lhaochen118-ship-it/ReImple/blob/main/docs/MASTER_PROMPT_RESEARCH.txt). Lịch theo đề tài, báo cáo đầu lượt và tiếp quản theo [quy tắc vận hành ReImple](https://github.com/lhaochen118-ship-it/ReImple/blob/main/AGENTS.md).
 
 **Mất kết nối:** thử 2–3 lần rồi tiếp tục offline/local; lưu các thí nghiệm cần GPU/remote trong NEXT_RUNS.md để tự gom chạy khi kết nối phục hồi, theo dependency và slot (#68).
 

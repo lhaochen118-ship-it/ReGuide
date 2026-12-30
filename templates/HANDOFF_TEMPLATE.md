@@ -77,7 +77,7 @@ Liên kết hồ sơ prior art đã có; ghi nguồn mới thực sự dùng, đ
 
 ## 19. Khôi phục vòng lặp tự chủ
 - Goal/venue/track và target accept đã giao (NeurIPS 70–90% hoặc Q1 90% khi chỉ định); quality gate và forecast riêng.
-- Loop state: RUNNING / PAUSED_CONTEXT / PAUSED_RESOURCE / BLOCKED / QUALITY_READY_TARGET_UNVERIFIED / TARGET_NOT_MET / DONE / USER_STOP; lý do thực tế, điều kiện mở lại.
+- Research objective status (separate from invocation k/N and hourly schedule): RUNNING / BLOCKED / QUALITY_READY_TARGET_UNVERIFIED / TARGET_NOT_MET / DONE / USER_STOP; lý do thực tế, next action. Lượt gián đoạn trước N/N: INCOMPLETE.
 - Last completed validated step, exact next unfinished action/command/proof, source cursor, branch/commit, active/backlog IDs, pending sync.
 - Jobs đã submit: ID/tham chiếu không nhạy cảm, trạng thái xác minh, config hash, output/manifest, dependency, slot; không launch lại khi chưa đối chiếu.
 - Nhóm N chu kỳ GPT: N (mặc định 3), k/N, checkpoint từng chu kỳ, bước dở/lý do, controller/chat, thời điểm thực chạy, SHA, ID lịch hourly duy nhất/phút/timezone/recurrence/next occurrence đã xác minh, portfolio/candidate/owner/commit claim, evidence cursor, pending Claude/job và next action. Tiếp quản theo [ReImple AGENTS](https://github.com/lhaochen118-ship-it/ReImple/blob/main/AGENTS.md); không tạo successor hoặc đổi/hủy lịch khi kết thúc lượt.

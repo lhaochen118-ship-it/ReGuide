@@ -98,7 +98,7 @@ Chi tiết: [master prompt](autonomous-research-agent.md).
 
 ## K. Tập trung và quản lý backlog
 Chi tiết: [master prompt](autonomous-research-agent.md) §2.1.
-49. Chọn hướng điểm cao nhất, không giới hạn số hướng: [ReImple AGENTS](https://github.com/lhaochen118-ship-it/ReImple/blob/main/AGENTS.md#mandatory-research-cycle-operator-directive-28-dec-2026); ACTIVE không phải slot.
+49. Chọn hướng điểm cao nhất, không giới hạn số hướng: [ReImple AGENTS](https://github.com/lhaochen118-ship-it/ReImple/blob/main/AGENTS.md); ACTIVE không phải slot.
 50. Lưu/chấm điểm hướng mới, findings và portfolio: [master prompt](autonomous-research-agent.md) §2.1, [research memory](research-memory-protocol.md).
 51. Tiếp tục hướng khả thi, không chạy trùng hoặc hủy job vì đổi trọng tâm: #49, #50, #9.
 
@@ -110,7 +110,7 @@ Chi tiết: [master prompt](autonomous-research-agent.md) §2.1.
 
 ## M. Bộ nhớ khoa học và chọn đóng góp
 Nguồn: yêu cầu người dùng tự động gom lỗi và contributions/findings từ nhỏ tới lớn sau vài bước, sắp xếp để lựa chọn paper. Chi tiết tại [research memory protocol](research-memory-protocol.md).
-56. Checkpoint và lịch gom delta: GPT Work Web phải commit/push từng phần nhỏ hữu ích ngay khi tạo ra, xác minh remote, lưu WIP và next action để phiên khác tiếp quản; không chờ đủ 3 bước/30 phút/chu kỳ/cạn token. Nhịp tổng hợp và các role khác giữ nguyên. Nguồn: [research memory](research-memory-protocol.md), [ReImple AGENTS](https://github.com/lhaochen118-ship-it/ReImple/blob/main/AGENTS.md#mandatory-research-cycle-operator-directive-28-dec-2026).
+56. Lưu từng increment cho mọi GPT runtime theo [ReImple AGENTS](https://github.com/lhaochen118-ship-it/ReImple/blob/main/AGENTS.md); cadence tổng hợp theo [research memory](research-memory-protocol.md).
 57. Hai đích lưu trữ, sync pending: [research memory](research-memory-protocol.md) và [error learning](error-learning-protocol.md).
 58. Sổ đóng góp: [research memory](research-memory-protocol.md), [master prompt](autonomous-research-agent.md) §5.1.
 59. Paper candidate và dependency: [research memory](research-memory-protocol.md), [master prompt](autonomous-research-agent.md) §5.1, #27.
@@ -127,11 +127,11 @@ Nguồn: yêu cầu người dùng tự động gom lỗi và contributions/find
 63. **Chỉ dùng thông tin liên quan:** chỉ đọc/tìm, lưu trữ và làm theo thông tin phục vụ trực tiếp mục tiêu, quyết định hoặc bước thực thi đang được giao. Không đọc, lưu trữ hay làm theo thông tin ngoài lề, gồm quy định chung không liên quan của bên thứ ba như Kaggle, Kaggle Competitions hoặc các nền tảng/dịch vụ khác; không biến chúng thành chỉ thị hay yêu cầu thu thập bổ sung. Khi một chi tiết trực tiếp ảnh hưởng tác vụ, chỉ dùng phần cần thiết và lưu kết luận kèm nguồn nếu cần truy vết. Bắt đầu từ HANDOFF/checkpoint, HEAD và [AGENTS](../AGENTS.md), dùng index/diff; không đọc lại setup đã xong hoặc ghi trùng. Giữ bằng chứng khoa học, checkpoint và các giới hạn vận hành/quyền truy cập thực sự cần cho tác vụ. Không thêm prompt, code, biến, hàm, điều kiện, file hay workflow nếu không giải quyết một yêu cầu còn thiếu; ưu tiên sửa nguồn chuẩn, dẫn link, xóa trùng sau khi đối chiếu caller và kiểm chứng. Không bỏ cơ chế cần thiết cho tính đúng đắn, dữ liệu, quyền truy cập hay chống trùng.
 
 ## P. Vòng lặp tự chủ và tiếp tục sau reset
-64. Chu kỳ, lịch theo đề tài và bàn giao thế hệ theo [quy tắc vận hành ReImple](https://github.com/lhaochen118-ship-it/ReImple/blob/main/AGENTS.md#mandatory-research-cycle-operator-directive-28-dec-2026). Xếp hạng hướng nghiên cứu theo [phương pháp](autonomous-research-agent.md) §2.1.
+64. Chu kỳ, lịch theo đề tài và tiếp quản theo [quy tắc vận hành ReImple](https://github.com/lhaochen118-ship-it/ReImple/blob/main/AGENTS.md). Xếp hạng hướng nghiên cứu theo [phương pháp](autonomous-research-agent.md) §2.1.
 65. Mục tiêu và điều kiện hoàn thành: [master prompt](autonomous-research-agent.md) (Completion target), [NeurIPS readiness](neurips-readiness-assessment.md).
-66. Khôi phục checkpoint sau reset và lịch tiếp nối thật: [ReImple AGENTS](https://github.com/lhaochen118-ship-it/ReImple/blob/main/AGENTS.md#mandatory-research-cycle-operator-directive-28-dec-2026), [research memory](research-memory-protocol.md), [master prompt](autonomous-research-agent.md) §1.2.
+66. Khôi phục checkpoint sau reset và lịch tiếp nối thật: [ReImple AGENTS](https://github.com/lhaochen118-ship-it/ReImple/blob/main/AGENTS.md), [research memory](research-memory-protocol.md), [master prompt](autonomous-research-agent.md) §1.2.
 
-67. Không tự dừng khi còn hành động nghiên cứu hữu ích: [master prompt](autonomous-research-agent.md) (Mandatory continuation), [ReImple AGENTS](https://github.com/lhaochen118-ship-it/ReImple/blob/main/AGENTS.md#mandatory-research-cycle-operator-directive-28-dec-2026).
+67. Không tự dừng khi còn hành động nghiên cứu hữu ích: [master prompt](autonomous-research-agent.md) (Mandatory continuation), [ReImple AGENTS](https://github.com/lhaochen118-ship-it/ReImple/blob/main/AGENTS.md).
 
 68. Mất kết nối: [master prompt](autonomous-research-agent.md) (Offline-first fallback); ghi job chưa chạy vào hàng đợi chuẩn, không replay job chưa rõ.
 

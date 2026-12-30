@@ -45,7 +45,7 @@ Copy into research/checkpoints/CP-<unique-id>.md; maintain research/checkpoints/
 - Assigned goal, venue/track, quality gate, acceptance target and actual justified forecast separately:
 - Loop state and pause/success reason; remaining context/budget if observable:
 - Last validated step, exact unfinished next action, current job IDs/status/config hash/output manifest, dependencies and pending sync:
-- On actual runtime resume: restore this cursor, reconcile artifacts and reuse validated results. Continue within the assigned scope and stopping point; preserve WAITING when the user requested a new prompt before the next task. No automatic reactivation assumed.
+- On actual runtime resume: restore this cursor, reconcile artifacts and reuse validated results. Continue the interrupted N-cycle group from k/N under ReImple AGENTS. Do not voluntarily stop before N/N; report unavoidable interruption as INCOMPLETE without changing the schedule.
 
 - Before ending the session: verify the checkpoint and feasible next action. If k < N and meaningful authorized work remains, continue immediately. At N, end only the invocation, preserve the hourly schedule, and record any unavoidable interruption honestly. No successor.
 
