@@ -1,5 +1,5 @@
 # Research memory checkpoint · <CP-ID>
-Copy into research/checkpoints/CP-<unique-id>.md; maintain research/checkpoints/README.md as the checkpoint index. Use every 3 substantive steps or the next safe boundary after 30 minutes active work (whichever earlier), plus mandatory batch/gate/handoff triggers. GPT Work Web additionally commits and verifies each small coherent increment immediately, updating the existing checkpoint with WIP/evidence and exact resume action; do not wait for this consolidation interval. Source: docs/research-memory-protocol.md in ReGuide.
+Copy into research/checkpoints/CP-<unique-id>.md; maintain research/checkpoints/README.md as the checkpoint index. Use every 3 substantive steps or the next safe boundary after 30 minutes active work (whichever earlier), plus mandatory batch/gate/handoff triggers. Every GPT Chat/Work and explicitly assigned coding runtime additionally commits and verifies each small coherent increment immediately, updating the existing checkpoint with WIP/evidence and exact resume action; do not wait for this consolidation interval. Source: docs/research-memory-protocol.md in ReGuide.
 
 ## 1. Coverage cursor
 - Project, authorized branch, previous CP-ID, date, owner/session:
@@ -32,7 +32,7 @@ Copy into research/checkpoints/CP-<unique-id>.md; maintain research/checkpoints/
 - ReGuide main + confirmed commit or pending with reason:
 - Topic branch + confirmed commit or PROJECT_SYNC_PENDING with reason:
 - Read-back and cursor for next checkpoint (record commit receipt after commit in next CP or handoff; don't predict its own SHA):
-- GPT Work incremental recovery: latest confirmed remote branch/commit and evidence path, small completed/unfinished increment, exact next action, pending sync or unavailable remote (if any); reuse current checkpoint, not a separate registry:
+- Mandatory GPT incremental recovery: latest confirmed remote branch/commit and evidence path, small completed/unfinished increment, exact next action, pending sync or unavailable remote (if any); reuse current checkpoint, not a separate registry:
 - If using the shared conversation ledger: its canonical path, exact process_id, assigned actor/model and task IDs, applicable attempt/revision, last inspected commit, this process/worker's handled message IDs and unresolved question IDs (include pending append IDs if a write is uncertain; no duplicate conversation log):
 
 ## 6. Resume
