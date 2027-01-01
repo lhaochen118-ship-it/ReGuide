@@ -31,6 +31,7 @@ Copy into research/checkpoints/CP-<unique-id>.md; maintain research/checkpoints/
 - ID/link/dependency check, proof/claim/raw data audit; actual results / skipped and reason:
 - ReGuide main + confirmed commit or pending with reason:
 - Topic branch + confirmed commit or PROJECT_SYNC_PENDING with reason:
+- Raw evidence before counting the cycle ([ReImple contract](https://github.com/lhaochen118-ship-it/ReImple/blob/main/AGENTS.md#raw-evidence-before-cycle-completion)): run IDs, repo/branch, full reachable commit, original output paths, byte sizes and SHA-256 verified by remote read-back (or existing verified collector receipt); lossless parts/reassembly if used; missing files and PROJECT_SYNC_PENDING/MISSING_RAW_EVIDENCE + exact recovery action; N/A reason if no empirical output generated. Record only verified completed cycles, not source/compact summary alone.
 - Read-back and cursor for next checkpoint (record commit receipt after commit in next CP or handoff; don't predict its own SHA):
 - Mandatory GPT incremental recovery: latest confirmed remote branch/commit and evidence path, small completed/unfinished increment, exact next action, pending sync or unavailable remote (if any); reuse current checkpoint, not a separate registry:
 - If using the shared conversation ledger: its canonical path, exact process_id, assigned actor/model and task IDs, applicable attempt/revision, last inspected commit, this process/worker's handled message IDs and unresolved question IDs (include pending append IDs if a write is uncertain; no duplicate conversation log):

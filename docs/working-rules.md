@@ -34,7 +34,7 @@ Nguồn chính của file này: `[QM-R] docs/RULES.md` (bản 18/12/2026, quy t�
 9. **Job QUEUED/UNKNOWN:** áp dụng [GPU queue recovery](https://github.com/lhaochen118-ship-it/ReImple/blob/main/docs/RESOURCE_MODEL.md#gpu-queue-recovery) cho tất cả experiment GPU và smoke test. Chỉ coordinator phục hồi khi xác nhận an toàn; giữ reservation khi chưa rõ, không tự submit trùng.
 10. **Kiểm trước commit theo phần vừa đổi.** Kiểm link/claim hoặc test phù hợp; credential của pool do coordinator giữ. Các công cụ audit được giữ tại `tools/audit/` để dùng khi tác vụ cần. (#10)
 
-11. **Mọi kết quả, kể cả âm, đưa lên repo kèm dữ liệu gốc. Dự đoán viết TRƯỚC khi có kết quả. Số trong tài liệu đối chiếu tự động với file kết quả.** (#11)
+11. **Mọi kết quả, kể cả âm, đưa lên repo kèm dữ liệu gốc. Dự đoán viết TRƯỚC khi có kết quả. Số trong tài liệu đối chiếu tự động với file kết quả.** (#11) Trước khi tính hoàn thành chu kỳ, xác minh raw evidence trên GitHub theo [ReImple](https://github.com/lhaochen118-ship-it/ReImple/blob/main/AGENTS.md#raw-evidence-before-cycle-completion); không chỉ lưu source/summary.
 12. ReGuide dùng nhánh `main` làm nguồn hiện hành duy nhất; repo đề tài làm trên nhánh được giao. Không tạo PR khi chưa được yêu cầu, không force-push; giữ lịch sử và không ghi đè thay đổi của phiên khác.
 
 ## D. Đánh giá kết quả (thêm 16/12/2026)

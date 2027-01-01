@@ -69,6 +69,7 @@ Liên kết hồ sơ prior art đã có; ghi nguồn mới thực sự dùng, đ
 - Sổ contributions: F-ID mới, updated/merged/invalidated, importance I0–I4, novelty/evidence, dependents và proof/run links:
 - Sổ paper plans: P-ID, central claim, CORE/SUPPORT/APPENDIX, dependency closure, overlap/venue caveats, quyết định và next action:
 - Central incident IDs và SHA thật hoặc CENTRAL_SYNC_PENDING; topic finding/checkpoint commit SHA thật hoặc PROJECT_SYNC_PENDING; read-back/receipt:
+- Raw evidence từng chu kỳ theo [ReImple](https://github.com/lhaochen118-ship-it/ReImple/blob/main/AGENTS.md#raw-evidence-before-cycle-completion): run ID, repo/branch/commit đầy đủ, path, kích thước/SHA-256 đã đối chiếu remote, raw còn thiếu và bước khôi phục (hoặc lý do N/A); dùng checkpoint/manifest hiện có, không tính chu kỳ còn thiếu raw đã sinh.
 - Kiểm source coverage, IDs, links và số liệu; delta rỗng nếu không có tri thức mới. Findings/raw evidence ở repo đề tài; ReGuide giữ bài học tái sử dụng.
 - Lượt sau đọc checkpoint/source cursor mới nhất và pending receipts; chỉ mở index/hồ sơ đổi hoặc liên quan. Giữ cadence checkpoint 3 bước/30 phút và các mốc batch/gate/handoff; mọi GPT Chat/Work và runtime lập trình được giao phải commit/push ngay từng phần nhỏ hữu ích (kể cả WIP), xác minh remote, lưu next action theo ReImple AGENTS. Khi tiếp quản, dùng increment remote mới nhất đã xác nhận, không chỉ checkpoint cuối chu kỳ.
 
