@@ -45,7 +45,7 @@ Runner ghi `progress.log` theo từng lượt (`start/exit`, `DONE`, `SKIP (time
 ## 6. Sống sót qua giới hạn phiên và lỗi
 
 - **Kiểm ngân sách trước mỗi lượt**: `if elapsed + est_min > budget: log("SKIP (time budget)")` — mất 2 lượt Qwen thay vì mất cả kernel.
-- **Ghi kết quả từng lượt ngay khi xong** (append `results.jsonl`, file damping/diag riêng mỗi lượt) — để giữ được phần đã xong. Qua coordinator, chỉ job COMPLETE có **đủ mọi** file trong `outputs` mới được thu (1–8 file phẳng trong `/kaggle/working/`, UTF-8, ≤ 500 KB mỗi file); kernel ERROR hoặc hết `minutes` không trả file nào. Vì vậy tạo mọi file output từ đầu, bắt lỗi từng lượt và ghi lỗi vào output, dừng trước `minutes` và thoát 0.
+- **Ghi kết quả từng lượt ngay khi xong** (append `results.jsonl`, file damping/diag riêng mỗi lượt) — để giữ được phần đã xong. Qua coordinator, chỉ job COMPLETE có **đủ mọi** file trong `outputs` mới được thu (1–8 file phẳng trong `/kaggle/working/`, UTF-8, ≤ 500 KB mỗi file); kernel ERROR hoặc hết `minutes` không trả file nào. Vì vậy dự kiến đầy đủ output trước OPEN, ghi từng lượt, giữ lỗi và phần chưa chạy trong output, đặt ranh giới dừng an toàn trước `minutes`. Chỉ kết thúc bình thường khi chương trình thật sự hoàn tất ghi nhận đúng trạng thái của các lượt theo FREEZE; không che lỗi kỹ thuật hoặc biến thiếu kết quả thành PASS để thu được file. Kết quả âm hợp lệ khác với lỗi thực thi; GPT nghiệm thu theo master prompt §1.3.
 - **Tái dùng tính toán đắt giữa các kernel**: damping CV (~150 phút trên Qwen) lưu ra JSON, kernel sau nạp qua `rel_init`. Chia kernel dài (> 11 h) thành nhiều kernel nhỏ ngay từ đầu.
 - **Chỉ chạy phần thiếu**: `--win_start`, `--layers`; seed theo chỉ số tuyệt đối để gộp nhất quán.
 - Lượt hỏng: giữ log gốc trong route Lab của process/job và dẫn output/manifest tương ứng; không thay bằng bảng tóm tắt.
@@ -76,10 +76,10 @@ Nguồn: `[QM-G] experiments/kaggle/qcal_e2e_gpu.py` (vòng `for run in job["run
 ## 8. Phân bổ tài nguyên
 
 - Job song song được coordinator xếp theo identity, reservation, quota và giới hạn thực tế; số tài khoản từng dùng trong QuantizeMath không phải capacity hiện hành.
-- **Khi nào dùng Kaggle** (quy tắc #24): chỉ khi giảm thời gian thực sau khi tính cả xếp hàng + tải dữ liệu. Unit test, audit, checksum, phân tích dữ liệu đã có: CPU local. Mô hình 1–7B end-to-end, đo tốc độ kernel: Kaggle GPU. Nhiều job CPU nặng RAM (≤ 30 GB): Kaggle CPU session song song.
+- **Khi nào dùng Kaggle** (quy tắc #24): theo quy mô bằng chứng cần thiết và chi phí thực (§6 master prompt); không loại bỏ remote chỉ vì queue dài khi local không đáp ứng claim. Unit test, audit, checksum, phân tích dữ liệu đã có: CPU local khi phù hợp. Mô hình 1–7B end-to-end, đo tốc độ kernel: Kaggle GPU. Nhiều job CPU nặng RAM (≤ 30 GB): Kaggle CPU session song song.
 - **Chọn GPU**: T4 đủ cho LLM 7–8B theo lớp (2×T4 cho 7B fp16). Mô hình MoE lớn (Qwen‑MoE, Mixtral) hoặc 7B fp32 toàn mô hình cần GPU lớn hơn.
 - **RTX PRO 6000 (96 GB)**: thiết bị, scoped grant, metadata và asset offline: [resource-allocation.md](resource-allocation.md) §3–§4.
-- RTX offline có thể dùng asset đã được chuẩn bị và gắn đúng scope qua coordinator; xem [resource allocation](resource-allocation.md) §4. Không suy ra grant từ một notebook cũ.
+- RTX offline chỉ dùng asset thực có thể khai báo trong schema WORKERS/PEERS hiện hành, xác minh revision/bytes/entitlement trước OPEN; không giả định kernel_sources/model_sources của helper đóng gói cũ được pool hỗ trợ; xem [resource allocation](resource-allocation.md) §4. Không suy ra grant từ một notebook cũ.
 
 ## 9. CPU local — kinh nghiệm lịch sử của phiên Claude
 

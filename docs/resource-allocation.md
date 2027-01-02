@@ -6,6 +6,7 @@ Nguồn vận hành: [resource model](https://github.com/lhaochen118-ship-it/ReI
 
 Quy định allocation, giới hạn thực tế, reservation, trạng thái UNKNOWN và phục hồi chỉ nằm tại [ReImple RESOURCE_MODEL](https://github.com/lhaochen118-ship-it/ReImple/blob/main/docs/RESOURCE_MODEL.md). Các alias cùng identity không tạo thêm tài nguyên. Chỉ coordinator quản lý compute chung, không đổi tài khoản để né giới hạn. Nghiệm thu bằng hardware thực, source hash và output/manifest.
 
+<a id="1-thứ-tự-chọn-nơi-chạy"></a>
 ## 1. Chọn nơi chạy theo bằng chứng cần thiết
 
 Xác định quy mô kiểm chứng đủ cho claim theo [master prompt §5–6](autonomous-research-agent.md#6-resource-efficient-execution-and-real-autonomy), sau đó chọn môi trường có chi phí thấp nhất đáp ứng được. Ba lựa chọn dưới đây không phải thứ tự bắt buộc; không thu nhỏ thực nghiệm để vừa local.
@@ -35,7 +36,7 @@ Pilot batch size theo throughput thực, headroom và reference equivalence. Bat
 
 Job spec RTX chỉ gồm các trường trong [WORKERS](https://github.com/lhaochen118-ship-it/ReImple/blob/main/docs/WORKERS.md) (`device: "rtx"`, `minutes`, commit, script, FREEZE, outputs, datasets). Khai `competition_sources` đúng nguồn cho RTX; provider quyết định entitlement. Không suy ra RTX từ quota T4 hoặc chuyển account để né từ chối. Trạng thái `enable_internet=false` của profile được bảo toàn.
 
-Asset offline cần file thật (không phụ thuộc symlink cache), revision và SHA-256; runner kiểm đúng bytes trước khi dùng `/kaggle/input/...`. Khi asset hoặc runtime còn thiếu, ghi dependency cho coordinator; không dựng/publish asset hoặc chạy probe trực tiếp từ worker. Probe hiện có được tái sử dụng nếu đúng scope, source và môi trường.
+Asset offline cần file thật (không phụ thuộc symlink cache), revision và SHA-256; pool hiện chỉ nhận dataset/competition sources được khai báo và cấp quyền, không nhận `kernel_sources`/`model_sources` từ helper lịch sử. Model weights phải có nguồn asset đã được phép, đúng revision/hash, qua dataset source hợp lệ hoặc route project riêng đã được cấp quyền; không giả định nguồn đó tồn tại, không bật internet/đưa token vào kernel. runner kiểm đúng bytes trước khi dùng `/kaggle/input/...`. Khi asset hoặc runtime còn thiếu, ghi dependency cho coordinator; không dựng/publish asset hoặc chạy probe trực tiếp từ worker. Probe hiện có được tái sử dụng nếu đúng scope, source và môi trường.
 
 ## 5. Sổ job và phục hồi
 

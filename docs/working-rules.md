@@ -56,7 +56,7 @@ Nguồn chính của file này: `[QM-R] docs/RULES.md` (bản 18/12/2026, quy t�
 
 22. **Tra báo cáo và dữ liệu thô trước khi lập job.** Cấu hình đã có số hợp lệ thì dùng lại. Áp dụng cả *bên trong* một benchmark: chỉ chạy phần còn thiếu (cửa sổ, layer, cấu hình) rồi gộp. Khi buộc phải dựng lại đầu vào chung cho phương pháp mới, chỉ chấm phương pháp mới. Tách kiểm toán số liệu khỏi huấn luyện/đánh giá lại mô hình. (#21, #22)
 23. **Trước mỗi lượt chạy, rà code tìm lỗi và chỗ chưa tối ưu, dù nhỏ nhất:** tính toán thừa, nhận diện cấu hình sai (ví dụ nhận SR theo hậu tố tên), khe hở về tính chặt, lỗi fail-closed làm chết cả lệnh, ép kiểu bão hoà (FP8). Ghi mọi phát hiện vào decision log kèm cách sửa và ảnh hưởng tới kết quả cũ. (`[QM-C] RULES.md` #23)
-24. **Mỗi bước chọn cách nhanh nhất không giảm độ chính xác:** cache có fingerprint, dùng chung activation, chia việc độc lập giữa CPU/GPU/tài khoản, kiểm soát số luồng BLAS. Chỉ dùng Kaggle khi giảm thời gian thực sau khi tính cả xếp hàng và tải dữ liệu. Tuân thủ hạn mức nền tảng. **Không hạ precision của phép kiểm chuẩn để đổi lấy tốc độ.** (#24)
+24. **Mỗi bước chọn cách nhanh nhất không giảm độ chính xác:** cache có fingerprint, dùng chung activation, chia việc độc lập giữa CPU/GPU/tài khoản, kiểm soát số luồng BLAS. Chọn tài nguyên đủ sức kiểm chứng theo [§6 master prompt](autonomous-research-agent.md#6-resource-efficient-execution-and-real-autonomy), rồi tối ưu thời gian thực gồm xếp hàng và tải dữ liệu. Dùng remote CPU/GPU khi cần cho claim hoặc hiệu quả hơn ở cùng chất lượng; không thu nhỏ bằng chứng vì muốn nhanh. Tuân thủ hạn mức nền tảng. **Không hạ precision của phép kiểm chuẩn để đổi lấy tốc độ.** (#24)
 
 ## G. Lưu ý tưởng để đổi phiên (thêm 18/12/2026)
 
