@@ -4,7 +4,7 @@ Dùng [prompt khởi tạo đề tài](https://github.com/lhaochen118-ship-it/Re
 
 Chỉ đồng bộ phần cần thiết cho dự án; dùng index/diff, không thu thập quy định nền tảng chung, không copy tài liệu không liên quan hoặc đọc lại nội dung không đổi. Giữ nguồn chuẩn và kiểm điểm ràng buộc cần thiết theo #63.
 
-**Pool ReImple:** submit/poll/collect chỉ qua [coordinator](https://github.com/lhaochen118-ship-it/ReImple/blob/main/docs/WORKERS.md); identity, quota và grant theo [resource model](https://github.com/lhaochen118-ship-it/ReImple/blob/main/docs/RESOURCE_MODEL.md).
+**Pool ReImple:** submit/poll/collect chỉ qua coordinator theo [PEERS](https://github.com/lhaochen118-ship-it/ReImple/blob/main/docs/PEERS.md) và giới hạn triển khai tại [WORKERS](https://github.com/lhaochen118-ship-it/ReImple/blob/main/docs/WORKERS.md); identity, quota và grant theo [resource model](https://github.com/lhaochen118-ship-it/ReImple/blob/main/docs/RESOURCE_MODEL.md).
 
 ## 1. Khởi tạo hoặc tiếp quản
 1. Mở/clone repo lưu code do người dùng chỉ định, làm trên nhánh được giao, không force-push hoặc PR khi chưa được yêu cầu. Đồng bộ hướng dẫn từ ReGuide main; nếu copy snapshot phục vụ chạy offline, ghi SHA nguồn và kiểm thay đổi trước mỗi phiên, không duy trì chỉ thị mâu thuẫn.

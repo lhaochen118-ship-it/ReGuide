@@ -1,8 +1,12 @@
 """Build Kaggle kernel folders (script + kernel-metadata.json) from a job table. No credentials are stored anywhere.
 
     python tools/kaggle/make_kernels.py --jobs experiments/jobs.py OUTDIR KAGGLE_USER JOB [JOB ...]
-    Pool accounts: submit through the ReImple coordinator, never push these folders directly.
-    job keys: accelerator=cpu|t4|rtx, machine_shape (rtx), competition_sources, kernel_sources, internet
+    Packaging only for a separately authorized project runner. For shared pool accounts use the
+    ReImple PEERS/WORKERS contract; never submit these generated folders or acquire a slot directly.
+    project packaging keys: accelerator=cpu|t4|rtx, machine_shape (rtx), competition_sources,
+    kernel_sources, model_sources, internet. Explicit accelerator takes precedence over legacy gpu.
+    Internet defaults are historical project packaging defaults, not pool permissions; use only an
+    authorized environment and source/config. Shared pool stays offline with its own job schema.
 
 Merged from two generators that ran ~30 kernels in QuantizeMath:
   * research/minimax-rotation-feedback  experiments/kaggle/make_kernels.py   (mode "script": one self-contained
@@ -166,7 +170,8 @@ def main():
             sys.exit(f"{name}: rtx (competition grant) needs competition_sources=[<slug>] (ask the user)")
         meta = dict(id=f"{a.user}/{name}", title=name, code_file=fn, language="python", kernel_type="script",
                     is_private=True, enable_gpu=acc != "cpu", enable_tpu=False,
-                    # RTX grant kernels run offline: weights/data come from an asset kernel via kernel_sources
+                    # Project packaging only: the runner must authorize sources and connectivity.
+                    # Shared-pool offline assets follow ReImple WORKERS, not these optional fields.
                     enable_internet=bool(job.get("internet", acc != "rtx")),
                     dataset_sources=strings(job, "dataset_sources"), kernel_sources=strings(job, "kernel_sources"),
                     competition_sources=strings(job, "competition_sources"), model_sources=strings(job, "model_sources"))

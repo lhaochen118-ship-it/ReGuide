@@ -1,4 +1,6 @@
-"""Example job table for tools/kaggle/make_kernels.py (copy next to your experiment code and edit).
+"""Example job table for an independently authorized project packaging route.
+Do not submit these generated packages to the ReImple shared pool; use PEERS/WORKERS for that route.
+The model smoke commands need an authorized model cache or allowed project network/runtime.
 
 Each run/command should append its result to a file under $OUT as soon as it finishes, check a time budget before
 starting (est_min vs budget_h; log 'SKIP (time budget)'), and record the exact command, seed, versions and data hash.
