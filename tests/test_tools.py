@@ -368,6 +368,16 @@ class MakeKernels(Case):
                 job[key] = [None]
                 self.assertNotEqual(self.build({"job": job}).returncode, 0)
 
+    def test_tuple_and_list_inputs_generate_identical_runner_code(self):
+        job = dict(cmds=["echo first", "echo second"], pip=[], include=[], data=[])
+        self.assertEqual(self.build({"job": job}).returncode, 0)
+        folder = self.dir / "out/job"
+        before = (folder / "job.py").read_text().splitlines()[1:]  # TAR gzip timestamp may differ
+        metadata = self.meta("job")
+        self.assertEqual(self.build({"job": {k: tuple(v) for k, v in job.items()}}).returncode, 0)
+        self.assertEqual((folder / "job.py").read_text().splitlines()[1:], before)
+        self.assertEqual(self.meta("job"), metadata)
+
     def test_generated_runner_executes_non_ascii_commands_and_reports_failures(self):
         r = self.build({"job": dict(cmds=["echo 'xin chào 😀'", "exit 3"], par=2, env={"A": "1"})})
         self.assertEqual(r.returncode, 0, r.stderr)

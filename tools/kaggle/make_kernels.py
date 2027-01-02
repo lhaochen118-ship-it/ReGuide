@@ -101,8 +101,7 @@ def build(name, job, user):
     if not isinstance(job, dict):
         raise SystemExit(f"{name}: job must be a dictionary")
     mode = job.get("mode", "cmds")
-    for key in ("cmds", "pip", "include", "data"):
-        strings(job, key)   # neither a string nor non-string entries are valid command/path lists
+    cmds, pip, include, data = (strings(job, key) for key in ("cmds", "pip", "include", "data"))
     fn = name.replace("-", "_") + ".py"
     if mode == "script":
         if not isinstance(job.get("script"), str) or not isinstance(job.get("job"), dict):
@@ -128,10 +127,10 @@ def build(name, job, user):
         reserved = {"QQ_DATA", "OUT", "PYTHONUNBUFFERED", "QQ_THREADS"} & env.keys()
         if reserved:
             raise SystemExit("env cannot override runner keys: " + ", ".join(sorted(reserved)))
-        tar = tarball(job.get("include", []), job.get("data", []))
+        tar = tarball(include, data)
         # Python literals, not JSON: JSON writes true/null and splits characters outside the BMP.
-        code = f"TAR = {tar!r}\nCMDS = {list(job['cmds'])!r}\nPAR = {par}\nPIP = {list(job.get('pip', []))!r}\nENV = {env!r}\n" + RUNNER
-        n = len(job["cmds"])
+        code = f"TAR = {tar!r}\nCMDS = {cmds!r}\nPAR = {par}\nPIP = {pip!r}\nENV = {env!r}\n" + RUNNER
+        n = len(cmds)
     else:
         raise SystemExit(f"unknown mode {mode}")
     return fn, code, n
