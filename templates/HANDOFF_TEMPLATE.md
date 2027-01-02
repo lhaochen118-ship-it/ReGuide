@@ -58,11 +58,11 @@ Liên kết hồ sơ prior art đã có; ghi nguồn mới thực sự dùng, đ
 - Lượt sau chỉ chạy task thuộc ACTIVE, không chạy đồng loạt toàn bộ backlog.
 
 ## 16. Audit kỹ thuật và bộ nhớ lỗi
-- Tiến độ paper-ready G6 / 20, mục tiêu NeurIPS 70–90% là khát vọng; không tự gán xác suất.
+- Tiến độ paper-ready G6 / mục tiêu danh mục theo [master prompt §0](https://github.com/lhaochen118-ship-it/ReGuide/blob/main/docs/autonomous-research-agent.md#0-mission-authority-and-invariants); forecast có căn cứ hoặc chưa ước lượng được.
 - Commit ReGuide main đã đọc, incident liên quan đã áp dụng, lỗi mới và root cause/fix/verification/guard.
 - Central main incident path + SHA thật hoặc CENTRAL_SYNC_PENDING và lý do.
 - Code audit từng chi tiết, reference/regression, tối ưu batch/dual T4, peak memory và throughput; chỗ chưa đo ghi rõ.
-- Slot Kaggle: tối đa 3 CPU Commit + 1 GPU Commit mỗi identity, tính cả reserved/queued/unknown; đối chiếu canonical state/receipt của coordinator, ghi process/job IDs.
+- Slot Kaggle: đối chiếu canonical state/receipt, identity và reservation theo [RESOURCE_MODEL](https://github.com/lhaochen118-ship-it/ReImple/blob/main/docs/RESOURCE_MODEL.md); ghi process/job IDs.
 
 ## 17. Checkpoint bộ nhớ khoa học
 - CP-ID mới nhất, phạm vi nguồn thực sự đã xét (commit/run/log/proof), nguồn chưa xét và cursor kế tiếp:
@@ -77,7 +77,7 @@ Liên kết hồ sơ prior art đã có; ghi nguồn mới thực sự dùng, đ
 - Assessment record, verified reference panel, anchors, significance/originality và evidence; T70 verdict riêng với loại/khoảng forecast hoặc NOT_ESTIMABLE; nguồn chưa đọc và giới hạn. 1–3 hành động nâng chất lượng, chi phí, trigger đánh giá lại.
 
 ## 19. Khôi phục vòng lặp tự chủ
-- Goal/venue/track và target accept đã giao (NeurIPS 70–90% hoặc Q1 90% khi chỉ định); quality gate và forecast riêng.
+- Goal/venue/track và target accept đã giao hoặc mặc định từ master prompt; quality gate và forecast riêng.
 - Research objective status (separate from invocation k/N and hourly schedule): RUNNING / BLOCKED / QUALITY_READY_TARGET_UNVERIFIED / TARGET_NOT_MET / DONE / USER_STOP; lý do thực tế, next action. Lượt gián đoạn trước N/N: INCOMPLETE.
 - Last completed validated step, exact next unfinished action/command/proof, source cursor, branch/commit, active/backlog IDs, pending sync.
 - Jobs đã submit: ID/tham chiếu không nhạy cảm, trạng thái xác minh, config hash, output/manifest, dependency, slot; không launch lại khi chưa đối chiếu.

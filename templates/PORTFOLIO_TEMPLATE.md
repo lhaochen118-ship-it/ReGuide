@@ -2,7 +2,7 @@
 Source: [Autonomous Mathematical AI Research Agent](https://github.com/lhaochen118-ship-it/ReGuide/blob/main/docs/autonomous-research-agent.md). Copy into research/PORTFOLIO.md in a project. Keep one canonical portfolio per coordinated project; link related repos/commits where allowed. Rows below are blank placeholders, not research results.
 
 ## Session and budget
-- Mission: at least 20 independent A* papers; aim for 70–90% NeurIPS acceptance prospect when justified, not a guarantee. Track G6-ready / 20.
+- Mission: [ReGuide canonical mission](https://github.com/lhaochen118-ship-it/ReGuide/blob/main/docs/autonomous-research-agent.md#0-mission-authority-and-invariants); track G6-ready / assigned portfolio target, with separate evidence-based forecast.
 - Central ReGuide main revision, incident checks and pending sync:
 - Date / branch / base commit:
 - Target venue/year/track (verify rank and scientific fit):
@@ -71,7 +71,7 @@ Axis evidence, assessment and selection/defer/exit rationale belong in the linke
 |---|---|---|---|---|---|---|
 | | | | | | | |
 
-Keep research inventory distinct from manuscript drafts, use actual evidence, retain ≥20 A* target. A workshop subset counts separately only when it has independent substance; it does not count toward A* target merely by association with an A* conference.
+Keep research inventory distinct from manuscript drafts, use actual evidence, retain the canonical portfolio target. A workshop subset counts separately only when it has independent substance; it does not count toward A* target merely by association with an A* conference.
 
 ## Scientific merit / NeurIPS assessment register
 | P-ID | Assessment link / evidence snapshot | Closest-work / accepted-paper anchors | T70 verdict | Forecast type and interval or NOT_ESTIMABLE | >=70% supported? / uncertainty | Next scientific bottleneck |
@@ -79,6 +79,6 @@ Keep research inventory distinct from manuscript drafts, use actual evidence, re
 | | | | | | | |
 
 ## Autonomous loop state
-- Assigned objective/venue, acceptance target (NeurIPS 70–90%, or explicitly requested Q1 90%), quality gate and separate forecast:
+- Assigned objective/venue, acceptance target (from the canonical mission or explicit user override), quality gate and separate forecast:
 - Current loop status, checkpoint link, last validated step, next executable action, actual blocking/pause reason if any:
 - Resume/reconcile existing jobs before submitting new work; choose the top eligible next direction without routine user prompts.
