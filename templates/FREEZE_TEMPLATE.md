@@ -12,7 +12,7 @@ Viết và **commit trước khi xem bất kỳ kết quả nào** của lượt
 - Seed (calibration, rounding):
 - Phương pháp mới và **mọi đối chứng** (baseline mặc định, baseline mạnh như hằng số tốt, đối chứng cùng ngân sách byte, ablation):
 - Chỉ số chính (endpoint) và chỉ số phụ; đơn vị; cách ghép cặp; quy tắc hoà:
-- Ngân sách: thời gian ước lượng mỗi lượt (`est_min`), tổng giờ, thiết bị (CPU/T4/…) và process/job dự kiến:
+- Quy mô bằng chứng cần thiết theo [§5](../docs/autonomous-research-agent.md#5-evidence-architecture--strongest-criticism-first), level E0–E3 dự kiến, lý do chọn CPU local/remote/GPU, output gốc cần giữ và route phù hợp trước OPEN; ngân sách (`est_min`, tổng giờ, device) và process/job dự kiến:
 - Các cấu hình **đã có số trong repo và sẽ không chạy lại**:
 
 ## So với bài gốc (chỉ thị D6–D10, `docs/research-directive.md`)
@@ -28,7 +28,7 @@ Viết và **commit trước khi xem bất kỳ kết quả nào** của lượt
 ## Tài nguyên (`docs/resource-allocation.md`)
 - Nơi chạy (CPU local / Kaggle CPU / T4 ×2 / RTX PRO 6000) và ước lượng `T = t_queue + t_load + t_run`:
 - T4 ×2: data parallel hay model parallel, bộ nhớ đỉnh dự kiến mỗi GPU; batch size:
-- Số job, process/request IDs và lease ID khi được coordinator cấp (≤ 3 CPU Commit + 1 GPU Commit mỗi identity, tính cả reserved/queued/unknown):
+- Số job, process/request IDs và canonical receipts/reservations theo ReImple RESOURCE_MODEL hiện hành (không yêu cầu worker tạo lease ID):
 
 ## Dự đoán (có khoảng số)
 1. …  (ví dụ: "phương pháp X thắng baseline ở ≥ 8/12 cấu hình; trung vị gain 2–5 %")

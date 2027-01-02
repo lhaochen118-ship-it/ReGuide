@@ -28,7 +28,7 @@ Copy into research/checkpoints/CP-<unique-id>.md; maintain research/checkpoints/
 
 ## 5. Audit and persistence
 - Count deltas from actual rows; empty delta allowed:
-- ID/link/dependency check, proof/claim/raw data audit; actual results / skipped and reason:
+- ID/link/dependency check, proof/claim/raw data audit; actual results / skipped and reason; cycle verdict per [§1.3](https://github.com/lhaochen118-ship-it/ReGuide/blob/main/docs/autonomous-research-agent.md#13-research-cycle-quality-operator-directive-2-jan-2027): distinct scientific advance/decision and F-ID/run/proof links, E0–E3 or nonempirical reason, applicable Q1–Q8 evidence/unmet reasons, Claude/compute action or actual blocker, rolling E2 coverage/exception and next action. Reuse existing records/cursor; no separate form or repeated result count:
 - ReGuide main + confirmed commit or pending with reason:
 - Topic branch + confirmed commit or PROJECT_SYNC_PENDING with reason:
 - Raw evidence before counting the cycle ([ReImple contract](https://github.com/lhaochen118-ship-it/ReImple/blob/main/AGENTS.md#raw-evidence-before-cycle-completion)): run IDs, repo/branch, full reachable commit, original output paths, byte sizes and SHA-256 verified by remote read-back (or existing verified collector receipt); lossless parts/reassembly if used; missing files and PROJECT_SYNC_PENDING/MISSING_RAW_EVIDENCE + exact recovery action; N/A reason if no empirical output generated. Record only verified completed cycles, not source/compact summary alone.
