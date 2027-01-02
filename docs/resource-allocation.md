@@ -46,7 +46,7 @@ Canonical state/receipt của ReImple giữ mapping identity, job và quota. Tro
 
 1. Chọn các lượt còn thiếu đủ điều kiện trong ranked portfolio; FREEZE đã chốt.
 2. Gom lượt dùng chung dữ liệu/mô hình để giảm load, ước lượng thời gian và bộ nhớ.
-3. Chuẩn bị job spec/dependency; CPU ưu tiên ít CPU job rồi ít GPU job, GPU ưu tiên ít GPU job rồi nhiều giờ khả dụng (mục tiêu theo resource model). Dùng LPT nếu giảm tổng thời gian. Cấp tài nguyên qua coordinator hiện hành, không tự phân bổ.
+3. Chuẩn bị job spec/dependency; Dùng LPT nếu giảm tổng thời gian trong phạm vi khoa học phù hợp. Để coordinator cấp tài nguyên và xếp identity theo [RESOURCE_MODEL](https://github.com/lhaochen118-ship-it/ReImple/blob/main/docs/RESOURCE_MODEL.md); không tự mô phỏng allocator.
 4. Runner kiểm ngân sách trước từng lượt (`SKIP (time budget)`), ghi kết quả ngay khi xong. Chia job dài, tái dùng kết quả trung gian hợp lệ.
 5. Bắt OOM theo lượt; giữ log và source/config, sửa nguyên nhân trước khi đề xuất lượt bổ sung. Không tạo job thay thế khi job cũ chưa rõ terminal.
 
@@ -75,4 +75,4 @@ Ghi throughput, utilization, memory peak trên từng GPU, queue/load/run/retrie
 
 ## 11. Chuyển offline khi mất kết nối
 
-Áp dụng duy nhất [Connectivity fallback](autonomous-research-agent.md) ở §1.2: kiểm asset/route hợp lệ trước khi kết luận bị chặn, giữ các giới hạn thử lại, ghi dependency/DEFERRED_CONNECTIVITY trong backlog/checkpoint hiện có, reconcile job đã submit/UNKNOWN trước khi tiếp tục. Không tạo retry loop hoặc ledger thứ hai.
+Áp dụng duy nhất [Connectivity fallback](autonomous-research-agent.md#12-autonomous-research-loop-and-interruption-safe-continuation) ở §1.2: kiểm asset/route hợp lệ trước khi kết luận bị chặn, giữ các giới hạn thử lại, ghi dependency/DEFERRED_CONNECTIVITY trong backlog/checkpoint hiện có, reconcile job đã submit/UNKNOWN trước khi tiếp tục. Không tạo retry loop hoặc ledger thứ hai.

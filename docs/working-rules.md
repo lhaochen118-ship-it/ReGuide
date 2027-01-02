@@ -104,7 +104,7 @@ Chi tiết: [master prompt](autonomous-research-agent.md) §2.1.
 
 ## L. Mục tiêu, tối ưu tài nguyên và học từ lỗi
 52. Mục tiêu portfolio: #31.
-53. Giới hạn 3 CPU + 1 GPU, quota và reservation: [RESOURCE_MODEL](https://github.com/lhaochen118-ship-it/ReImple/blob/main/docs/RESOURCE_MODEL.md).
+53. Giới hạn phiên theo identity, quota và reservation: [RESOURCE_MODEL](https://github.com/lhaochen118-ship-it/ReImple/blob/main/docs/RESOURCE_MODEL.md).
 54. Sửa mọi lỗi/lãng phí đã phát hiện, dù nhỏ; tối ưu batch, dual T4 và kiểm độ chính xác: [engineering](optimization-and-quantization-engineering.md), [master prompt](autonomous-research-agent.md) §6.2.
 55. **Mỗi lỗi phải trở thành bài học dùng chung:** ghi triệu chứng, nguyên nhân hoặc giả thuyết, sửa, kiểm chứng, quy tắc tổng quát hóa và regression/preflight; commit vào ReGuide ngay khi khả thi và dẫn commit trong handoff. Nếu chưa có quyền thì lưu CENTRAL_SYNC_PENDING, đồng bộ ở phiên được phép tiếp theo. Tra [incident index](../lessons/README.md) khi xử lý thao tác/lỗi liên quan; dùng [error-learning protocol](error-learning-protocol.md).
 
@@ -118,7 +118,7 @@ Nguồn: yêu cầu người dùng tự động gom lỗi và contributions/find
 ## N. Đối chiếu đóng góp khoa học và chuẩn NeurIPS
 60. **Đánh giá giá trị khoa học bằng paper thật:** mỗi proposed method có panel closest work, NeurIPS/A* tiêu biểu, A/B/Q1 liên quan, bài nền tảng và public reject/borderline nếu có. Xác minh rank/track/year/decision, đọc phần cần thiết, đối chiếu theorem/assumption/mechanism/evidence; không cherry-pick, không coi rank là chất lượng từng paper.
 61. **Chuẩn chất lượng T70 và dự báo accept tách riêng:** áp dụng [chuẩn NeurIPS](neurips-readiness-assessment.md), rubric Quality/Clarity/Significance/Originality, phản biện độc lập khi có thật, ma trận đối chiếu, claim-evidence và gate. T70_PASS không đồng nghĩa xác suất 70%. Chỉ báo xác suất có calibration hoặc expert judgment đủ căn cứ và nhãn rõ; nếu thiếu dùng NOT_ESTIMABLE. Không chuyển score/rank/số bài thắng thành phần trăm.
-62. **Đánh giá lặp theo bằng chứng:** screening G1/G2, panel G4, red-team G5, audit G6; ghi snapshot, paper/F-ID, nguồn, điểm neo, T70, loại dự báo, bất định và 1–3 việc nâng chất lượng quan trọng nhất trong repo đề tài. Mục tiêu 20 A*, 70–90% giữ nguyên; không hạ cổng để đạt số lượng.
+62. **Đánh giá lặp theo bằng chứng:** screening G1/G2, panel G4, red-team G5, audit G6; ghi snapshot, paper/F-ID, nguồn, điểm neo, T70, loại dự báo, bất định và 1–3 việc nâng chất lượng quan trọng nhất trong repo đề tài. Giữ mục tiêu tại [master prompt §0](autonomous-research-agent.md#0-mission-authority-and-invariants); không hạ cổng để đạt số lượng.
 
 ## O. Tiết kiệm token và giữ repo gọn
 
