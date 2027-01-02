@@ -19,7 +19,7 @@ Pool đã cấu hình được tiếp quản qua [ReImple HANDOFF](https://githu
 
 ## 3. Kinh nghiệm từ generator lịch sử
 
-Các mẫu đóng gói, cài gói và dọn output của QuantizeMath nằm trong [bản lịch sử](https://github.com/lhaochen118-ship-it/ReGuide/blob/d40a59509b1e03f0657b41cc59c2327546a64326/docs/kaggle-compute-guide.md). `tools/kaggle/make_kernels.py` là helper đóng gói cho project runner riêng được cấp quyền; không cấp slot, không submit/poll/collect và không dùng thư mục nó sinh ra làm shared-pool request. `model_sources`, `kernel_sources`, `internet` của helper không mở rộng hợp đồng pool. Worker pool dùng đúng §2, WORKERS/PEERS, asset đã xác minh và offline.
+Các mẫu đóng gói, cài gói và dọn output của QuantizeMath nằm trong [bản lịch sử](https://github.com/lhaochen118-ship-it/ReGuide/blob/d40a59509b1e03f0657b41cc59c2327546a64326/docs/kaggle-compute-guide.md). `tools/kaggle/make_kernels.py` là helper đóng gói cho project runner riêng được cấp quyền; không cấp slot, không submit/poll/collect và không dùng thư mục nó sinh ra làm shared-pool request. `model_sources`, `kernel_sources`, `internet` của helper không mở rộng hợp đồng pool. Worker pool dùng đúng §2, WORKERS/PEERS, asset đã xác minh và offline. Job table của helper là Python được thực thi bằng `runpy`, và command chạy bằng shell trong project runner; chỉ dùng cấu hình/mã của project được tin cậy, không dùng request hoặc dữ liệu tùy ý làm job table.
 
 Bài học còn áp dụng: parse JSON thành dữ liệu thay vì chép literal JSON vào Python; mỗi lượt có `est_min`, job có ngân sách; lưu exit code từng lệnh và kiểm số luồng khi chạy song song. Công cụ generator kế thừa được giữ để tham khảo adapter, không phải entrypoint submit.
 

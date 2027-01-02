@@ -326,6 +326,15 @@ class MakeKernels(Case):
         self.assertEqual(self.meta("t4-job")["machine_shape"], "NvidiaTeslaT4")
         self.assertNotIn("queue_guard", r.stdout)
 
+    def test_repeated_selection_packages_each_folder_once_in_order(self):
+        jobs = {"first": dict(cmds=["echo first"]), "second": dict(cmds=["echo second"])}
+        r = self.build(jobs, "second", "first", "second")
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertEqual([line.split(":")[0] for line in r.stdout.splitlines()],
+                         [os.path.join("out", "second"), os.path.join("out", "first")])
+        self.assertEqual(self.meta("second")["id"], "user/second")
+        self.assertEqual(self.meta("first")["id"], "user/first")
+
     def test_a_rejected_job_leaves_the_previous_package_untouched(self):
         self.assertEqual(self.build({"j": dict(cmds=["true"], gpu=True)}).returncode, 0)
         before = {p.name: p.read_bytes() for p in (self.dir / "out/j").iterdir()}

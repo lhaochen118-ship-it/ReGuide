@@ -16,7 +16,8 @@ Merged from two generators that ran ~30 kernels in QuantizeMath:
     small data, pinned pip packages, a list of shell commands run `par` at a time, each with cpu_count // par threads,
     per-command stdout, progress.log with exit codes, code tree deleted at the end so the output downloads fast).
 
-The jobs file is a Python file that defines JOBS = {name: job}. A job is either
+The jobs file is trusted project Python code (executed with runpy), not untrusted request data.
+It defines JOBS = {name: job}. A job is either
   dict(mode="script", script="path/to/pipeline.py", job={...}, gpu=True)
       the script must contain the line  JOB = None  # replaced by make_kernels.py
   dict(mode="cmds", cmds=["python scripts/x.py ...", ...], par=1, gpu=False,
@@ -147,7 +148,7 @@ def main():
     if not isinstance(jobs, dict):
         sys.exit("JOBS must be a dictionary")
     prepared = []
-    for name in a.names or list(jobs):
+    for name in dict.fromkeys(a.names or jobs):  # preserve order; package each selected folder once
         if not isinstance(name, str) or name in ("", ".", "..") or any(c in name for c in "/\\\0"):
             sys.exit("job names must be single nonempty folder names")
         if name not in jobs:
