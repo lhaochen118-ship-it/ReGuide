@@ -6,7 +6,9 @@ Nguồn vận hành: [resource model](https://github.com/lhaochen118-ship-it/ReI
 
 Quy định allocation, giới hạn thực tế, reservation, trạng thái UNKNOWN và phục hồi chỉ nằm tại [ReImple RESOURCE_MODEL](https://github.com/lhaochen118-ship-it/ReImple/blob/main/docs/RESOURCE_MODEL.md). Các alias cùng identity không tạo thêm tài nguyên. Chỉ coordinator quản lý compute chung, không đổi tài khoản để né giới hạn. Nghiệm thu bằng hardware thực, source hash và output/manifest.
 
-## 1. Thứ tự chọn nơi chạy
+## 1. Chọn nơi chạy theo bằng chứng cần thiết
+
+Xác định quy mô kiểm chứng đủ cho claim theo [master prompt §5–6](autonomous-research-agent.md#6-resource-efficient-execution-and-real-autonomy), sau đó chọn môi trường có chi phí thấp nhất đáp ứng được. Ba lựa chọn dưới đây không phải thứ tự bắt buộc; không thu nhỏ thực nghiệm để vừa local.
 
 1. **CPU local:** unit tests, toán/Monte Carlo nhỏ, audit, tổng hợp số và mô hình tí hon. Đo RAM/CPU thực; một job nặng một lúc trên host nhỏ, `OPENBLAS_NUM_THREADS=1` khi chạy nhiều tiến trình.
 2. **CPU remote qua coordinator:** job có dữ liệu/RAM/thời gian khiến remote hiệu quả hơn local; kiểm tài nguyên quan sát thực tế trước khi đặt `par` và số luồng.
