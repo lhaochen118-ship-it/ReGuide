@@ -12,7 +12,7 @@ Viết và **commit trước khi xem bất kỳ kết quả nào** của lượt
 - Seed (calibration, rounding):
 - Phương pháp mới và **mọi đối chứng** (baseline mặc định, baseline mạnh như hằng số tốt, đối chứng cùng ngân sách byte, ablation):
 - Chỉ số chính (endpoint) và chỉ số phụ; đơn vị; cách ghép cặp; quy tắc hoà:
-- Quy mô bằng chứng cần thiết theo [§5](../docs/autonomous-research-agent.md#5-evidence-architecture--strongest-criticism-first), level E0–E3 dự kiến, lý do chọn CPU local/remote/GPU, output gốc cần giữ và route phù hợp trước OPEN; ngân sách (`est_min`, tổng giờ, device) và process/job dự kiến:
+- Quy mô bằng chứng cần thiết theo [§5](https://github.com/lhaochen118-ship-it/ReGuide/blob/main/docs/autonomous-research-agent.md#5-evidence-architecture--strongest-criticism-first), level E0–E3 dự kiến, lý do chọn CPU local/remote/GPU, output gốc cần giữ và route phù hợp trước OPEN; ngân sách (`est_min`, tổng giờ, device) và process/job dự kiến:
 - Các cấu hình **đã có số trong repo và sẽ không chạy lại**:
 
 ## So với bài gốc (chỉ thị D6–D10, `docs/research-directive.md`)
