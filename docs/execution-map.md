@@ -5,7 +5,7 @@ Nguồn: yêu cầu sắp xếp lại quy trình ngày 21/12/2026. Đây là b�
 
 ## 1. Thứ bậc và chủ sở hữu nội dung
 1. Chỉ thị mới nhất của người dùng, phạm vi dự án, giao thức thực nghiệm và trạng thái vận hành hiện hành.
-2. [Master prompt](autonomous-research-agent.md): nguồn chuẩn chiến lược nghiên cứu, vòng chọn hướng điểm cao nhất không giới hạn số hướng, mục tiêu ít nhất 20 bài báo A* và hướng tới khả năng accept NeurIPS 70–90% (khát vọng, không bảo đảm).
+2. [Master prompt](autonomous-research-agent.md): nguồn chuẩn chiến lược nghiên cứu, vòng chọn hướng điểm cao nhất không giới hạn số hướng, mục tiêu dài hạn và đánh giá sẵn sàng công bố theo §0, không bảo đảm accept.
 3. [Working rules](working-rules.md): registry quy tắc đánh số; [research directive](research-directive.md) tóm tắt yêu cầu hiện hành theo mã D; lịch sử nguyên văn được giữ trong Git. Không có nhiều bản chỉ thị đang áp dụng.
 4. Hướng dẫn chuyên môn: [playbook](research-playbook.md) (phương pháp khoa học), [coordination](management-and-coordination.md) (điều phối), [engineering](optimization-and-quantization-engineering.md) (code/numerics), [resource allocation](resource-allocation.md) (lịch chạy, slot), [Kaggle guide](kaggle-compute-guide.md) (công cụ/môi trường), [error learning](error-learning-protocol.md) (học từ lỗi), [research memory](research-memory-protocol.md) (checkpoint, findings, paper selection).
 5. Templates định dạng hồ sơ; artifacts dự án và [incident index](../lessons/README.md) lưu bằng chứng thực tế, không tự tạo quyền/điều khoản mới. [Source map](quantizemath-source-map.md) là provenance lịch sử.

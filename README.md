@@ -2,7 +2,7 @@
 
 Kho kinh nghiệm và chỉ thị nghiên cứu dùng chung cho Quantization / Efficient AI và các hướng AI có giá trị khoa học cao. **Toàn bộ quy trình hiện hành nằm trên nhánh main.** Không duy trì các bản hướng dẫn theo phiên bản; Git lưu lịch sử và nguồn kinh nghiệm. Các repo đề tài lưu kết quả khoa học của chính mình.
 
-**Mục tiêu:** viết ra ít nhất 20 bài báo A* độc lập và hướng tới khả năng accept NeurIPS 70–90% khi có căn cứ. Đào sâu hướng có điểm cao nhất ở mỗi bước, lưu và chấm điểm mọi hướng tiếp nối; các job độc lập tiếp tục bất đồng bộ, không giới hạn số hướng. Không bảo đảm accept hoặc đánh đổi chất lượng để đạt số lượng.
+**Mục tiêu:** theo [master prompt §0](docs/autonomous-research-agent.md#0-mission-authority-and-invariants), phát triển đóng góp khoa học độc lập đủ chuẩn công bố. Đào sâu hướng có điểm cao nhất ở mỗi bước, lưu và chấm điểm mọi hướng tiếp nối; các job độc lập tiếp tục bất đồng bộ, không giới hạn số hướng. Không bảo đảm accept hoặc đánh đổi chất lượng để đạt số lượng.
 
 Đọc theo tác vụ tại [AGENTS.md](AGENTS.md); dùng checkpoint, index và diff thay cho nạp lại toàn bộ hướng dẫn.
 
@@ -24,15 +24,15 @@ Bắt đầu từ [AGENTS.md](AGENTS.md) và HANDOFF/checkpoint của dự án. 
 ## Quy trình thực thi
 Khôi phục → chọn hướng đủ điều kiện điểm cao nhất → đào sâu toán, prior art, phản ví dụ và kiểm nhỏ → ghi contributions/explorations → sinh/chấm điểm/lưu hướng tiếp nối → lặp. Khi cần, giao job qua requests.json và đọc results.json theo batch tại mốc do GPT chọn; giữ FREEZE, kiểm chứng, phản biện và G6. Mọi số liệu có provenance; ngang vài chỉ số baseline chỉ là mốc kỹ thuật.
 
-Mỗi tài khoản Kaggle được phép dùng tối đa 3 CPU Commit sessions và 1 GPU Commit session đồng thời, kể cả slot giữ/đang chờ/chưa rõ terminal; nhiều hơn dễ treo theo kinh nghiệm. Tối ưu từng lỗi/lãng phí đã biết, pilot batch theo throughput/accuracy, tận dụng hai T4 bằng parallelism/sharding phù hợp; không giả định VRAM tự gộp. Coordinator kiểm inventory, quota và reservations hiện hành; ledger local không cấp slot.
+Giới hạn phiên, identity, quota và reservation theo [RESOURCE_MODEL](https://github.com/lhaochen118-ship-it/ReImple/blob/main/docs/RESOURCE_MODEL.md). Tối ưu từng lỗi/lãng phí đã biết, pilot batch theo throughput/accuracy, tận dụng hai T4 bằng parallelism/sharding phù hợp; không giả định VRAM tự gộp. Coordinator kiểm inventory, quota và reservations hiện hành; ledger local không cấp slot.
 
 Sau tối đa 3 bước nghiên cứu có ý nghĩa hoặc ranh giới an toàn sau 30 phút, sau batch và trước gate/handoff: checkpoint delta. Lỗi tổng quát đã sanitize → ReGuide main; findings, proof/data và paper plans → repo đề tài. Xếp I0–I4 độc lập với novelty/evidence; kiểm dependency/overlap trước khi chọn workshop/A/A* hoặc nhiều bài độc lập. Không viết paper sớm, không tự nộp.
 
-**Vòng lặp tự chủ:** ý tưởng → toán/prior art → code/test → local hoặc Kaggle CPU/GPU khi cần → lấy kết quả → phân tích → ý tưởng tiếp theo. Không cần prompt cho từng vòng. Mục tiêu NeurIPS 70–90%, hoặc Q1 90% khi người dùng chỉ định; đánh giá có căn cứ, không tự gán xác suất. Trước cạn context, lưu checkpoint; khi phiên thực thi khôi phục, tự tiếp tục từ công việc dang dở. Xem master prompt §1.2, #64–68; tự kích hoạt phiên mới phụ thuộc runtime.
+**Vòng lặp tự chủ:** ý tưởng → toán/prior art → code/test → local hoặc Kaggle CPU/GPU khi cần → lấy kết quả → phân tích → ý tưởng tiếp theo. Không cần prompt cho từng vòng. Mục tiêu venue/forecast theo master prompt và yêu cầu cụ thể của người dùng; không tự gán xác suất. Trước cạn context, lưu checkpoint; khi phiên thực thi khôi phục, tự tiếp tục từ công việc dang dở. Xem master prompt §1.2, #64–68; tự kích hoạt phiên mới phụ thuộc runtime.
 
 Khi bắt đầu một đề tài, điền [prompt nghiên cứu dùng chung](https://github.com/lhaochen118-ship-it/ReImple/blob/main/docs/MASTER_PROMPT_RESEARCH.txt). Lịch theo đề tài, báo cáo đầu lượt và tiếp quản theo [quy tắc vận hành ReImple](https://github.com/lhaochen118-ship-it/ReImple/blob/main/AGENTS.md).
 
-**Mất kết nối:** thử 2–3 lần rồi tiếp tục offline/local; lưu các thí nghiệm cần GPU/remote trong NEXT_RUNS.md để tự gom chạy khi kết nối phục hồi, theo dependency và slot (#68).
+**Mất kết nối:** áp dụng [Connectivity fallback](docs/autonomous-research-agent.md#12-autonomous-research-loop-and-interruption-safe-continuation), kiểm tra Research-Infrastructure và route được phép trước khi ghi blocker; tiếp tục việc độc lập, giữ backlog và chống trùng.
 
 ## Mẫu và công cụ
 Chọn trong [13 mẫu theo bước nghiên cứu](templates/README.md), từ hồ sơ ý tưởng và FREEZE đến checkpoint, review và kế hoạch bài báo.
