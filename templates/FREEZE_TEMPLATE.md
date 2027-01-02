@@ -26,7 +26,7 @@ Viết và **commit trước khi xem bất kỳ kết quả nào** của lượt
 - Định lý / mệnh đề dự kiến, giả thiết, vì sao giải thích được kết quả trước khi chạy:
 
 ## Tài nguyên (`docs/resource-allocation.md`)
-- Nơi chạy (CPU local / Kaggle CPU / T4 ×2 / RTX PRO 6000) và ước lượng `T = t_queue + t_load + t_run`:
+- Nơi chạy (CPU local / Kaggle CPU / T4 ×2 / RTX PRO 6000) và ước lượng `T = t_queue + t_load + t_run`; với shared compute, khai báo output gốc hỗ trợ claim thiết bị theo [WORKERS](https://github.com/lhaochen118-ship-it/ReImple/blob/main/docs/WORKERS.md#requested-versus-actual-compute):
 - T4 ×2: data parallel hay model parallel, bộ nhớ đỉnh dự kiến mỗi GPU; batch size:
 - Số job, process/request IDs và canonical receipts/reservations theo ReImple RESOURCE_MODEL hiện hành (không yêu cầu worker tạo lease ID):
 

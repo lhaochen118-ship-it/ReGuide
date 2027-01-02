@@ -1,6 +1,6 @@
 # Chỉ thị nghiên cứu chung của người dùng
 
-Đây là mục lục mã D1–D44 để các hồ sơ cũ tiếp tục tham chiếu. Không phải bộ quy định thứ hai: [ReImple AGENTS](https://github.com/lhaochen118-ship-it/ReImple/blob/main/AGENTS.md#mandatory-research-cycle-operator-directive-28-dec-2026) sở hữu chu kỳ vận hành, [master prompt](autonomous-research-agent.md) sở hữu phương pháp, [working rules](working-rules.md) giữ chi tiết và nguồn kinh nghiệm. Lịch sử nguyên văn tại [snapshot trước hợp nhất](https://github.com/lhaochen118-ship-it/ReGuide/blob/299aabddf7ca742e204204e994de3d9eb3c8818b/docs/research-directive.md).
+Đây là mục lục mã D1–D44 để các hồ sơ cũ tiếp tục tham chiếu. Không phải bộ quy định thứ hai: [ReImple AGENTS](https://github.com/lhaochen118-ship-it/ReImple/blob/main/AGENTS.md#mandatory-research-cycle-operator-directive-29-dec-2026) sở hữu chu kỳ vận hành, [master prompt](autonomous-research-agent.md) sở hữu phương pháp, [working rules](working-rules.md) giữ chi tiết và nguồn kinh nghiệm. Lịch sử nguyên văn tại [snapshot trước hợp nhất](https://github.com/lhaochen118-ship-it/ReGuide/blob/299aabddf7ca742e204204e994de3d9eb3c8818b/docs/research-directive.md).
 
 ## A. Chỉ thị hiện hành
 
@@ -35,7 +35,7 @@
 |---|---|
 | D15 | [Working rules](working-rules.md) #1. |
 | D16 | [Working rules](working-rules.md) #2–3, 18. |
-| D17 | [Working rules](working-rules.md) #49–51, 64; [ReImple AGENTS](https://github.com/lhaochen118-ship-it/ReImple/blob/main/AGENTS.md#mandatory-research-cycle-operator-directive-28-dec-2026). |
+| D17 | [Working rules](working-rules.md) #49–51, 64; [ReImple AGENTS](https://github.com/lhaochen118-ship-it/ReImple/blob/main/AGENTS.md#mandatory-research-cycle-operator-directive-29-dec-2026). |
 | D18 | [Working rules](working-rules.md) #5, 8. |
 | D19 | [Working rules](working-rules.md) #7–8. |
 
@@ -87,11 +87,11 @@
 ### A11. Vòng lặp nghiên cứu tự chủ
 | # | Quy định |
 |---|---|
-| D40 | [Working rules](working-rules.md) #64; [ReImple AGENTS](https://github.com/lhaochen118-ship-it/ReImple/blob/main/AGENTS.md#mandatory-research-cycle-operator-directive-28-dec-2026). |
+| D40 | [Working rules](working-rules.md) #64; [ReImple AGENTS](https://github.com/lhaochen118-ship-it/ReImple/blob/main/AGENTS.md#mandatory-research-cycle-operator-directive-29-dec-2026). |
 | D41 | [Working rules](working-rules.md) #65. |
-| D42 | [Working rules](working-rules.md) #66; [ReImple AGENTS](https://github.com/lhaochen118-ship-it/ReImple/blob/main/AGENTS.md#mandatory-research-cycle-operator-directive-28-dec-2026). |
+| D42 | [Working rules](working-rules.md) #66; [ReImple AGENTS](https://github.com/lhaochen118-ship-it/ReImple/blob/main/AGENTS.md#mandatory-research-cycle-operator-directive-29-dec-2026). |
 
-| D43 | [Working rules](working-rules.md) #67; [ReImple AGENTS](https://github.com/lhaochen118-ship-it/ReImple/blob/main/AGENTS.md#mandatory-research-cycle-operator-directive-28-dec-2026). |
+| D43 | [Working rules](working-rules.md) #67; [ReImple AGENTS](https://github.com/lhaochen118-ship-it/ReImple/blob/main/AGENTS.md#mandatory-research-cycle-operator-directive-29-dec-2026). |
 
 | D44 | [Working rules](working-rules.md) #68. |
 

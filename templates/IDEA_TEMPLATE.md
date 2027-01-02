@@ -16,7 +16,7 @@ Một ví dụ đơn giản, điểm yếu của phương pháp gần nhất, v�
 
 ## So với bài gốc
 
-Chỉ số bài gốc đã khai báo (bảng/trang) và giao thức của nó. Chỉ số nào ta nhắm ngang/vượt (mốc sàng lọc kỹ thuật, D6; không tự đủ thành paper). Số nào phải reproduce theo mô tả (D8). Hội nghị A\* nhắm tới và ước lượng accept thẳng thắn, có lý do (D3–D4).
+Chỉ số bài gốc đã khai báo (bảng/trang) và giao thức của nó. Chỉ số nào ta nhắm ngang/vượt (mốc sàng lọc kỹ thuật, D6; không tự đủ thành paper). Số nào phải reproduce theo mô tả (D8). Hội nghị A\* nhắm tới và đánh giá readiness; chỉ nêu dự báo accept khi có căn cứ theo [master prompt §8](https://github.com/lhaochen118-ship-it/ReGuide/blob/main/docs/autonomous-research-agent.md#8-adversarial-review-and-honest-venue-assessment) (D3–D4).
 
 ## Công thức
 
@@ -45,9 +45,9 @@ Tiêu chí định lượng cho PASS, PARTIAL, NOT YET và khi nào kết quả 
 
 ## Trạng thái điều phối
 - Trạng thái điều phối và owner hiện hành: xem hàng đợi portfolio; không duy trì bản sao cạnh tranh với register.
-- Liên kết hàng đợi portfolio chuẩn; lý do chọn/hoãn, chi phí, điều kiện mở lại và phép kiểm phân biệt đầu tiên. Giải thích từng điểm I/N/M/V/F/G bằng chứng cứ hoặc UNKNOWN theo [quy tắc chấm điểm](https://github.com/lhaochen118-ship-it/ReGuide/blob/main/docs/autonomous-research-agent.md#21-focused-research-waves--strict-work-in-progress-limit-user-directive-21122026); điểm và thứ hạng hiện hành chỉ ghi ở portfolio.
+- Liên kết hàng đợi portfolio chuẩn; lý do chọn/hoãn, chi phí, điều kiện mở lại và phép kiểm phân biệt đầu tiên. Giải thích từng điểm I/N/M/V/F/G bằng chứng cứ hoặc UNKNOWN theo [quy tắc chấm điểm](https://github.com/lhaochen118-ship-it/ReGuide/blob/main/docs/autonomous-research-agent.md#21-ranked-opportunity-loop); điểm và thứ hạng hiện hành chỉ ghi ở portfolio.
 - Link job/checkpoint liên quan (nếu có); không tự mở thêm slot.
-- Nếu BACKLOG: ghi đủ các mục dưới dạng ghi chú ban đầu, đánh dấu phần chưa biết UNKNOWN; không đào sâu hoặc chạy test trước khi được promote. Không cần FREEZE cho việc ghi nhận ý tưởng chưa chạy.
+- Nếu BACKLOG: ghi ghi chú ban đầu, UNKNOWN cho phần chưa biết; chọn và ghi next action theo ranked opportunity loop trước khi điều tra/làm test, kể cả phép kiểm làm rõ rẻ có ích. Không cần FREEZE cho việc chỉ ghi nhận ý tưởng chưa chạy; không thêm WIP slot hay gate promote riêng.
 
 ## Bàn giao
 
