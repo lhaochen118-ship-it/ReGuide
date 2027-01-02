@@ -71,7 +71,7 @@ Nguồn: `[QM-G] experiments/kaggle/qcal_e2e_gpu.py` (vòng `for run in job["run
 - Mỗi dòng kết quả ghi `peak_gb` từng GPU (`torch.cuda.max_memory_allocated`), `quant_min`, `total_min` ⇒ có số liệu thật để đặt `est_min` cho lượt sau.
 - Kết quả `DONE … nan` (PPL NaN) **không phải lỗi runner**: vẫn ghi dòng, rồi chẩn đoán lỗi số (fp16) bằng `diag=true` trước khi kết luận.
 - Cảnh báo **vô hại**, không cần sửa: `Token indices sequence length is longer than the specified maximum…` (tokenize toàn văn rồi cắt cửa sổ); `torch_dtype is deprecated! Use dtype` (transformers mới; đổi sang `dtype=` khi pin phiên bản mới); `SyntaxWarning: invalid escape sequence` từ thư viện của image Kaggle.
-- Log HF Hub trong các lượt lịch sử có lỗi tải/rate limit. Với pool offline hiện hành, ghi dependency asset còn thiếu cho coordinator; không thử tải trực tiếp từ kernel.
+- Log HF Hub trong các lượt lịch sử có lỗi tải/rate limit. Với pool offline hiện hành, xử lý asset theo [resource allocation](resource-allocation.md) §4/§11 (bao gồm Research-Infrastructure khi phù hợp); không thử tải trực tiếp từ kernel.
 
 ## 8. Phân bổ tài nguyên
 

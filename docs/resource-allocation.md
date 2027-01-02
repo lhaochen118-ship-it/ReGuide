@@ -12,7 +12,7 @@ Quy định allocation, giới hạn thực tế, reservation, trạng thái UNK
 Xác định quy mô kiểm chứng đủ cho claim theo [master prompt §5–6](autonomous-research-agent.md#6-resource-efficient-execution-and-real-autonomy), sau đó chọn môi trường có chi phí thấp nhất đáp ứng được. Ba lựa chọn dưới đây không phải thứ tự bắt buộc; không thu nhỏ thực nghiệm để vừa local.
 
 1. **CPU local:** unit tests, toán/Monte Carlo nhỏ, audit, tổng hợp số và mô hình tí hon. Đo RAM/CPU thực; một job nặng một lúc trên host nhỏ, `OPENBLAS_NUM_THREADS=1` khi chạy nhiều tiến trình.
-2. **CPU remote qua coordinator:** job có dữ liệu/RAM/thời gian khiến remote hiệu quả hơn local; kiểm tài nguyên quan sát thực tế trước khi đặt `par` và số luồng.
+2. **CPU remote qua coordinator:** job cần tài nguyên remote để đủ bằng chứng cho claim hoặc hiệu quả hơn ở cùng chất lượng; kiểm tài nguyên quan sát thực tế trước khi đặt `par` và số luồng.
 3. **GPU qua coordinator:** mô hình end-to-end, PPL hoặc đo kernel cần GPU. Chọn theo `T = queue + load + run + retrieval`, không chỉ tốc độ compute.
 
 Trong lúc remote chạy, tiếp tục việc local độc lập. Tái dùng số hợp lệ; chỉ chạy phần còn thiếu.
@@ -36,7 +36,7 @@ Pilot batch size theo throughput thực, headroom và reference equivalence. Bat
 
 Job spec RTX chỉ gồm các trường trong [WORKERS](https://github.com/lhaochen118-ship-it/ReImple/blob/main/docs/WORKERS.md) (`device: "rtx"`, `minutes`, commit, script, FREEZE, outputs, datasets). Khai `competition_sources` đúng nguồn cho RTX; provider quyết định entitlement. Không suy ra RTX từ quota T4 hoặc chuyển account để né từ chối. Trạng thái `enable_internet=false` của profile được bảo toàn.
 
-Asset offline cần file thật (không phụ thuộc symlink cache), revision và SHA-256; pool hiện chỉ nhận dataset/competition sources được khai báo và cấp quyền, không nhận `kernel_sources`/`model_sources` từ helper lịch sử. Model weights phải có nguồn asset đã được phép, đúng revision/hash, qua dataset source hợp lệ hoặc route project riêng đã được cấp quyền; không giả định nguồn đó tồn tại, không bật internet/đưa token vào kernel. runner kiểm đúng bytes trước khi dùng `/kaggle/input/...`. Khi asset hoặc runtime còn thiếu, ghi dependency cho coordinator; không dựng/publish asset hoặc chạy probe trực tiếp từ worker. Probe hiện có được tái sử dụng nếu đúng scope, source và môi trường.
+Asset offline cần file thật (không phụ thuộc symlink cache), revision và SHA-256; pool hiện chỉ nhận dataset/competition sources được khai báo và cấp quyền, không nhận `kernel_sources`/`model_sources` từ helper lịch sử. Model weights phải có nguồn asset đã được phép, đúng revision/hash, qua dataset source hợp lệ hoặc route project riêng đã được cấp quyền; không giả định nguồn đó tồn tại, không bật internet/đưa token vào kernel. runner kiểm đúng bytes trước khi dùng `/kaggle/input/...`. Khi asset hoặc runtime còn thiếu, áp dụng [đường truy cập nguồn trong ReImple AGENTS](https://github.com/lhaochen118-ship-it/ReImple/blob/main/AGENTS.md#mandatory-research-cycle-operator-directive-29-dec-2026) và [Research-Infrastructure Operations](https://github.com/lhaochen118-ship-it/Research-Infrastructure/blob/main/docs/OPERATIONS.md#public-kaggle-and-hugging-face-metadata-access) trước khi ghi dependency cụ thể; không tự dựng/publish asset hoặc chạy probe trực tiếp từ worker. Probe hiện có được tái sử dụng nếu đúng scope, source và môi trường.
 
 ## 5. Sổ job và phục hồi
 
@@ -75,4 +75,4 @@ Ghi throughput, utilization, memory peak trên từng GPU, queue/load/run/retrie
 
 ## 11. Chuyển offline khi mất kết nối
 
-Sau 2–3 lần thử có giới hạn cho cùng sự cố, tiếp tục toán, code, CPU local và phân tích artifact hiện có. Ghi thí nghiệm remote vào hàng đợi chuẩn requests.json (hoặc NEXT_RUNS) với DEFERRED_CONNECTIVITY, ID ổn định, FREEZE, code/config hash, model/data revision, thiết bị, budget, dependency và tiêu chí evidence. Khi phục hồi, coordinator đối chiếu job đã submit/UNKNOWN và kết quả đã có trước khi gom batch còn thiếu. Checkpoint pending sync nếu GitHub cũng bị chặn; không hứa runtime nền.
+Áp dụng duy nhất [Connectivity fallback](autonomous-research-agent.md) ở §1.2: kiểm asset/route hợp lệ trước khi kết luận bị chặn, giữ các giới hạn thử lại, ghi dependency/DEFERRED_CONNECTIVITY trong backlog/checkpoint hiện có, reconcile job đã submit/UNKNOWN trước khi tiếp tục. Không tạo retry loop hoặc ledger thứ hai.

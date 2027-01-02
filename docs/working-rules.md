@@ -133,7 +133,7 @@ Nguồn: yêu cầu người dùng tự động gom lỗi và contributions/find
 
 67. Không tự dừng khi còn hành động nghiên cứu hữu ích: [master prompt](autonomous-research-agent.md) (Mandatory continuation), [ReImple AGENTS](https://github.com/lhaochen118-ship-it/ReImple/blob/main/AGENTS.md).
 
-68. Mất kết nối: [master prompt](autonomous-research-agent.md) (Offline-first fallback); ghi job chưa chạy vào hàng đợi chuẩn, không replay job chưa rõ.
+68. Mất kết nối: áp dụng Connectivity fallback ở [master prompt §1.2](autonomous-research-agent.md), bao gồm đường nguồn được phép trước khi kết luận bị chặn. Ghi job chưa chạy vào hàng đợi chuẩn, không replay UNKNOWN.
 
 
 ## Q. Điều phối tập trung ReImple (22/12/2026)
